@@ -54,7 +54,7 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "24cf4ad5840f0d092e3d8296b17eaf7026bf27f3",
+      "rev": "39334e0f4dec24ef159945067e222318392a65c5",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neogen": {
@@ -86,7 +86,7 @@
       "src": "https://github.com/chrisgrieser/nvim-spider"
     },
     "nvim-treesitter": {
-      "rev": "52773f0d13a0c11d0c3ef33c14ab6ecc1c17148b",
+      "rev": "2d797b8323dc163566f3d7db9e3511af3d5cb637",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {
@@ -126,7 +126,7 @@
       "src": "https://github.com/linux-cultist/venv-selector.nvim"
     },
     "vimtex": {
-      "rev": "90cd6619728df9f6161e5691ac247f0fe3437462",
+      "rev": "8787e6d030e9aee63dbe8b445862358a93b421bb",
       "src": "https://github.com/lervag/vimtex"
     }
   }

@@ -6,12 +6,25 @@ vim.opt.relativenumber = false -- 相对行号
 vim.opt.wrap = true -- 软换行
 vim.opt.linebreak = true -- 软换行时，在合适位置换行
 vim.opt.conceallevel = 0 -- 不隐藏任何文本
-vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- 同步系统的剪贴板
 vim.opt.undofile = true -- 即使关闭 Neovim，保留撤销历史
 vim.opt.undolevels = 10000 -- 最大可撤销操作数量
 vim.opt.backup = false -- 禁止创建备份文件
 vim.opt.writebackup = true -- 写入文件时创建备份文件
 vim.opt.isfname:append("@-@") -- 允许文件名中包含@
+
+vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- 同步系统的剪贴板
+local osc52 = require("vim.ui.clipboard.osc52")
+vim.g.clipboard = {
+  name = "CrossMachineClipboard",
+  copy = {
+    ["+"] = osc52.copy("+"),
+    ["*"] = osc52.copy("*"),
+  },
+  paste = {
+    ["+"] = require("utils.system").is_mac and { "pbpaste" } or { "win32yank.exe", "-o", "--lf" },
+    ["*"] = require("utils.system").is_mac and { "pbpaste" } or { "win32yank.exe", "-o", "--lf" },
+  },
+}
 
 -- Editor
 vim.opt.list = true -- 显示不可见字符（空格、Tab、换行等）
@@ -33,7 +46,7 @@ vim.opt.ignorecase = true -- 如果输入没有大写，则大小写不敏感
 vim.opt.smartcase = true -- 如果输入有大写，则大小写敏感
 vim.opt.timeoutlen = vim.g.vscode and 1000 or 500 -- 触发键盘提示时长
 vim.opt.spelllang = { "en" } -- 拼写检查的语言为英语（English）
-vim.opt.diffopt:append('followwrap') -- diff模式下，跟随软换行
+vim.opt.diffopt:append("followwrap") -- diff模式下，跟随软换行
 
 -- UI
 vim.opt.cmdheight = 0
