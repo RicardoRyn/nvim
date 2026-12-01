@@ -60,9 +60,9 @@ vim.opt.showmode = false -- 显示模式，因为有statusline，不需要
 vim.opt.ruler = false -- 如果开启状态栏会显示类似 12,34，因为有statusline，不需要
 vim.opt.guicursor = "n:block,i:ver25,v:hor20" -- 设置光标样式
 vim.opt.termguicolors = true -- 终端真彩色支持（24-bit RGB color）
-if require("utils.system").is_win then
-  vim.opt.background = "light" -- 深/浅模式，Windows下不能自动识别主题，需要手动设置
-end
+-- if require("utils.system").is_win then
+--   vim.opt.background = "light" -- 深/浅模式
+-- end
 vim.opt.winminwidth = 5 -- 窗口的最小宽度为 5 列
 vim.opt.shortmess:append({
   -- W = true, -- 禁止显示 "written" 消息（保存文件后的提示信息）
