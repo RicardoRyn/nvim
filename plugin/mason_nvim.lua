@@ -4,14 +4,14 @@ end
 
 require("mini.misc").safely("now", function()
   local my_languages = {
-    -- lua
+    -- LUA
     "lua-language-server",
     "stylua",
-    -- python
+    -- PYTHON
     "pyright",
     "debugpy",
     "ruff",
-    -- bash
+    -- BASH
     "bash-language-server",
     "shellcheck",
     "shfmt",

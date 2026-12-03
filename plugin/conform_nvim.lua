@@ -30,6 +30,8 @@ require("utils.lazy").register({
         -- LATEX
         tex = { "latexindent" },
         plaintex = { "latexindent" },
+        -- NUSHELL
+        nu = { "nufmt" },
       },
       formatters = {
         miss_hit = { command = "mh_style", args = { "--fix", "$FILENAME" }, stdin = false, exit_codes = { 0, 1 } },
