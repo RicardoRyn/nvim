@@ -64,9 +64,8 @@ require("utils.lazy").register({
     end, { desc = "Debug conditional breakpoint" } },
     { "n", "<leader>dc", function() dap.run_to_cursor() end, { desc = "Debug run to cursor" } },
     { "n", "<leader>dC", function() dap.clear_breakpoints() end, { desc = "Debug clear breakpoints" } },
-    -- TODO: 未来取消注释，需要先移除使用<leader>dd的习惯
-    -- { "n", "<leader>dd", function() dap.disconnect({ terminateDebuggee = true }) end, { desc = "Debug  Disconnect (Terminate Debuggee)" } },
-    -- { "n", "<leader>dD", function() dap.disconnect({ terminateDebuggee = false }) end, { desc = "Debug  Disconnect" } },
+    { "n", "<leader>dd", function() dap.disconnect({ terminateDebuggee = true }) end, { desc = "Debug  Disconnect (Terminate Debuggee)" } },
+    { "n", "<leader>dD", function() dap.disconnect({ terminateDebuggee = false }) end, { desc = "Debug  Disconnect" } },
     { "n", "<leader>dfe", function() widgets.centered_float(widgets.expression) end, { desc = "Debug float expression" } },
     { "n", "<leader>dff", function() widgets.centered_float(widgets.frames) end, { desc = "Debug float frames" } },
     { "n", "<leader>dfS", function() widgets.centered_float(widgets.scopes) end, { desc = "Debug float scopes" } },
