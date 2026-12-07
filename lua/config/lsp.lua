@@ -10,14 +10,21 @@ vim.diagnostic.config({
   virtual_lines = false,
   underline = true,
   update_in_insert = true,
-  signs = true,
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = require("utils.icons").diagnostics.error,
+      [vim.diagnostic.severity.WARN] = require("utils.icons").diagnostics.warn,
+      [vim.diagnostic.severity.INFO] = require("utils.icons").diagnostics.info,
+      [vim.diagnostic.severity.HINT] = require("utils.icons").diagnostics.hint,
+    },
+  },
 })
 vim.g.diagnostics_visible = true
 
+-- stylua: ignore
 vim.api.nvim_create_autocmd("LspAttach", {
   callback = function(args)
     local buf = args.buf
-
     vim.keymap.set("i", "<C-k>", function() vim.lsp.buf.signature_help() end, { buffer = buf, desc = "Show signature help" })
     vim.keymap.set("n", "<leader>la", function() vim.lsp.buf.code_action() end, { buffer = buf, desc = "LSP code action" })
     vim.keymap.set("n", "<leader>ld", function() vim.diagnostic.open_float() end, { buffer = buf, desc = "LSP diagnostics" })
