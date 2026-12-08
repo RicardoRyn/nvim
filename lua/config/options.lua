@@ -13,18 +13,18 @@ vim.opt.writebackup = true -- 写入文件时创建备份文件
 vim.opt.isfname:append("@-@") -- 允许文件名中包含@
 
 vim.opt.clipboard = vim.env.SSH_TTY and "" or "unnamedplus" -- 同步系统的剪贴板
-local osc52 = require("vim.ui.clipboard.osc52")
-vim.g.clipboard = {
-  name = "CrossMachineClipboard",
-  copy = {
-    ["+"] = osc52.copy("+"),
-    ["*"] = osc52.copy("*"),
-  },
-  paste = {
-    ["+"] = require("utils.system").is_mac and { "pbpaste" } or { "win32yank.exe", "-o", "--lf" },
-    ["*"] = require("utils.system").is_mac and { "pbpaste" } or { "win32yank.exe", "-o", "--lf" },
-  },
-}
+-- local osc52 = require("vim.ui.clipboard.osc52")
+-- vim.g.clipboard = {
+--   name = "CrossMachineClipboard",
+--   copy = {
+--     ["+"] = osc52.copy("+"),
+--     ["*"] = osc52.copy("*"),
+--   },
+--   paste = {
+--     ["+"] = require("utils.system").is_mac and { "pbpaste" } or { "win32yank.exe", "-o", "--lf" },
+--     ["*"] = require("utils.system").is_mac and { "pbpaste" } or { "win32yank.exe", "-o", "--lf" },
+--   },
+-- }
 
 -- Editor
 vim.opt.list = true -- 显示不可见字符（空格、Tab、换行等）
