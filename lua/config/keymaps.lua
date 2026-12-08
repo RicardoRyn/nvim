@@ -8,11 +8,18 @@ vim.keymap.set("v", "U", "<Nop>", { desc = "Disable U in visual mode" })
 vim.keymap.set("v", "u", "<Nop>", { desc = "Disable u in visual mode" })
 
 -- Shared
-vim.keymap.set("n", "<leader>ur", "<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>", { desc = "UI redraw" })
 vim.keymap.set("v", "<", "<gv", { desc = "Outdent and reselect" })
 vim.keymap.set("v", ">", ">gv", { desc = "Indent and reselect" })
 vim.keymap.set({ "n", "v" }, "E", "$", { desc = "Go to end of line" })
 vim.keymap.set({ "n", "v" }, "B", "^", { desc = "Go to beginning of line" })
+vim.keymap.set("n", "<leader>ur", "<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>", { desc = "UI redraw" })
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+vim.keymap.set("n", "<leader>uR", function()
+    vim.cmd("nohlsearch")
+    vim.cmd("diffupdate")
+    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+    vim.cmd("redraw!")
+end, { desc = "UI redraw" })
 
 if not vim.g.vscode then
   -- General
