@@ -32,7 +32,7 @@ require("mini.misc").safely("now", function()
       Statusline.diagnostics,
       Statusline.cursor_position.Ruler,
       Statusline.cursor_position.ScrollBar,
-      Statusline.jj,
+      Statusline.vcs,
     },
     tabline = {
       Tabline.tabline_offset,

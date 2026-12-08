@@ -49,46 +49,46 @@ local function get_git_branch()
   return branch
 end
 
+local JJ_module = {
+  condition = function()
+    return jj_log.is_jj_repo()
+  end,
+  provider = function()
+    return " " .. jj_log.get() .. " "
+  end,
+  update = {
+    "User",
+    pattern = "JJStatusUpdated",
+    callback = vim.schedule_wrap(function()
+      vim.cmd("redrawstatus")
+    end),
+  },
+}
+
+local git_module = {
+  condition = function(self)
+    if jj_log.is_jj_repo() then
+      return false
+    end
+    self.git_branch = get_git_branch()
+    return self.git_branch ~= nil
+  end,
+  provider = function(self)
+    return "  " .. self.git_branch
+  end,
+}
+
 local M = {
   init = function(self)
     local color_info = jj_log.get_color()
-    if color_info then
-      self.hl_color = { fg = "white", bg = color_info.fg, bold = (color_info.gui == "bold") }
-    else
-      self.hl_color = { fg = "white", bg = colors.gray }
-    end
+    self.hl_color = { fg = "white", bg = color_info and color_info.fg or colors.gray }
     vim.g.heirline_jjlog_bg = self.hl_color.bg
   end,
   hl = function(self)
     return self.hl_color
   end,
-  {
-    condition = function()
-      return jj_log.is_jj_repo()
-    end,
-    provider = function()
-      return " " .. jj_log.get() .. " "
-    end,
-    update = {
-      "User",
-      pattern = "JJStatusUpdated",
-      callback = vim.schedule_wrap(function()
-        vim.cmd("redrawstatus")
-      end),
-    },
-  },
-  {
-    condition = function(self)
-      if jj_log.is_jj_repo() then
-        return false
-      end
-      self.git_branch = get_git_branch()
-      return self.git_branch ~= nil
-    end,
-    provider = function(self)
-      return "  " .. self.git_branch
-    end,
-  },
+  JJ_module,
+  git_module,
 }
 
 return M
