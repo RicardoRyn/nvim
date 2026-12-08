@@ -31,6 +31,7 @@ local active_specs = {
   { src = "https://github.com/rebelot/heirline.nvim" },
   { src = "https://github.com/hedyhli/outline.nvim" },
   { src = "https://github.com/brianhuster/live-preview.nvim" },
+  { src = "https://github.com/rachartier/tiny-cmdline.nvim.git" },
   -- VCS
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/nicolasgb/jj.nvim" },
