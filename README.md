@@ -1,5 +1,7 @@
 # My Neovim Configuration
 
+English | [简体中文](docs/README.zh-CN.md)
+
 > [!IMPORTANT]
 > This is NOT a Neovim distribution.
 > It's my personal setup shared for reference and inspiration.
@@ -22,12 +24,12 @@ orphans and deleted automatically the next time Neovim starts.
 To put a plugin aside temporarily but keep it on disk, add it to `disabled_specs`.
 Those entries are not loaded, but they are protected and never treated as orphans.
 
-| Command                  | Keymap       | Description                      |
-| ------------------------ | ------------ | -------------------------------- |
-| `:PackStatus`            | `<leader>Ps` | Show status of installed plugins |
-| `:PackUpdate`            | `<leader>Pu` | Check for updates (dry run)      |
-| `:PackUpdate!`           | `<leader>PU` | Update and skip confirmation     |
-| `:PackDel <plugin_name>` | none         | Delete the given plugin          |
+| Command                 | Keymap       | Description                                            |
+| ----------------------- | ------------ | ------------------------------------------------------ |
+| `:PackStatus [name...]` | `<leader>Ps` | Show plugin status without downloading (offline)       |
+| `:PackUpdate [name...]` | `<leader>Pu` | Fetch updates and review them in a confirmation buffer |
+| `:PackUpdate!`          | `<leader>PU` | Update immediately, skip confirmation                  |
+| `:PackDel <name...>`    | none         | Delete the given plugins                               |
 
 ### Startup
 
@@ -35,7 +37,9 @@ Those entries are not loaded, but they are protected and never treated as orphan
 are faster.
 
 Completion (`mini.completion` plus `mini.snippets`) is lazy-loaded: it is set up
-only when the first regular file buffer appears. See `lua/config/completion.lua`.
+only when the first regular file buffer appears. See `plugin/mini_completion.lua`;
+the snippet loader (language snippets from `snippets/` plus an LSP snippet
+server) lives in `lua/utils/snippets.lua`.
 
 `:StartupTime` does not measure anything itself. It reads the log written by
 `nvim --startuptime <log_file>` and reports the time on the last
@@ -101,23 +105,37 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 Some features are too simple to warrant a full plugin. These custom modules
 provide lightweight, self-contained logic:
 
-| Module           | Description                                                                                                |
-| ---------------- | ---------------------------------------------------------------------------------------------------------- |
-| `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                |
-| `buffer_actions` | Cycle, move, close and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)          |
-| `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)             |
-| `heirline`       | statusline (15+ components) and tabline (bufferline / tabpages) building blocks (`lua/utils/heirline`)     |
-| `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                            |
-| `mini_nvim`      | Extensions for some `mini.nvim` plugins, mostly `mini.files` (see `lua/utils/mini_nvim`)                   |
-| `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, debug tools (see `lua/utils/snacks_nvim`)      |
-| `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                             |
-| `jj_log`         | `jj log` info shown in the heirline statusline (see `lua/utils/jj_log.lua`)                                |
-| `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`) |
-| `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)            |
+| Module           | Description                                                                                                        |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                        |
+| `buffer_actions` | Cycle, move, close and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                  |
+| `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                     |
+| `heirline`       | statusline (15+ components) and tabline (bufferline / tabpages) building blocks (`lua/utils/heirline`)             |
+| `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                    |
+| `mini_nvim`      | Extensions for some `mini.nvim` plugins: `mini.files` helpers and clue integration (see `lua/utils/mini_nvim`)     |
+| `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools (see `lua/utils/snacks_nvim`)      |
+| `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                     |
+| `jj_log`         | `jj log` info shown in the heirline statusline (see `lua/utils/jj_log.lua`)                                        |
+| `copy_reference` | Copy an `@path :Lx:Cy-...` reference of the visual selection to the clipboard (see `lua/utils/copy_reference.lua`) |
+| `snippets`       | `mini.snippets` loader: language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)     |
+| `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)         |
+| `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                    |
 
 > `lua/utils/deprecated/` holds old configurations.
 > None of these files is ever loaded; they are kept only as backups and references.
 > Delete the folder if you don't want it.
+
+#### Local Development Plugins
+
+`lua/dev/` loads plugins from a local development checkout instead of `vim.pack`:
+`~/repositories/nvim_dev/` on macOS/Linux, `E:/git_repositories/nvim_dev/` on
+Windows. Missing checkouts are skipped silently.
+
+- **jj-squash-hunk.nvim** — squash the hunk under the cursor (or hunks overlapping
+  a visual selection) into `@-` via `<leader>gs` / `:JJSquashHunk`.
+- **rex-navigator.nvim** — `Ctrl-h/j/k/l` navigate Neovim splits first, then Rex
+  panes at the edge. Mappings only activate inside a Rex session (`REX_BLOCK`),
+  and the Rex-side companion must also be installed (see the plugin's README).
 
 ### VSCode Integration
 
@@ -162,14 +180,13 @@ and terminal to VSCode. The following editing plugins are configured in VSCode:
 - **flash.nvim** - Fast cursor jumping
 - **mini.ai** - Enhanced text objects for smarter editing
 - **mini.bracketed** - Jump to previous/next targets with `[` / `]`
-- **mini.jump** - Enhanced `f`/`t` jumping with target highlighting
 - **mini.misc** - Helper utilities (`safely` deferred/lazy setup)
 - **mini.move** - Move selections and lines in any direction
 - **mini.operators** - Sort, replace, multiply, evaluate text
 - **mini.pairs** - Auto-close brackets and quotes
 - **mini.splitjoin** - Code splitting and joining
-- **mini.statuscolumn** - Custom statuscolumn (signs, folds, line numbers)
 - **mini.surround** - Quick surround operations (add/delete/change)
+- **nvim-spider** - Subword-aware `w`/`e`/`b`/`ge` motions
 - **nvim-treesitter-textobjects** - Treesitter-based text objects
 
 For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) below.
@@ -190,13 +207,12 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 ├── lua/
 │   ├── config/               # Core configuration
 │   │   ├── autocmds.lua      # Auto commands
-│   │   ├── completion.lua    # Deferred mini.completion + mini.snippets setup
 │   │   ├── keymaps.lua       # Key mappings
 │   │   ├── lsp.lua           # LSP servers enable + LspAttach keymaps
 │   │   ├── options.lua       # Neovim options
 │   │   └── pack.lua          # vim.pack plugin specs
 │   │
-│   ├── dev/                  # Local plugins + loading from a development checkout
+│   ├── dev/                  # Local dev plugins (jj-squash-hunk, rex-navigator)
 │   ├── neogen/               # Neogen annotation templates
 │   │   └── python/           # Python docstring templates
 │   └── utils/                # Utility modules
@@ -205,14 +221,17 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │       ├── deprecated/       # Archived configurations (not loaded)
 │       ├── heirline/         # Heirline statusline/tabline components
 │       ├── lazy/             # Defer plugin setup until a key or command is used
-│       ├── mini_nvim/        # mini.files extensions and helpers for archived configs
+│       ├── mini_nvim/        # mini.files helpers and clue integration
 │       ├── snacks_nvim/      # Snacks.nvim configuration
+│       ├── copy_reference.lua # Copy visual selection reference to clipboard
 │       ├── icons.lua         # Icon mappings
 │       ├── jj_log.lua        # JJ log helpers
+│       ├── snippets.lua      # mini.snippets loader (language snippets + LSP server)
 │       ├── special_mode.lua  # Special mode detection (e.g. jj desc, jj split by hunk.nvim)
 │       └── system.lua        # System detection (Windows/Mac/Linux)
 │
 ├── plugin/                   # Per-plugin configs + custom scripts
+│   ├── mini_completion.lua   # Deferred mini.completion + mini.snippets setup
 │   ├── sessions.lua          # Session manager (custom)
 │   └── ... (one file per plugin)
 │
@@ -260,6 +279,8 @@ Leader key is `<Space>`, and local leader key is `\`.
 │   ├── B - Debug conditional breakpoint
 │   ├── c - Debug run to cursor
 │   ├── C - Debug clear breakpoints
+│   ├── d - Debug disconnect (terminate debuggee)
+│   ├── D - Debug disconnect (keep debuggee running)
 │   ├── h - Debug hover
 │   ├── i - Debug step into
 │   ├── k - Debug step out (same as <leader>dO)
@@ -288,7 +309,7 @@ Leader key is `<Space>`, and local leader key is `\`.
 ├── f (Find)
 │   ├── c - Find config file
 │   ├── g - Find git files
-│   ├── m - Find smart (recent + fuzzy)
+│   ├── s - Find smart (recent + fuzzy)
 │   ├── p - Find projects
 │   ├── r - Find recent files
 │   ├── t - Find all todos (current file)
@@ -299,7 +320,7 @@ Leader key is `<Space>`, and local leader key is `\`.
 │   ├── P - Preview hunk (float)
 │   ├── r - Reset hunk
 │   ├── R - Reset buffer
-│   ├── s - Squash hunk (local dev plugin, Windows only)
+│   ├── s - Squash hunk / selection into @- (local dev plugin)
 │   ├── t - Toggle blame line
 │   ├── w - Toggle word diff
 │   └── h (GitHub)
@@ -410,6 +431,7 @@ Leader key is `<Space>`, and local leader key is `\`.
 │   ├── m - Markdown preview (browser)
 │   ├── n - Dismiss notifications
 │   ├── r - UI redraw
+│   ├── R - UI redraw (also clears multicursor ghosts)
 │   ├── s - Toggle screenkey
 │   ├── S - Toggle scroll
 │   ├── t - Toggle treesitter
@@ -442,9 +464,9 @@ Leader key is `<Space>`, and local leader key is `\`.
 - `Ctrl+s` (cmdline) - Toggle flash search
 - `;` / `,` - Repeat last textobject move
 - `Shift+h` / `Shift+l` - Previous/next buffer
-- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - Navigate Neovim splits on Linux
-  and Windows. On macOS these mappings are active in a Rex session, where
-  rex-navigator.nvim navigates splits first, then Rex panes at the edge.
+- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - Inside a Rex session,
+  rex-navigator.nvim (local dev plugin) navigates Neovim splits first, then
+  Rex panes at the edge. Outside Rex these keys keep their defaults.
 - `]h` / `gh` - Next hunk
 - `[h` / `gH` - Previous hunk
 - `]H` / `[H` - Last/first hunk
@@ -454,6 +476,13 @@ Leader key is `<Space>`, and local leader key is `\`.
 - `ciq`, `dab`, `yiw` - Enhanced text objects (mini.ai)
 - `saiw"`, `sr'"`, `sd'` - Surround operations (mini.surround)
 - `E` / `B` - Go to end/beginning of line
+- `w` / `e` / `b` / `ge` - Subword-aware word motions (nvim-spider)
+- `<leader>v` (visual mode) - Copy a precise selection reference
+  (`@path :L142-L149` or `@path :L146:C7-L148:C9`) to the clipboard
+- `<b` / `>b` - Move current buffer left/right in the tabline (accepts a count)
+- `zh` / `zl` / `zH` / `zL` - Enter horizontal scroll mode; keep pressing
+  `h`/`l` (or `H`/`L`) to scroll, any other key exits
+- `Ctrl+s` - Save file; `Ctrl+c` (visual) / `Ctrl+v` (insert) - System clipboard copy/paste
 
 **Search & Replace**
 
@@ -469,6 +498,7 @@ Leader key is `<Space>`, and local leader key is `\`.
 **AI**
 
 - `Tab` (normal mode) - Jump to or apply the next edit suggestion (sidekick.nvim NES)
+- `Ctrl+.` - Toggle the Sidekick CLI window (normal/terminal/insert/visual)
 - `Ctrl+y` / `Ctrl+w` - Accept Copilot suggestion/word
 - `Esc` - Dismiss Copilot suggestion
 

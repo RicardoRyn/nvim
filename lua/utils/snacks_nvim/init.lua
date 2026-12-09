@@ -42,7 +42,7 @@ require("utils.snacks_nvim.debug")
 
 -- FIND
 vim.keymap.set("n", "<leader><space>", function() Snacks.picker.files() end, { desc = "Find files" })
-vim.keymap.set("n", "<leader>fm", function() Snacks.picker.smart() end, { desc = "Find smart" })
+vim.keymap.set("n", "<leader>fs", function() Snacks.picker.smart() end, { desc = "Find smart" })
 vim.keymap.set("n", "<leader>fr", function() Snacks.picker.recent() end, { desc = "Find recent files" })
 vim.keymap.set("n", "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, { desc = "Find config files" })
 vim.keymap.set("n", "<leader>fp", function() Snacks.picker.projects() end, { desc = "Find projects" })
