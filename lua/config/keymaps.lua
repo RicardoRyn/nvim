@@ -88,11 +88,11 @@ if not vim.g.vscode then
   vim.keymap.set("n", "zH", function() scroll_mode("zH") end, { desc = "Scroll left half screen" })
   vim.keymap.set("n", "zL", function() scroll_mode("zL") end, { desc = "Scroll right half screen" })
 
-  -- Undotree
-  vim.keymap.set("n", "<leader>su", function()
-    vim.cmd([[packadd nvim.undotree]])
-    require("undotree").open()
-  end, { desc = "Search undotree" })
+  -- -- Undotree
+  -- vim.keymap.set("n", "<leader>su", function()
+  --   vim.cmd([[packadd nvim.undotree]])
+  --   require("undotree").open()
+  -- end, { desc = "Search undotree" })
 else
   vim.keymap.set("n", "<leader>ff", "<Cmd>lua require('vscode').call('workbench.action.quickOpenWithModes')<CR>", { desc = "Find Files" })
   vim.keymap.set("n", "<leader><space>", "<Cmd>lua require('vscode').call('workbench.action.quickOpenWithModes')<CR>", { desc = "Find Files" })

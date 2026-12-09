@@ -79,7 +79,7 @@ vim.keymap.set("n", "<leader>sS", function() Snacks.picker.lsp_workspace_symbols
 vim.keymap.set("n", "<leader>ss", function() Snacks.picker.lsp_symbols() end, { desc = "Search symbols" })
 vim.keymap.set("n", "<leader>sT", function() Snacks.picker.pick("core_todos") end, { desc = "Search core todos" })
 vim.keymap.set("n", "<leader>st", function() Snacks.picker.pick("all_todos") end, { desc = "Search all todos" })
--- vim.keymap.set("n", "<leader>su", function() Snacks.picker.undo() end, { desc = "Search undotree" })
+vim.keymap.set("n", "<leader>su", function() Snacks.picker.undo() end, { desc = "Search undotree" })
 vim.keymap.set("n", "<leader>sv", function() Snacks.picker.cliphist() end, { desc = "Search clipboard history" })
 vim.keymap.set("n", "<leader>sx", function() Snacks.picker.qflist() end, { desc = "Search qflist" })
 vim.keymap.set("n", '<leader>s"', function() Snacks.picker.registers() end, { desc = "Search registers" })
@@ -110,6 +110,12 @@ vim.keymap.set("n", "<leader>tt", function() Snacks.terminal(nil, { win = { heig
 vim.keymap.set("n", "<leader>tv", function() Snacks.terminal(nil, { win = { position = "right" } }) end, { desc = "Terminal split" })
 vim.keymap.set("n", "<leader>tf", function() Snacks.terminal(nil, { win = { position = "float" } }) end, { desc = "Terminal float" })
 
+-- UI
+vim.keymap.set("n", "<leader>nn", function() Snacks.notifier.show_history() end, { desc = "Notification" })
+vim.keymap.set("n", "<leader>nm", "<cmd>messages<cr>", { desc = "Messages" })
+vim.keymap.set("n", "<leader>un", function() Snacks.notifier.hide() end, { desc = "Notifications dismiss" })
+vim.keymap.set("n", "<leader>uc", function() Snacks.picker.colorschemes() end, { desc = "Select colorschemes" })
+
 -- DEV
 vim.keymap.set({ "n", "v" }, "<leader>Dr", function() Snacks.debug.run() end, { desc = "Snacks run lua" })
 vim.keymap.set({ "n", "v" }, "<leader>Dm", function() Snacks.debug.metrics() end, { desc = "Snacks metrics" })
@@ -127,12 +133,6 @@ vim.keymap.set("n", "<leader>Ds", function()
   local measured = Snacks.debug.size(num)
   vim.notify(measured)
 end, { desc = "Snacks size" })
-
--- UI
-vim.keymap.set("n", "<leader>nn", function() Snacks.notifier.show_history() end, { desc = "Notification" })
-vim.keymap.set("n", "<leader>nm", "<cmd>messages<cr>", { desc = "Messages" })
-vim.keymap.set("n", "<leader>un", function() Snacks.notifier.hide() end, { desc = "Notifications dismiss" })
-vim.keymap.set("n", "<leader>uc", function() Snacks.picker.colorschemes() end, { desc = "Select colorschemes" })
 
 -- TOGGLE
 Snacks.toggle.animate():map("<leader>ua", { desc = "Toggle animate" })
