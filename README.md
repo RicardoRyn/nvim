@@ -10,7 +10,7 @@ English | [简体中文](docs/README.zh-CN.md)
 > the built-in `vim.pack` plugin manager and
 > the built-in `vim._core.ui2` notification UI.
 
-![nvim](./docs/assets/nvim.png)
+![nvim](docs/assets/nvim.png)
 
 ## Features
 
@@ -121,7 +121,7 @@ provide lightweight, self-contained logic:
 | `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)         |
 | `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                    |
 
-> `lua/utils/deprecated/` holds old configurations.
+> `lua/utils/deprecations/` holds old configurations.
 > None of these files is ever loaded; they are kept only as backups and references.
 > Delete the folder if you don't want it.
 
@@ -219,7 +219,7 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │   └── utils/                # Utility modules
 │       ├── buffer_actions/   # Buffer management
 │       ├── csv_view/         # CSV viewer (aligned columns, sticky header, large files)
-│       ├── deprecated/       # Archived configurations (not loaded)
+│       ├── deprecations/     # Archived configurations (not loaded)
 │       ├── heirline/         # Heirline statusline/tabline components
 │       ├── lazy/             # Defer plugin setup until a key or command is used
 │       ├── mini_nvim/        # mini.files helpers and clue integration

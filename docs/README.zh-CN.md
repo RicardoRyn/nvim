@@ -8,7 +8,7 @@
 > 需要 Neovim 0.12 或更高版本。本配置使用 0.12 引入的内置插件管理器
 > `vim.pack` 和消息界面 `vim._core.ui2`。
 
-![nvim](./docs/assets/nvim.png)
+![nvim](assets/nvim.png)
 
 ## 特性
 
@@ -114,7 +114,7 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 | `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`） |
 | `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）              |
 
-> `lua/utils/deprecated/` 存放旧配置。
+> `lua/utils/deprecations/` 存放旧配置。
 > 这些文件永远不会被加载，仅作为备份和参考保留。
 > 不需要的话可以直接删除该目录。
 
@@ -211,7 +211,7 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │   └── utils/                # 工具模块
 │       ├── buffer_actions/   # 缓冲区管理
 │       ├── csv_view/         # CSV 查看器（列对齐、固定表头、大文件）
-│       ├── deprecated/       # 归档配置（不加载）
+│       ├── deprecations/     # 归档配置（不加载）
 │       ├── heirline/         # Heirline 状态栏/标签栏组件
 │       ├── lazy/             # 延迟插件初始化，直到按键或命令被使用
 │       ├── mini_nvim/        # mini.files 辅助功能与 clue 集成
