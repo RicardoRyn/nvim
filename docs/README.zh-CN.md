@@ -122,7 +122,8 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 `lua/dev/` 直接加载本地插件仓库，不通过 `vim.pack` 安装：macOS/Linux 使用
 `~/repositories/nvim_dev/`，Windows 使用 `E:/git_repositories/nvim_dev/`。
-没有对应仓库时，不会自动安装。
+没有对应仓库时会弹出警告通知（不会自动安装）；加载出错由 `mini.misc.safely()`
+捕获并以警告展示，不会中断启动。
 
 - **jj-squash-hunk.nvim** — 用 `<leader>gs` 或 `:JJSquashHunk` 将光标下的
   改动块（hunk），或与可视选区重叠的所有改动块，合并到父变更 `@-`。

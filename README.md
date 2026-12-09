@@ -129,7 +129,8 @@ provide lightweight, self-contained logic:
 
 `lua/dev/` loads plugins from a local development checkout instead of `vim.pack`:
 `~/repositories/nvim_dev/` on macOS/Linux, `E:/git_repositories/nvim_dev/` on
-Windows. Missing checkouts are skipped silently.
+Windows. A missing checkout triggers a warning notification; load errors are
+caught by `mini.misc.safely()` and reported as warnings without breaking startup.
 
 - **jj-squash-hunk.nvim** — squash the hunk under the cursor (or hunks overlapping
   a visual selection) into `@-` via `<leader>gs` / `:JJSquashHunk`.
