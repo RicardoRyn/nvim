@@ -7,7 +7,7 @@ local VimModeCore = {
     return " " .. self.mode_names[self.mode] .. " "
   end,
   hl = function(self)
-    return { bg = self.mode_color(self.mode), bold = true }
+    return { fg = "black", bg = self.mode_color(self.mode), bold = true }
   end,
 }
 

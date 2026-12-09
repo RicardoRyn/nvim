@@ -37,12 +37,12 @@ separate(" ",
   ),
   if(
     empty,
-    "󰱒",
-    "󰏭"
+    "○",
+    "●"
   ),
   coalesce(
     truncate_end(29, description.first_line(), "…"),
-    "󰄱 "
+    ""
   )
 )
 ]],
@@ -52,7 +52,7 @@ local status_symbols = {
   conflicted = "💥",
   divergent = "🚧",
   immutable = "🔒",
-  empty = "󰱒",
+  empty = "○",
 }
 
 local cached_status = ""

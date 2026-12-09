@@ -81,7 +81,7 @@ local git_module = {
 local M = {
   init = function(self)
     local color_info = jj_log.get_color()
-    self.hl_color = { fg = "white", bg = color_info and color_info.fg or colors.gray }
+    self.hl_color = { fg = "black", bg = color_info and color_info.fg or colors.gray }
     vim.g.heirline_jjlog_bg = self.hl_color.bg
   end,
   hl = function(self)
