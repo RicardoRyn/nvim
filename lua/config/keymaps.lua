@@ -26,6 +26,7 @@ if not vim.g.vscode then
   vim.keymap.set("n", "<C-s>", "<cmd>:w<cr>", { desc = "Save file" })
   vim.keymap.set("v", "<C-c>", '"+y', { desc = "Copy to system clipboard" })
   vim.keymap.set("i", "<C-v>", "<C-r>+", { noremap = true, silent = true, desc = "Paste from system clipboard" })
+  vim.keymap.set("x", "<leader>v", function() require("utils.copy_reference").copy() end, { desc = "Copy selection reference to clipboard" })
   vim.keymap.set({ "i" }, "jk", "<Esc>", { desc = "Exit insert mode" })
   vim.keymap.set({ "n", "v" }, "j", "gj", { desc = "Next visual line" })
   vim.keymap.set({ "n", "v" }, "k", "gk", { desc = "Previous visual line" })
