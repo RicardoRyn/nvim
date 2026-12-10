@@ -54,7 +54,7 @@ local JJ_module = {
     return jj_log.is_jj_repo()
   end,
   provider = function()
-    return " " .. jj_log.get() .. " "
+    return " " .. jj_log.get_status_text() .. " "
   end,
   update = {
     "User",
@@ -80,8 +80,8 @@ local git_module = {
 
 local M = {
   init = function(self)
-    local color_info = jj_log.get_color()
-    self.hl_color = { fg = "black", bg = color_info and color_info.fg or colors.gray }
+    local status_style = jj_log.get_status_style()
+    self.hl_color = { fg = "black", bg = status_style and status_style.fg or colors.gray }
     vim.g.heirline_jjlog_bg = self.hl_color.bg
   end,
   hl = function(self)

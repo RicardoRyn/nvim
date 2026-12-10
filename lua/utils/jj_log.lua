@@ -1,16 +1,14 @@
 local M = {}
 
 -- Avoid jj process contention when Hunk.nvim or merge-tools.vimdiff triggers diff-related modes.
-local special_mode = require("utils.special_mode")
-
-if special_mode.is_active() then
+if require("utils.special_mode").is_active() then
   M.is_jj_repo = function()
     return false
   end
-  M.get = function()
+  M.get_status_text = function()
     return ""
   end
-  M.get_color = function()
+  M.get_status_style = function()
     return nil
   end
   return M
@@ -55,11 +53,10 @@ local status_symbols = {
   empty = "○",
 }
 
+local async = vim.async
 local cached_status = ""
 local is_exiting = false
-local running_job_id = nil
-local status_request_id = 0
-local debounce_timer = nil
+local refresh_task = nil
 local last_jj_root = nil
 
 local root_cache = {}
@@ -77,9 +74,65 @@ local function get_jj_root()
 end
 
 local function notify_status_updated()
-  vim.schedule(function()
+  if not is_exiting then
     vim.api.nvim_exec_autocmds("User", { pattern = "JJStatusUpdated" })
+  end
+end
+
+local function cancel_refresh()
+  local task = refresh_task
+  -- Invalidate the task before closing it so its completion cannot publish.
+  refresh_task = nil
+  if task then
+    task:close()
+  end
+end
+
+local function request_refresh(force_refresh, skip_debounce)
+  if is_exiting then
+    return
+  end
+
+  local jj_root = get_jj_root()
+  local root_changed = jj_root ~= last_jj_root
+  if not root_changed and not force_refresh then
+    return
+  end
+
+  cancel_refresh()
+  last_jj_root = jj_root
+  if root_changed and cached_status ~= "" then
+    cached_status = ""
+    vim.schedule(notify_status_updated)
+  end
+  if not jj_root then
+    return
+  end
+
+  local task = async.run(function()
+    if not skip_debounce then
+      async.sleep(100)
+    end
+    local ok, result = async.pawait(3, vim.system, jj_args, { cwd = jj_root, text = true })
+    return ok and result or nil
   end)
+  refresh_task = task
+  task:on_complete(vim.schedule_wrap(function(err, result)
+    if is_exiting or refresh_task ~= task then
+      return
+    end
+    refresh_task = nil
+    if get_jj_root() ~= jj_root then
+      return
+    end
+
+    if not err and result and result.code == 0 then
+      cached_status = " " .. vim.trim(result.stdout)
+    else
+      cached_status = ""
+    end
+    notify_status_updated()
+  end))
 end
 
 local function fg_from_hl(name, fallback)
@@ -90,77 +143,19 @@ local function fg_from_hl(name, fallback)
   return fallback
 end
 
-local function stop_running_job()
-  if running_job_id then
-    pcall(running_job_id.kill, running_job_id)
-    running_job_id = nil
-  end
-end
-
-local function update_status(force)
-  if is_exiting then
-    return
-  end
-
-  local jj_root = get_jj_root()
-
-  if not jj_root then
-    stop_running_job()
-    if cached_status ~= "" then
-      cached_status = ""
-      last_jj_root = nil
-      notify_status_updated()
-    end
-    return
-  end
-
-  if not force and jj_root == last_jj_root then
-    return
-  end
-  last_jj_root = jj_root
-
-  status_request_id = status_request_id + 1
-  local request_id = status_request_id
-
-  stop_running_job()
-
-  running_job_id = vim.system(jj_args, { cwd = jj_root, text = true }, function(result)
-    if request_id ~= status_request_id then
-      return
-    end
-
-    running_job_id = nil
-    if result.code == 0 then
-      cached_status = " " .. vim.trim(result.stdout)
-    else
-      cached_status = ""
-    end
-    notify_status_updated()
-  end)
-end
-
-local function debounced_update(force)
-  if debounce_timer then
-    debounce_timer:stop()
-  end
-  debounce_timer = vim.defer_fn(function()
-    update_status(force)
-  end, 100)
-end
-
 local augroup = vim.api.nvim_create_augroup("SetupJJLog", { clear = true })
 
 vim.api.nvim_create_autocmd("BufWritePost", {
   group = augroup,
   callback = function()
-    debounced_update(true)
+    request_refresh(true)
   end,
 })
 
 vim.api.nvim_create_autocmd("BufEnter", {
   group = augroup,
   callback = function()
-    debounced_update(false)
+    request_refresh(false)
   end,
 })
 
@@ -168,23 +163,32 @@ vim.api.nvim_create_autocmd("VimLeavePre", {
   group = augroup,
   callback = function()
     is_exiting = true
-    stop_running_job()
+    cancel_refresh()
   end,
 })
 
 vim.schedule(function()
-  update_status(true)
+  request_refresh(false, true)
 end)
 
+--- Check whether the current buffer belongs to a JJ workspace, using cwd for unnamed buffers.
+--- Always returns false in diff/merge mode, even inside a JJ workspace.
+---@return boolean
 M.is_jj_repo = function()
   return get_jj_root() ~= nil
 end
 
-M.get = function()
+--- Return the cached statusline text without running `jj` or waiting for it.
+--- Returns an empty string when no status is available. Listen for the `User JJStatusUpdated` event to redraw.
+---@return string
+M.get_status_text = function()
   return cached_status
 end
 
-M.get_color = function()
+--- Return the display style for the cached status, or nil if there is no status text.
+--- `fg` is a `#rrggbb` color and `gui` is `bold`.
+---@return { fg: string, gui: string }|nil
+M.get_status_style = function()
   if cached_status == "" then
     return nil
   end
