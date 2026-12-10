@@ -109,7 +109,7 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 | `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具（见 `lua/utils/snacks_nvim`） |
 | `icons.lua`      | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                             |
 | `jj_log`         | 显示在 heirline 状态栏中的 `jj log` 信息（见 `lua/utils/jj_log.lua`）                      |
-| `copy_reference` | 将可视选区的 `@path :Lx:Cy-...` 引用复制到剪贴板（见 `lua/utils/copy_reference.lua`）      |
+| `copy_reference` | 复制 `@path` 引用到剪贴板：普通模式下为整个文件，可视选区为 `@path :Lx:Cy-...`（见 `lua/utils/copy_reference.lua`） |
 | `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`） |
 | `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`） |
 | `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）              |
@@ -216,7 +216,7 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │       ├── lazy/             # 延迟插件初始化，直到按键或命令被使用
 │       ├── mini_nvim/        # mini.files 辅助功能与 clue 集成
 │       ├── snacks_nvim/      # Snacks.nvim 配置
-│       ├── copy_reference.lua # 复制可视选区引用到剪贴板
+│       ├── copy_reference.lua # 复制文件/选区引用到剪贴板
 │       ├── icons.lua         # 图标映射
 │       ├── jj_log.lua        # JJ log 辅助函数
 │       ├── snippets.lua      # mini.snippets 加载器（语言片段 + LSP 服务器）

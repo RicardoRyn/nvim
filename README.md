@@ -115,7 +115,7 @@ provide lightweight, self-contained logic:
 | `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools (see `lua/utils/snacks_nvim`)      |
 | `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                     |
 | `jj_log`         | `jj log` info shown in the heirline statusline (see `lua/utils/jj_log.lua`)                                        |
-| `copy_reference` | Copy an `@path :Lx:Cy-...` reference of the visual selection to the clipboard (see `lua/utils/copy_reference.lua`) |
+| `copy_reference` | Copy an `@path` reference to the clipboard: whole file in Normal mode, `@path :Lx:Cy-...` for the visual selection (see `lua/utils/copy_reference.lua`) |
 | `snippets`       | `mini.snippets` loader: language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)     |
 | `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)         |
 | `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                    |
@@ -223,7 +223,7 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │       ├── lazy/             # Defer plugin setup until a key or command is used
 │       ├── mini_nvim/        # mini.files helpers and clue integration
 │       ├── snacks_nvim/      # Snacks.nvim configuration
-│       ├── copy_reference.lua # Copy visual selection reference to clipboard
+│       ├── copy_reference.lua # Copy file/selection reference to clipboard
 │       ├── icons.lua         # Icon mappings
 │       ├── jj_log.lua        # JJ log helpers
 │       ├── snippets.lua      # mini.snippets loader (language snippets + LSP server)

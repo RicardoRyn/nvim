@@ -15,10 +15,10 @@ vim.keymap.set({ "n", "v" }, "B", "^", { desc = "Go to beginning of line" })
 vim.keymap.set("n", "<leader>ur", "<Cmd>nohlsearch<Bar>diffupdate<Bar>normal! <C-L><CR>", { desc = "UI redraw" })
 local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
 vim.keymap.set("n", "<leader>uR", function()
-    vim.cmd("nohlsearch")
-    vim.cmd("diffupdate")
-    vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
-    vim.cmd("redraw!")
+  vim.cmd("nohlsearch")
+  vim.cmd("diffupdate")
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+  vim.cmd("redraw!")
 end, { desc = "UI redraw" })
 
 if not vim.g.vscode then
@@ -26,7 +26,7 @@ if not vim.g.vscode then
   vim.keymap.set("n", "<C-s>", "<cmd>:w<cr>", { desc = "Save file" })
   vim.keymap.set("v", "<C-c>", '"+y', { desc = "Copy to system clipboard" })
   vim.keymap.set("i", "<C-v>", "<C-r>+", { noremap = true, silent = true, desc = "Paste from system clipboard" })
-  vim.keymap.set("x", "<leader>v", function() require("utils.copy_reference").copy() end, { desc = "Copy selection reference to clipboard" })
+  vim.keymap.set({ "n", "x" }, "<leader>v", function() require("utils.copy_reference").copy() end, { desc = "Copy file reference to clipboard" })
   vim.keymap.set({ "i" }, "jk", "<Esc>", { desc = "Exit insert mode" })
   vim.keymap.set({ "n", "v" }, "j", "gj", { desc = "Next visual line" })
   vim.keymap.set({ "n", "v" }, "k", "gk", { desc = "Previous visual line" })
@@ -84,10 +84,18 @@ if not vim.g.vscode then
       end
     end
   end
-  vim.keymap.set("n", "zh", function() scroll_mode("zh") end, { desc = "Scroll left" })
-  vim.keymap.set("n", "zl", function() scroll_mode("zl") end, { desc = "Scroll right" })
-  vim.keymap.set("n", "zH", function() scroll_mode("zH") end, { desc = "Scroll left half screen" })
-  vim.keymap.set("n", "zL", function() scroll_mode("zL") end, { desc = "Scroll right half screen" })
+  vim.keymap.set("n", "zh", function()
+    scroll_mode("zh")
+  end, { desc = "Scroll left" })
+  vim.keymap.set("n", "zl", function()
+    scroll_mode("zl")
+  end, { desc = "Scroll right" })
+  vim.keymap.set("n", "zH", function()
+    scroll_mode("zH")
+  end, { desc = "Scroll left half screen" })
+  vim.keymap.set("n", "zL", function()
+    scroll_mode("zL")
+  end, { desc = "Scroll right half screen" })
 
   -- -- Undotree
   -- vim.keymap.set("n", "<leader>su", function()
@@ -95,35 +103,150 @@ if not vim.g.vscode then
   --   require("undotree").open()
   -- end, { desc = "Search undotree" })
 else
-  vim.keymap.set("n", "<leader>ff", "<Cmd>lua require('vscode').call('workbench.action.quickOpenWithModes')<CR>", { desc = "Find Files" })
-  vim.keymap.set("n", "<leader><space>", "<Cmd>lua require('vscode').call('workbench.action.quickOpenWithModes')<CR>", { desc = "Find Files" })
-  vim.keymap.set("n", "<C-h>", "<Cmd>lua require('vscode').call('workbench.action.navigateLeft')<CR>", { desc = "Navigate Left" })
-  vim.keymap.set("n", "<C-l>", "<Cmd>lua require('vscode').call('workbench.action.navigateRight')<CR>", { desc = "Navigate Right" })
+  vim.keymap.set(
+    "n",
+    "<leader>ff",
+    "<Cmd>lua require('vscode').call('workbench.action.quickOpenWithModes')<CR>",
+    { desc = "Find Files" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader><space>",
+    "<Cmd>lua require('vscode').call('workbench.action.quickOpenWithModes')<CR>",
+    { desc = "Find Files" }
+  )
+  vim.keymap.set(
+    "n",
+    "<C-h>",
+    "<Cmd>lua require('vscode').call('workbench.action.navigateLeft')<CR>",
+    { desc = "Navigate Left" }
+  )
+  vim.keymap.set(
+    "n",
+    "<C-l>",
+    "<Cmd>lua require('vscode').call('workbench.action.navigateRight')<CR>",
+    { desc = "Navigate Right" }
+  )
   vim.api.nvim_exec2("nmap j gj", { output = false })
   vim.api.nvim_exec2("nmap k gk", { output = false })
-  vim.keymap.set({ "n", "v" }, "<leader>aa", "<Cmd>lua require('vscode').call('workbench.action.toggleAuxiliaryBar')<CR>", { desc = "Toggle Auxiliary Bar" })
+  vim.keymap.set(
+    { "n", "v" },
+    "<leader>aa",
+    "<Cmd>lua require('vscode').call('workbench.action.toggleAuxiliaryBar')<CR>",
+    { desc = "Toggle Auxiliary Bar" }
+  )
   vim.keymap.set("n", "u", "<Cmd>lua require('vscode').call('undo')<CR>", { desc = "Undo" })
   vim.keymap.set("n", "<C-r>", "<Cmd>lua require('vscode').call('redo')<CR>", { desc = "Redo" })
-  vim.keymap.set("v", "<leader>lf", "<Cmd>lua require('vscode').call('editor.action.formatSelection')<CR>", { desc = "Format Selection" })
-  vim.keymap.set("n", "<leader>lf", "<Cmd>lua require('vscode').call('editor.action.formatDocument')<CR>", { desc = "Format Document" })
-  vim.keymap.set("n", "<leader>ln", "<Cmd>lua require('vscode').call('editor.action.rename')<CR>", { desc = "Rename Symbol" })
-  vim.keymap.set("n", "]d", "<Cmd>lua require('vscode').call('editor.action.marker.next')<CR>", { desc = "Next Diagnostic" })
-  vim.keymap.set("n", "[d", "<Cmd>lua require('vscode').call('editor.action.marker.prev')<CR>", { desc = "Previous Diagnostic" })
+  vim.keymap.set(
+    "v",
+    "<leader>lf",
+    "<Cmd>lua require('vscode').call('editor.action.formatSelection')<CR>",
+    { desc = "Format Selection" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>lf",
+    "<Cmd>lua require('vscode').call('editor.action.formatDocument')<CR>",
+    { desc = "Format Document" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>ln",
+    "<Cmd>lua require('vscode').call('editor.action.rename')<CR>",
+    { desc = "Rename Symbol" }
+  )
+  vim.keymap.set(
+    "n",
+    "]d",
+    "<Cmd>lua require('vscode').call('editor.action.marker.next')<CR>",
+    { desc = "Next Diagnostic" }
+  )
+  vim.keymap.set(
+    "n",
+    "[d",
+    "<Cmd>lua require('vscode').call('editor.action.marker.prev')<CR>",
+    { desc = "Previous Diagnostic" }
+  )
   vim.keymap.set("n", "<leader>oo", "<Cmd>lua require('vscode').call('outline.focus')<CR>", { desc = "Focus Outline" })
-  vim.keymap.set("n", "<leader>ov", "<Cmd>lua require('vscode').call('outline.toggleVisibility')<CR>", { desc = "Toggle Outline" })
+  vim.keymap.set(
+    "n",
+    "<leader>ov",
+    "<Cmd>lua require('vscode').call('outline.toggleVisibility')<CR>",
+    { desc = "Toggle Outline" }
+  )
   vim.keymap.set("n", "za", "<Cmd>lua require('vscode').call('editor.toggleFold')<CR>", { desc = "Toggle Fold" })
-  vim.keymap.set("n", "L", "<Cmd>lua require('vscode').call('workbench.action.nextEditor')<CR>", { desc = "Next Buffer" })
-  vim.keymap.set("n", "H", "<Cmd>lua require('vscode').call('workbench.action.previousEditor')<CR>", { desc = "Previous Buffer" })
-  vim.keymap.set("n", "<leader>bd", "<Cmd>lua require('vscode').call('workbench.action.closeActiveEditor')<CR>", { desc = "Close Buffer" })
-  vim.keymap.set("n", "<leader>bo", "<Cmd>lua require('vscode').call('workbench.action.closeOtherEditors')<CR>", { desc = "Close Other Buffers" })
-  vim.keymap.set("n", "<leader>bl", "<Cmd>lua require('vscode').call('workbench.action.closeEditorsToTheLeft')<CR>", { desc = "Close Buffers Left" })
-  vim.keymap.set("n", "<leader>br", "<Cmd>lua require('vscode').call('workbench.action.closeEditorsToTheRight')<CR>", { desc = "Close Buffers Right" })
-  vim.keymap.set("n", "<leader>ba", "<Cmd>lua require('vscode').call('workbench.action.closeAllEditors')<CR>", { desc = "Close All Buffers" })
-  vim.keymap.set("n", "<leader>b<", "<Cmd>lua require('vscode').call('workbench.action.moveEditorLeftInGroup')<CR>", { desc = "Move Buffer Left" })
-  vim.keymap.set("n", "<leader>b>", "<Cmd>lua require('vscode').call('workbench.action.moveEditorRightInGroup')<CR>", { desc = "Move Buffer Right" })
-  vim.keymap.set("n", "<leader>e", "<Cmd>lua require('vscode').call('workbench.action.toggleSidebarVisibility')<CR>", { desc = "Toggle Sidebar" })
-  vim.keymap.set("n", "<leader>a", "<Cmd>lua require('vscode').call('workbench.action.toggleActivityBarVisibility')<CR>", { desc = "Toggle Activity Bar" })
-  vim.keymap.set("n", "<leader>uz", "<Cmd>lua require('vscode').call('workbench.action.toggleZenMode')<CR>", { desc = "Toggle Zen Mode" })
+  vim.keymap.set(
+    "n",
+    "L",
+    "<Cmd>lua require('vscode').call('workbench.action.nextEditor')<CR>",
+    { desc = "Next Buffer" }
+  )
+  vim.keymap.set(
+    "n",
+    "H",
+    "<Cmd>lua require('vscode').call('workbench.action.previousEditor')<CR>",
+    { desc = "Previous Buffer" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>bd",
+    "<Cmd>lua require('vscode').call('workbench.action.closeActiveEditor')<CR>",
+    { desc = "Close Buffer" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>bo",
+    "<Cmd>lua require('vscode').call('workbench.action.closeOtherEditors')<CR>",
+    { desc = "Close Other Buffers" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>bl",
+    "<Cmd>lua require('vscode').call('workbench.action.closeEditorsToTheLeft')<CR>",
+    { desc = "Close Buffers Left" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>br",
+    "<Cmd>lua require('vscode').call('workbench.action.closeEditorsToTheRight')<CR>",
+    { desc = "Close Buffers Right" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>ba",
+    "<Cmd>lua require('vscode').call('workbench.action.closeAllEditors')<CR>",
+    { desc = "Close All Buffers" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>b<",
+    "<Cmd>lua require('vscode').call('workbench.action.moveEditorLeftInGroup')<CR>",
+    { desc = "Move Buffer Left" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>b>",
+    "<Cmd>lua require('vscode').call('workbench.action.moveEditorRightInGroup')<CR>",
+    { desc = "Move Buffer Right" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>e",
+    "<Cmd>lua require('vscode').call('workbench.action.toggleSidebarVisibility')<CR>",
+    { desc = "Toggle Sidebar" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>a",
+    "<Cmd>lua require('vscode').call('workbench.action.toggleActivityBarVisibility')<CR>",
+    { desc = "Toggle Activity Bar" }
+  )
+  vim.keymap.set(
+    "n",
+    "<leader>uz",
+    "<Cmd>lua require('vscode').call('workbench.action.toggleZenMode')<CR>",
+    { desc = "Toggle Zen Mode" }
+  )
 end
 
 if vim.g.neovide then
