@@ -6,7 +6,8 @@ require("utils.lazy").register({
   setup = function()
     local MiniFilesExts = require("utils.mini_nvim.mini_files")
 
-    require("mini.files").setup({
+    local MiniFiles = require("mini.files")
+    MiniFiles.setup({
       content = {
         filter = MiniFilesExts.filter_hide,
       },
@@ -19,14 +20,16 @@ require("utils.lazy").register({
       },
     })
 
+    local group = vim.api.nvim_create_augroup("SetupMiniFilesExts", { clear = true })
     vim.api.nvim_create_autocmd("User", {
-      group = vim.api.nvim_create_augroup("SetupMiniFilesExts", { clear = true }),
+      group = group,
       pattern = "MiniFilesBufferCreate",
       callback = function(args)
         MiniFilesExts.setup_keymaps(args.data.buf_id)
       end,
     })
 
+    require("utils.mini_nvim.files_image_preview").setup(MiniFiles, group)
     require("utils.mini_nvim.files_clue").setup()
   end,
   -- stylua: ignore

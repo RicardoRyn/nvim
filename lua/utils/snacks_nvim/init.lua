@@ -2,6 +2,13 @@ local indent = require("utils.snacks_nvim.indent")
 local picker = require("utils.snacks_nvim.picker")
 local sys = require("utils.system")
 
+table.insert(require("snacks.image.terminal").envs(), {
+  name = "rex",
+  terminal = "rex",
+  supported = true,
+  placeholders = true,
+})
+
 require("snacks").setup({
   bigfile = { enabled = true },
   debug = { enabled = true },
