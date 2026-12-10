@@ -5,8 +5,8 @@
 > [!IMPORTANT]
 > 这不是 Neovim 发行版，而是我个人在用的配置，分享出来供大家参考。
 >
-> 需要 Neovim 0.12 或更高版本。本配置使用 0.12 引入的内置插件管理器
-> `vim.pack` 和消息界面 `vim._core.ui2`。
+> 需要 Neovim 0.13 或更高版本。本配置使用内置插件管理器 `vim.pack`、
+> 它的原生 Ex 命令，以及消息界面 `vim._core.ui2`。
 
 ![nvim](assets/nvim.png)
 
@@ -22,12 +22,12 @@
 如果想停用某个插件但保留已安装的文件，可以将它移到 `disabled_specs`。
 其中的插件不会加载，也不会被当作孤儿插件清理。
 
-| 命令                    | 快捷键       | 说明                             |
-| ----------------------- | ------------ | -------------------------------- |
-| `:PackStatus [name...]` | `<leader>Ps` | 查看插件状态（离线，不下载）     |
-| `:PackUpdate [name...]` | `<leader>Pu` | 拉取更新并在确认缓冲区中审查     |
-| `:PackUpdate!`          | `<leader>PU` | 立即更新，跳过确认               |
-| `:PackDel <name...>`    | 无           | 删除指定的插件                   |
+| 命令                              | 快捷键       | 说明                         |
+| --------------------------------- | ------------ | ---------------------------- |
+| `:packupdate ++offline [name...]` | `<leader>Ps` | 离线查看已有更新，不拉取     |
+| `:packupdate [name...]`           | `<leader>Pu` | 拉取更新，应用前先审查       |
+| `:packupdate! [name...]`          | `<leader>PU` | 跳过确认，直接应用更新       |
+| `:packdel <name...>`              | 无           | 删除指定的未激活插件         |
 
 ### 启动
 
@@ -606,7 +606,7 @@ NVIM_APPNAME=nvim-rr nvim
 > 本配置会自动清理 `stdpath("data")/site/pack/core/opt` 下
 > 安装失败留下的空插件目录，并重试安装这些插件。
 >
-> 本配置仅在 Neovim 0.12 稳定版上测试过；不覆盖 nightly 版本。
+> 请使用 Neovim 稳定版；不覆盖 nightly 版本。
 
 ## 许可证
 

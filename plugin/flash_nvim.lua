@@ -189,6 +189,7 @@ require("utils.lazy").register({
       jump = {
         pos = "end",
       },
+      char = { enabled = false },
     })
   end,
   -- stylua: ignore

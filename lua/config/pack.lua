@@ -57,19 +57,6 @@ local disabled_specs = {
   -- { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
 }
 
-local function get_names_from_vimpack(arg_lead)
-  local installed = vim.pack.get(nil, { info = false })
-  local names = {}
-  for _, p in ipairs(installed) do
-    local name = p.spec.name
-    if name:lower():find(arg_lead:lower(), 1, true) == 1 then
-      table.insert(names, name)
-    end
-  end
-  table.sort(names)
-  return names
-end
-
 local function get_names_from_spec(spec)
   local name
   if spec.name then
@@ -141,38 +128,14 @@ local function sync()
   end
 end
 
-vim.api.nvim_create_user_command(
-  "PackUpdate",
-  function(opts)
-    local targets = #opts.fargs > 0 and opts.fargs or nil
-    local force = opts.bang
-    if targets then
-      vim.notify("Checking updates for: " .. table.concat(targets, ", "), vim.log.levels.INFO)
-    else
-      vim.notify("Checking updates for all plugins...", vim.log.levels.INFO)
-    end
-    vim.pack.update(targets, { force = force })
-  end,
-  { nargs = "*", bang = true, complete = get_names_from_vimpack, desc = "Update plugins (use ! to skip confirmation)" }
-)
-
-vim.api.nvim_create_user_command("PackDel", function(opts)
-  vim.pack.del(opts.fargs)
-end, { nargs = "+", complete = get_names_from_vimpack, desc = "Delete plugins" })
-
-vim.api.nvim_create_user_command("PackStatus", function(opts)
-  local targets = #opts.fargs > 0 and opts.fargs or nil
-  vim.pack.update(targets, { offline = true })
-end, { nargs = "*", complete = get_names_from_vimpack, desc = "Check plugins status without downloading" })
-
 remove_empty_plugin_dirs()
 vim.pack.add(active_specs)
 sync()
 
 if not vim.g.vscode then
-  vim.keymap.set("n", "<leader>Ps", "<cmd>PackStatus<cr>", { desc = "Pack status" })
-  vim.keymap.set("n", "<leader>Pu", "<cmd>PackUpdate<cr>", { desc = "Pack update" })
-  vim.keymap.set("n", "<leader>PU", "<cmd>PackUpdate!<cr>", { desc = "Pack update (no confirmation)" })
+  vim.keymap.set("n", "<leader>Ps", "<cmd>packupdate ++offline<cr>", { desc = "Pack status" })
+  vim.keymap.set("n", "<leader>Pu", "<cmd>packupdate<cr>", { desc = "Pack update" })
+  vim.keymap.set("n", "<leader>PU", "<cmd>packupdate!<cr>", { desc = "Pack update (no confirmation)" })
 
   -- Snacks is special, load it here for debug functionality
   require("mini.misc").safely("now", function()

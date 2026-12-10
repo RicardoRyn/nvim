@@ -6,9 +6,8 @@ English | [简体中文](docs/README.zh-CN.md)
 > This is NOT a Neovim distribution.
 > It's my personal setup shared for reference and inspiration.
 >
-> Neovim 0.12+. This config relies on features introduced in 0.12:
-> the built-in `vim.pack` plugin manager and
-> the built-in `vim._core.ui2` notification UI.
+> Requires Neovim 0.13 or later. This config uses the built-in `vim.pack`
+> plugin manager, its native Ex commands, and the `vim._core.ui2` notification UI.
 
 ![nvim](docs/assets/nvim.png)
 
@@ -24,12 +23,12 @@ orphans and deleted automatically the next time Neovim starts.
 To put a plugin aside temporarily but keep it on disk, add it to `disabled_specs`.
 Those entries are not loaded, but they are protected and never treated as orphans.
 
-| Command                 | Keymap       | Description                                            |
-| ----------------------- | ------------ | ------------------------------------------------------ |
-| `:PackStatus [name...]` | `<leader>Ps` | Show plugin status without downloading (offline)       |
-| `:PackUpdate [name...]` | `<leader>Pu` | Fetch updates and review them in a confirmation buffer |
-| `:PackUpdate!`          | `<leader>PU` | Update immediately, skip confirmation                  |
-| `:PackDel <name...>`    | none         | Delete the given plugins                               |
+| Command                            | Keymap       | Description                                   |
+| ---------------------------------- | ------------ | --------------------------------------------- |
+| `:packupdate ++offline [name...]`  | `<leader>Ps` | Review available updates without fetching     |
+| `:packupdate [name...]`            | `<leader>Pu` | Fetch updates and review them before applying |
+| `:packupdate! [name...]`           | `<leader>PU` | Apply updates without confirmation            |
+| `:packdel <name...>`               | none         | Delete the specified inactive plugins         |
 
 ### Startup
 
@@ -614,8 +613,7 @@ After first launch:
 > This configuration will automatically clean up empty plugin directories left behind by failed
 > installations under `stdpath("data")/site/pack/core/opt` and retry installing those plugins.
 >
-> This setup is only tested on Neovim 0.12 stable; nightly builds are not
-> covered.
+> Use a stable Neovim release; nightly builds are not covered.
 
 ## License
 
