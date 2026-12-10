@@ -23,8 +23,8 @@ require("mini.misc").safely("later", function()
     ["ac"] = { query = "@class.outer", desc = "around class" },
     ["ic"] = { query = "@class.inner", desc = "inner class" },
     -- logic
-    ["ad"] = { query = "@conditional.outer", desc = "around con[d]itional" },
-    ["id"] = { query = "@conditional.inner", desc = "inner con[d]itional" },
+    ["an"] = { query = "@conditional.outer", desc = "around co[n]ditional" },
+    ["in"] = { query = "@conditional.inner", desc = "inner co[n]ditional" },
     ["ao"] = { query = "@loop.outer", desc = "around l[o]op" },
     ["io"] = { query = "@loop.inner", desc = "inner l[o]op" },
     -- markdown code block
@@ -50,7 +50,7 @@ require("mini.misc").safely("later", function()
   local move_maps = {
     ["f"] = { query = "@function.outer", desc = "function" },
     ["o"] = { query = { "@loop.inner", "@loop.outer" }, desc = "l[o]op" },
-    ["d"] = { query = { "@conditional.inner", "@conditional.outer" }, desc = "co[n]ditional" },
+    ["n"] = { query = { "@conditional.inner", "@conditional.outer" }, desc = "co[n]ditional" },
     ["c"] = { query = "@class.outer", desc = "class" },
     ["k"] = { query = "@code_cell.outer", desc = "code cell" },
     ["z"] = { query = "@fold", desc = "fold", source = "folds" },
