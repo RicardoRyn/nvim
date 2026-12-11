@@ -5,42 +5,74 @@
 > [!IMPORTANT]
 > 这不是 Neovim 发行版，而是我个人在用的配置，分享出来供大家参考。
 >
-> 需要 Neovim 0.13 或更高版本。本配置使用内置插件管理器 `vim.pack`、
-> 它的原生 Ex 命令，以及消息界面 `vim._core.ui2`。
+> 本配置使用内置插件管理器 `vim.pack` 以及 `vim._core.ui2` 消息界面。
+> 需要 Neovim 0.13 或更高版本。
+> 请使用 Neovim 稳定版；不覆盖 nightly 版本。
 
 ![nvim](assets/nvim.png)
+
+## 试用
+
+设置一个不同的 `NVIM_APPNAME`，即可在隔离的 Neovim 环境中运行，
+不影响现有的配置、插件或会话：
+
+```bash
+# 使用 jj
+jj git clone https://github.com/RicardoRyn/nvim "${XDG_CONFIG_HOME:-$HOME/.config}/nvim-rr"
+NVIM_APPNAME=nvim-rr nvim
+
+# 或
+# 使用 git
+git clone https://github.com/RicardoRyn/nvim "${XDG_CONFIG_HOME:-$HOME/.config}/nvim-rr"
+NVIM_APPNAME=nvim-rr nvim
+```
+
+> 国内用户可以尝试这些镜像：
+>
+> - [Gitee](https://gitee.com/RicardoRyn/nvim)
+> - [Codeberg](https://codeberg.org/RicardoRyn/nvim)
+> - [Tangled](https://tangled.org/ricardoryn.tngl.sh/nvim)
+
+首次启动后：
+
+1. 打开 `:Mason`，检查 `plugin/mason_nvim.lua` 中列出的语言服务器、
+   格式化器和调试适配器的自动安装情况。
+2. 安装完成后，运行 `:checkhealth` 验证依赖和 LSP 配置。
+3. 按需自行定制。
+
+> [!IMPORTANT]
+> 如果首次启动时遇到大量报错，
+> 可能是 `vim.pack` 安装过程中网络问题导致部分插件安装失败。
+> 这种情况下只需重启 Neovim。
+> 本配置会自动清理 `stdpath("data")/site/pack/core/opt` 下
+> 安装失败留下的空插件目录，并重试安装这些插件。
 
 ## 特性
 
 ### 插件管理
 
 插件由 `vim.pack` 管理；插件列表位于 `lua/config/pack.lua`。
+各插件的配置放在 `plugins/` 目录中，每个插件对应一个配置文件，文件名严格遵循 `<插件名>.lua` 的格式，并将插件名中的所有非字母和数字字符替换为 `_`。
+例如，venv-selector.nvim 对应的配置文件名应为 venv_selector_nvim.lua。
 
-已安装但不再被本配置声明的插件会被视为孤儿插件，
-并在下次启动 Neovim 时自动删除。
-
-如果想停用某个插件但保留已安装的文件，可以将它移到 `disabled_specs`。
+已安装但不再被本配置声明的插件会被视为孤儿插件，并在下次启动 Neovim 时自动删除。
+如果想停用某个插件但保留已安装的文件，请将其从 `active_specs` 移到 `disabled_specs`。
 其中的插件不会加载，也不会被当作孤儿插件清理。
 
 | 命令                              | 快捷键       | 说明                         |
 | --------------------------------- | ------------ | ---------------------------- |
-| `:packupdate ++offline [name...]` | `<leader>Ps` | 离线查看已有更新，不拉取     |
+| `:packupdate ++offline [name...]` | `<leader>Ps` | 只查看本地已知的更新，不拉取 |
 | `:packupdate [name...]`           | `<leader>Pu` | 拉取更新，应用前先审查       |
 | `:packupdate! [name...]`          | `<leader>PU` | 跳过确认，直接应用更新       |
 | `:packdel <name...>`              | 无           | 删除指定的未激活插件         |
 
-### 启动
+### 启动速度
 
-已启用 `vim.loader`，编译后的 Lua 模块会被缓存，后续启动更快。
+自定义 `:StartupTime` 命令。
 
-补全由 `mini.completion` 和 `mini.snippets` 提供，在打开第一个普通文件缓冲区时
-才初始化，见 `plugin/mini_completion.lua`。`lua/utils/snippets.lua` 按语言加载
-`snippets/` 中的代码片段，并启动提供片段补全的 LSP 服务器。
-
-`:StartupTime` 本身不做任何测量。它读取 `nvim --startuptime <log_file>`
-写出的日志，并报告最后一条 `--- NVIM STARTED ---` 行上的耗时。
-所以你必须用 `--startuptime` 启动 Neovim，
-或通过 `NVIM_STARTUP_LOG` 指向该日志路径。
+`:StartupTime` 本身不做任何测量。它读取 `nvim --startuptime <log_file>` 写出的日志，
+并报告最后一条 `--- NVIM STARTED ---` 行上的耗时。
+所以须用 `--startuptime` 启动 Neovim，或通过 `NVIM_STARTUP_LOG` 指向该日志路径。
 
 每次手动敲 `nvim --startuptime <log_file>` 太繁琐，可以在 `.bashrc` 里
 包装 `nvim` 命令，让每次启动都自动传入日志并在退出时删除：
@@ -57,16 +89,13 @@ function nvim() {
 }
 ```
 
-> 你完全可以忽略启动耗时，甚至永远不用 `:StartupTime`。
-> 至少在我的日常使用中，这套配置启动得足够快。
-
 ### Treesitter
 
-本配置使用 [`nvim-treesitter`](https://github.com/nvim-treesitter/nvim-treesitter)
-管理 Tree-sitter 解析器及其查询文件，为 Neovim 提供基于语法树的编辑特性。
-安装解析器需要 [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md)
-来构建。请确保该 CLI 已安装并在你的 `PATH` 中。
+本配置使用 [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) 管理 Tree-sitter 解析器及其查询文件，
+为 Neovim 提供基于语法树的编辑功能。
+独立运行时会自动安装 `plugin/nvim_treesitter.lua` 中列出的解析器，并在当前文件类型有可用解析器时启用高亮。
 
+安装解析器前，请确保 `PATH` 中有 [tree-sitter-cli](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md)。
 如果你使用 cargo：
 
 ```bash
@@ -77,8 +106,7 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 ### LSP
 
-`lsp/` 内置了六个预配置的语言服务器，通过 `lua/config/lsp.lua` 中的
-`vim.lsp.enable()` 启用：
+`lsp/` 提供六种语言服务器的配置，由 `lua/config/lsp.lua` 中的 `vim.lsp.enable()` 启用：
 
 - `lua_ls`
 - `pyright`
@@ -98,21 +126,21 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 有些小功能不必单独装插件，由下面这些自定义模块实现：
 
-| 模块             | 说明                                                                                       |
-| ---------------- | ------------------------------------------------------------------------------------------ |
-| `sessions`       | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                       |
-| `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；供 heirline 标签栏使用（见 `lua/utils/buffer_actions`）  |
-| `csv_view`       | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                              |
-| `heirline`       | 状态栏（15+ 组件）与标签栏（bufferline / tabpages）构建块（`lua/utils/heirline`）          |
-| `lazy`           | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                      |
-| `mini_nvim`      | 部分 `mini.nvim` 插件的扩展：`mini.files` 辅助功能与 clue 集成（见 `lua/utils/mini_nvim`） |
-| `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具（见 `lua/utils/snacks_nvim`） |
-| `icons.lua`      | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                             |
-| `jj_log`         | 显示在 heirline 状态栏中的 `jj log` 信息（见 `lua/utils/jj_log.lua`）                      |
+| 模块             | 说明                                                                                                                |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `sessions`       | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                                                |
+| `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；供 heirline 标签栏使用（见 `lua/utils/buffer_actions`）                           |
+| `csv_view`       | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                                                       |
+| `heirline`       | 状态栏组件与标签栏（bufferline / tabpages）构建块（`lua/utils/heirline`）                                           |
+| `lazy`           | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                                               |
+| `mini_nvim`      | 部分 `mini.nvim` 插件的扩展：`mini.files` 辅助功能、PNG 预览与 clue 集成（见 `lua/utils/mini_nvim`）                |
+| `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具（见 `lua/utils/snacks_nvim`）                        |
+| `icons.lua`      | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                                                      |
+| `jj_log`         | 供 Heirline 状态栏使用的异步 `jj log` 缓存（见 `lua/utils/jj_log.lua`）                                             |
 | `copy_reference` | 复制 `@path` 引用到剪贴板：普通模式下为整个文件，可视选区为 `@path :Lx:Cy-...`（见 `lua/utils/copy_reference.lua`） |
-| `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`） |
-| `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`） |
-| `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）              |
+| `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`）                 |
+| `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`）                          |
+| `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）                                       |
 
 > `lua/utils/deprecations/` 存放旧配置。
 > 这些文件永远不会被加载，仅作为备份和参考保留。
@@ -122,23 +150,21 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 `lua/dev/` 直接加载本地插件仓库，不通过 `vim.pack` 安装：macOS/Linux 使用
 `~/repositories/nvim_dev/`，Windows 使用 `E:/git_repositories/nvim_dev/`。
-没有对应仓库时会弹出警告通知（不会自动安装）；加载出错由 `mini.misc.safely()`
-捕获并以警告展示，不会中断启动。
+没有对应仓库时会弹出警告通知（不会自动安装）。
 
 - **jj-squash-hunk.nvim** — 用 `<leader>gs` 或 `:JJSquashHunk` 将光标下的
   改动块（hunk），或与可视选区重叠的所有改动块，合并到父变更 `@-`。
 - **rex-navigator.nvim** — `Ctrl-h/j/k/l` 先在 Neovim 分屏间导航，到达边缘后
   切换到 Rex 面板。映射仅在 Rex 会话（`REX_BLOCK`）内激活，
-  且必须同时安装 Rex 端的配套模块（见该插件的 README）。
+  且必须同时安装 Rex 端的配套模块。
 
 ### VSCode 集成
 
 本配置通过 [VSCode Neovim](https://github.com/vscode-neovim/vscode-neovim)
 支持在 VSCode 中进行模式化编辑。
 
-> 我平时需要编辑 Jupyter Notebook，而 Neovim 对它的支持比较有限。
-> 所以我用 VSCode 编辑 Notebook，再通过这个扩展保留熟悉的 Neovim 操作方式，
-> 用起来效果不错。
+> 我平时需要编辑 Jupyter Notebook，而 Neovim 对它的支持有限。
+> 所以我用 VSCode 编辑 Notebook，再通过这个扩展保留熟悉的 Neovim 操作方式。
 
 #### 设置
 
@@ -146,29 +172,29 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 2. **在 VSCode 设置（`settings.json`）中配置该扩展**：
 
-   ```json
+   ```jsonc
    {
      // vscode-neovim
      "vscode-neovim.neovimClean": false,
      "extensions.experimental.affinity": {
-       "asvetliakov.vscode-neovim": 1
+       "asvetliakov.vscode-neovim": 1,
      },
      "vscode-neovim.compositeKeys": {
        "jk": {
-         "command": "vscode-neovim.escape"
-       }
-     }
+         "command": "vscode-neovim.escape",
+       },
+     },
    }
    ```
 
 3. 为了获得更好的体验，还需要在 VSCode 的 `keybindings.json` 中配置一些快捷键。
-   参考我的[设置](docs/Code/keybindings.json)。
+   参考仓库中的 [keybindings.json](Code/keybindings.json)。
 
 #### VSCode 中可用的插件
 
 `vim.pack` 在两种环境中添加相同的插件声明。大多数插件配置脚本在
-`vim.g.vscode` 被设置时会跳过初始化，把 UI 和终端留给 VSCode。
-以下编辑类插件会在 VSCode 中配置：
+`vim.g.vscode` 被设置时会跳过初始化，把界面和终端留给 VSCode。
+只有以下编辑类插件会在 VSCode 中配置：
 
 - **flash.nvim** - 快速光标跳转
 - **mini.ai** - 增强文本对象，编辑更智能
@@ -214,7 +240,7 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │       ├── deprecations/     # 归档配置（不加载）
 │       ├── heirline/         # Heirline 状态栏/标签栏组件
 │       ├── lazy/             # 延迟插件初始化，直到按键或命令被使用
-│       ├── mini_nvim/        # mini.files 辅助功能与 clue 集成
+│       ├── mini_nvim/        # mini.files 辅助功能、PNG 预览与 clue 集成
 │       ├── snacks_nvim/      # Snacks.nvim 配置
 │       ├── copy_reference.lua # 复制文件/选区引用到剪贴板
 │       ├── icons.lua         # 图标映射
@@ -432,6 +458,7 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 │   ├── W - 相同单词高亮开关
 │   ├── z - 窗口最大化开关
 │   └── Z - Zen 模式开关
+├── v - 复制文件或选区引用
 ├── z - Zoxide
 ├── . - 临时缓冲区
 └── / (Grep)
@@ -448,34 +475,31 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 **移动与导航**
 
 - `jk` - 退出插入模式
+- `j` / `k` - 按屏幕行移动；`gj` / `gk` - 按缓冲区中的实际行移动
+- `Ctrl+方向键` - 调整当前分屏大小
 - `xx` - Flash 跳转
 - `X` - Flash treesitter 搜索
 - `xw` / `xr` - Flash 跳转到光标下单词 / 恢复上次搜索
 - `xh` / `xl` - Flash 跳转到词首 / 词尾
 - `xj` / `xk` - Flash 跳转到下方 / 上方某行
-- `r` / `R`（operator-pending 模式）- 远程 Flash / treesitter 搜索
+- `r` / `R`（操作符等待模式）- 远程 Flash / Tree-sitter 搜索（`R` 也可在可视模式使用）
 - `Ctrl+s`（命令行模式）- Flash 搜索开关
-- `;` / `,` - 重复上次文本对象移动
+- `;` / `,` - 向前/向后重复上次 Tree-sitter 跳转
 - `Shift+h` / `Shift+l` - 上一个/下一个缓冲区
-- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - 在 Rex 会话内，
-  rex-navigator.nvim（本地开发插件）先在 Neovim 分屏间导航，
-  到达边缘后切换到 Rex 面板。Rex 之外这些键保持默认行为。
+- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l`（需要 rex 终端，见 `lua/dev/rex_navigator_nvim.lua`）
 - `]h` / `gh` - 下一个 hunk
 - `[h` / `gH` - 上一个 hunk
 - `]H` / `[H` - 最后一个/第一个 hunk
 
 **文本对象与编辑**
 
-- `ciq`、`dab`、`yiw` - 增强文本对象（mini.ai）
+- `ciq` / `daB` - 修改引号内文本 / 删除整个缓冲区的内容（`mini.ai`）
 - `saiw"`、`sr'"`、`sd'` - 包围操作（mini.surround）
 - `E` / `B` - 跳到行尾/行首
 - `w` / `e` / `b` / `ge` - 子词感知的单词移动（nvim-spider）
-- `<leader>v`（可视模式）- 将精确的选区引用
-  （`@path :L142-L149` 或 `@path :L146:C7-L148:C9`）复制到剪贴板
+- `<leader>v` - 普通模式复制整个文件的 `@path` 引用；可视模式复制带范围的引用，例如 `@path :L146:C7-L148:C9`。
 - `<b` / `>b` - 在标签栏中左移/右移当前缓冲区（可在按键前输入移动次数）
-- `zh` / `zl` / `zH` / `zL` - 进入横向滚动模式；持续按
-  `h`/`l`（或 `H`/`L`）滚动，按其他任意键退出
-- `Ctrl+s` - 保存文件；`Ctrl+c`（可视）/ `Ctrl+v`（插入）- 系统剪贴板复制/粘贴
+- `zh` / `zl` / `zH` / `zL` - 进入横向滚动模式；持续按 `h`/`l`（或 `H`/`L`）滚动，按其他任意键退出
 
 **搜索与替换**
 
@@ -541,20 +565,18 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - `Shift+l` - 下一个缓冲区
 - `Ctrl+h` / `Ctrl+l` - 切换到左侧/右侧窗口（VSCode 的 `keybindings.json` 中也有对应设置）
 - `Ctrl+o` / `Ctrl+i` - 后退/前进跳转历史
-- `]d` / `[d` - VSCode 侧最初把它们映射为下一个/上一个诊断；
-  nvim-treesitter-textobjects 初始化后，它们跳转到下一个/上一个条件语句开头。
-- `]D` / `[D` - 下一个/上一个条件语句结尾（treesitter）
 - `za` - 折叠开关
 
 **编辑**
 
 - `u` / `Ctrl+r` - 撤销/重做
-- `Ctrl+d` / `Ctrl+u` - 光标向下/向上移动 5 行
+- `Ctrl+d` / `Ctrl+u` - 光标向下/向上移动 5 个屏幕行
 - `Ctrl+y` - 接受内联建议（VSCode 原生）
+- `Tab` - 接受当前可见的下一步编辑建议（VSCode 原生）
 
 **文本对象**
 
-- `ciq`、`dab`、`yiw` - 增强文本对象
+- `ciq` / `daB` - 修改引号内文本 / 删除整个缓冲区的内容（`mini.ai`）
 - `saiw"`、`sr'"`、`sd'` - 包围操作
 
 **Jupyter Notebook 单元格操作**
@@ -576,42 +598,8 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - `Ctrl+Shift+=` - 面板最大化开关
 - `Ctrl+Backtick` - 集成终端未聚焦时打开外部终端
 
-## 试用
-
-设置一个不同的 `NVIM_APPNAME`，即可在隔离的 Neovim 环境中运行，
-不影响你现有的配置、插件或会话：
-
-```bash
-jj git clone https://github.com/RicardoRyn/nvim "${XDG_CONFIG_HOME:-$HOME/.config}/nvim-rr"
-NVIM_APPNAME=nvim-rr nvim
-```
-
-> 国内用户可以尝试这些镜像：
->
-> - [Gitee](https://gitee.com/RicardoRyn/nvim)
-> - [Codeberg](https://codeberg.org/RicardoRyn/nvim)
-> - [Tangled](https://tangled.org/ricardoryn.tngl.sh/nvim)
-
-首次启动后：
-
-1. 打开 `:Mason`，检查 `plugin/mason_nvim.lua` 中列出的语言服务器、
-   格式化器和调试适配器的自动安装情况。
-2. 安装完成后，运行 `:checkhealth` 验证依赖和 LSP 配置。
-3. 按需自行定制。
-
-> [!IMPORTANT]
-> 如果首次启动时遇到大量报错，
-> 可能是 `vim.pack` 安装过程中网络问题导致部分插件安装失败。
-> 这种情况下只需重启 Neovim。
-> 本配置会自动清理 `stdpath("data")/site/pack/core/opt` 下
-> 安装失败留下的空插件目录，并重试安装这些插件。
->
-> 请使用 Neovim 稳定版；不覆盖 nightly 版本。
-
-## 许可证
+## 贡献
 
 如有建议，欢迎提 [issue](https://github.com/RicardoRyn/nvim/issues) 或提交 [PR](https://github.com/RicardoRyn/nvim/pulls)。
-
----
 
 [MIT 许可证](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
