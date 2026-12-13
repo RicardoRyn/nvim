@@ -195,4 +195,25 @@ function M.close(bufnr)
   pcall(vim.api.nvim_buf_delete, bufnr, { force = false })
 end
 
+---@param exclude number|nil Buffer to keep open.
+local function close_unpinned(exclude)
+  for _, bufnr in ipairs(order.get_buffer_order()) do
+    if bufnr ~= exclude and not pin.is_pinned(bufnr) then
+      M.close(bufnr)
+    end
+  end
+end
+
+function M.close_current()
+  M.close(vim.api.nvim_get_current_buf())
+end
+
+function M.close_all()
+  close_unpinned()
+end
+
+function M.close_others()
+  close_unpinned(vim.api.nvim_get_current_buf())
+end
+
 return M

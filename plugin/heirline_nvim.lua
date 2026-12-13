@@ -5,7 +5,7 @@ end
 require("mini.misc").safely("now", function()
   local colors = require("utils.heirline.colors")
   local align = { provider = "%=" }
-  local separator = { provider = "▏", hl = { fg = colors.gray, bg = colors.background  } }
+  local separator = { provider = "▏", hl = { fg = colors.gray, bg = colors.background } }
   local Statusline = require("utils.heirline.statusline")
   local Tabline = require("utils.heirline.tabline")
 
@@ -20,11 +20,12 @@ require("mini.misc").safely("now", function()
       Statusline.file_others,
       Statusline.file_name_block,
       Statusline.diff,
+      align,
+      Statusline.cmdline.MulticursorCount,
       Statusline.cmdline.MacroRec,
-      align,
-      align,
-      Statusline.cmdline.SelectionCount,
       Statusline.cmdline.SearchCount,
+      Statusline.cmdline.SelectionCount,
+      align,
       Statusline.dap_messages,
       Statusline.python_venv,
       Statusline.ai,
@@ -42,59 +43,30 @@ require("mini.misc").safely("now", function()
     },
   })
 
+  local ba = require("utils.buffer_actions")
+
+  local function map(lhs, rhs, desc)
+    vim.keymap.set("n", lhs, rhs, { desc = desc })
+  end
+
   -- Tabline/Bufferline actions
-  vim.keymap.set("n", "<leader>td", "<Cmd>tabclose<CR>", { desc = "Tab delete" })
-  vim.keymap.set("n", "<leader>ts", "<Cmd>tab split<CR>", { desc = "Tab split" })
-  vim.keymap.set("n", "<leader>tn", "<Cmd>tabnew<CR>", { desc = "Tab new" })
+  map("<leader>td", "<Cmd>tabclose<CR>", "Tab delete")
+  map("<leader>ts", "<Cmd>tab split<CR>", "Tab split")
+  map("<leader>tn", "<Cmd>tabnew<CR>", "Tab new")
 
-  vim.keymap.set("n", "<S-h>", function() require("utils.buffer_actions").cycle(-1) end, { desc = "Buffer prev" })
-  vim.keymap.set("n", "<S-l>", function() require("utils.buffer_actions").cycle(1) end, { desc = "Buffer next" })
+  map("<S-h>", function() ba.cycle(-1) end, "Buffer prev")
+  map("<S-l>", function() ba.cycle(1) end, "Buffer next")
 
-  vim.keymap.set("n", "<leader>bd", function()
-    local ba = require("utils.buffer_actions")
-    ba.close(vim.api.nvim_get_current_buf())
-  end, { desc = "Buffer delete" })
+  map("<leader>bd", ba.close_current, "Buffer delete")
+  map("<leader>ba", ba.close_all, "Buffer delete all")
+  map("<leader>bo", ba.close_others, "Buffer delete others")
+  map("<leader>bb", ba.pick_close, "Buffer delete pick")
+  map("<leader>bl", function() ba.close_in_direction("left") end, "Buffer delete left")
+  map("<leader>br", function() ba.close_in_direction("right") end, "Buffer delete right")
+  map("<leader>bp", ba.toggle_pin, "Buffer pin toggle")
+  map("<leader>b<", function() ba.move(-1) end, "Buffer move left")
+  map("<leader>b>", function() ba.move(1) end, "Buffer move right")
 
-  vim.keymap.set("n", "<leader>ba", function()
-    local ba = require("utils.buffer_actions")
-    for _, b in ipairs(ba.get_buffer_order()) do
-      if not ba.is_pinned(b) then
-        ba.close(b)
-      end
-    end
-  end, { desc = "Buffer delete all" })
-
-  vim.keymap.set("n", "<leader>bo", function()
-    local ba = require("utils.buffer_actions")
-    for _, b in ipairs(ba.get_buffer_order()) do
-      if b ~= vim.api.nvim_get_current_buf() and not ba.is_pinned(b) then
-        ba.close(b)
-      end
-    end
-  end, { desc = "Buffer delete others" })
-
-  vim.keymap.set("n", "<leader>bb", function() require("utils.buffer_actions").pick_close() end, { desc = "Buffer delete pick" })
-  vim.keymap.set("n", "<leader>bl", function() require("utils.buffer_actions").close_in_direction("left") end, { desc = "Buffer delete left" })
-  vim.keymap.set("n", "<leader>br", function() require("utils.buffer_actions").close_in_direction("right") end, { desc = "Buffer delete right" })
-  vim.keymap.set("n", "<leader>bp", function() require("utils.buffer_actions").toggle_pin() end, { desc = "Buffer pin toggle" })
-  vim.keymap.set("n", "<leader>b<", function() require("utils.buffer_actions").move(-1) end, { desc = "Buffer move left" })
-  vim.keymap.set("n", "<leader>b>", function() require("utils.buffer_actions").move(1) end, { desc = "Buffer move right" })
-
-  vim.keymap.set("n", "<b", function()
-    local dir = -1
-    local moveBy = vim.v.count > 0 and vim.v.count or 1
-    local ba = require("utils.buffer_actions")
-    for _ = 1, moveBy do
-      ba.move(dir)
-    end
-  end, { desc = "Move current buffer to left" })
-
-  vim.keymap.set("n", ">b", function()
-    local dir = 1
-    local moveBy = vim.v.count > 0 and vim.v.count or 1
-    local ba = require("utils.buffer_actions")
-    for _ = 1, moveBy do
-      ba.move(dir)
-    end
-  end, { desc = "Move current buffer to right" })
+  map("<b", function() ba.move(-1, vim.v.count1) end, "Move current buffer to left")
+  map(">b", function() ba.move(1, vim.v.count1) end, "Move current buffer to right")
 end)

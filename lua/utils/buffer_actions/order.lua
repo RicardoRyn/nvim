@@ -182,9 +182,10 @@ function M.is_used_outside(bufnr, exclude_tab)
   return false
 end
 
----Move the current buffer to the left or right in the current tab's list.
----@param direction number  1: right, -1: left
-function M.move(direction)
+---Move the current buffer in the current tab's list, clamping at either end.
+---@param direction number 1: right, -1: left
+---@param count integer|nil Number of positions to move; defaults to 1.
+function M.move(direction, count)
   local current_bufnr = vim.api.nvim_get_current_buf()
   local list = current_list()
   local index
@@ -198,12 +199,12 @@ function M.move(direction)
     return
   end
 
-  local next_index = index + direction
-  if next_index < 1 or next_index > #list then
+  local next_index = math.max(1, math.min(#list, index + direction * (count or 1)))
+  if next_index == index then
     return
-  else
-    list[index], list[next_index] = list[next_index], list[index]
   end
+  table.remove(list, index)
+  table.insert(list, next_index, current_bufnr)
 
   vim.api.nvim_exec_autocmds("User", { pattern = "BufferOrderChanged", modeline = false })
   M.save_buffer_order()

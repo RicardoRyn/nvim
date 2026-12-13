@@ -7,6 +7,9 @@ if special_mode.is_active() then
   M.move = function() end
 
   M.close = function() end
+  M.close_current = function() end
+  M.close_all = function() end
+  M.close_others = function() end
   M.pick_close = function() end
   M.close_in_direction = function() end
 
@@ -26,6 +29,9 @@ M.move = order.move
 M.is_shared = order.is_shared
 
 M.close = close.close
+M.close_current = close.close_current
+M.close_all = close.close_all
+M.close_others = close.close_others
 M.pick_close = close.pick_close
 M.close_in_direction = close.close_in_direction
 
