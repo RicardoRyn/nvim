@@ -27,9 +27,9 @@ jj git clone https://github.com/RicardoRyn/nvim "${XDG_CONFIG_HOME:-$HOME/.confi
 NVIM_APPNAME=nvim-rr nvim
 ```
 
-> Users in China can try these mirrors:
+> Other mirrors:
 >
-> - [Gitee](https://gitee.com/RicardoRyn/nvim)
+> - [Gitee](https://gitee.com/RicardoRyn/nvim) (For Chinese users)
 > - [Codeberg](https://codeberg.org/RicardoRyn/nvim)
 > - [Tangled](https://tangled.org/ricardoryn.tngl.sh/nvim)
 
@@ -41,25 +41,25 @@ After the first launch:
    the LSP setup.
 3. Customize as needed.
 
-> [!IMPORTANT]
+> [!NOTE]
 > If you see many errors on the first launch, some plugins may have failed to
 > install due to network issues during the `vim.pack` installation.
 > In that case, simply restart Neovim.
 > This config automatically cleans up empty plugin directories left by failed
-> installs under `stdpath("data")/site/pack/core/opt` and retries installing
-> those plugins.
+> installs under `stdpath("data")/site/pack/core/opt` and tries again to
+> install those plugins.
 
 ## Features
 
 ### Plugin Management
 
 Plugins are managed by `vim.pack`; the plugin list lives in `lua/config/pack.lua`.
-Each plugin's configuration is placed in the `plugins/` directory, with one configuration file per plugin.
+Each plugin's configuration is placed in the `plugin/` directory, with one configuration file per plugin.
 File names must strictly follow the `<plugin-name>.lua` format,
 replacing all non-alphanumeric characters in the plugin name with `_`.
 For example, the configuration file for `venv-selector.nvim` should be named `venv_selector_nvim.lua`.
 
-Installed plugins that are no longer declared by this config are treated as
+Installed plugins that are not declared in `active_specs` are treated as
 orphans and automatically deleted the next time Neovim starts.
 To disable a plugin but keep its installed files, move it from `active_specs`
 to `disabled_specs`. Plugins there are neither loaded nor cleaned up as orphans.
@@ -77,8 +77,8 @@ Customize the `:StartupTime` command.
 
 `:StartupTime` does not measure anything itself. It reads the log written by
 `nvim --startuptime <log_file>` and reports the time on the last
-`--- NVIM STARTED ---` line, so you have to start Neovim with `--startuptime`,
-or point it at the log path through `NVIM_STARTUP_LOG`.
+`--- NVIM STARTED ---` line, **so you have to start Neovim with
+`--startuptime`**, or point it at the log path through `NVIM_STARTUP_LOG`.
 
 Typing `nvim --startuptime <log_file>` by hand gets tedious, so you can wrap
 `nvim` in `.bashrc` to pass the log on every launch and remove it on exit:
@@ -267,7 +267,6 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │       └── system.lua        # System detection (Windows/Mac/Linux)
 │
 ├── plugin/                   # Per-plugin configs + custom scripts
-│   ├── mini_completion.lua   # Deferred mini.completion + mini.snippets setup
 │   ├── sessions.lua          # Session manager (custom)
 │   └── ... (one file per plugin)
 │
@@ -510,10 +509,10 @@ Leader is `<Space>` and local leader is `\`.
 
 **Text Objects & Editing**
 
-- `ciq` / `daB` - Change inside quotes / delete the buffer contents (`mini.ai`)
-- `saiw"`, `sr'"`, `sd'` - Surround operations (mini.surround)
+- `ciq` / `daB` - Change inside quotes / delete the buffer contents (see `plugin/mini_ai.lua` and `plugin/nvim_treesitter_textobjects.lua`)
+- `saiw"`, `sr'"`, `sd'` - Surround operations (see `plugin/mini_surround.lua`)
 - `E` / `B` - Go to end/beginning of line
-- `w` / `e` / `b` / `ge` - Subword-aware word motions (nvim-spider)
+- `w` / `e` / `b` / `ge` - Subword-aware word motions (see `plugin/nvim_spider.lua`)
 - `<leader>v` - Copy the whole file's `@path` reference in Normal mode; copy a
   ranged reference in Visual mode, e.g. `@path :L146:C7-L148:C9`.
 - `<b` / `>b` - Move current buffer left/right in the tabline (accepts a count)
@@ -522,7 +521,7 @@ Leader is `<Space>` and local leader is `\`.
 
 **Search & Replace**
 
-- `<localleader>r` (`\r` by default, normal mode) - Project-wide search and replace (grug-far.nvim)
+- `<localleader>r` (`\r` by default, normal mode) - Project-wide search and replace (see `plugin/grug_far_nvim.lua`)
 
 **Filetypes**
 
@@ -595,7 +594,7 @@ Leader is `<Space>` and local leader is `\`.
 
 **Text Objects**
 
-- `ciq` / `daB` - Change inside quotes / delete the buffer contents (`mini.ai`)
+- `ciq` / `daB` - Change inside quotes / delete the buffer contents
 - `saiw"`, `sr'"`, `sd'` - Surround operations
 
 **Jupyter Notebook Cell Operations**

@@ -44,6 +44,9 @@ function M.copy()
   vim.fn.setreg("+", ref)
   vim.fn.setreg('"', ref)
   vim.notify(ref, vim.log.levels.INFO, { title = "Copied reference" })
+
+  local esc = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
+  vim.api.nvim_feedkeys(esc, "n", false)
 end
 
 return M

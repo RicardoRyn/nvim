@@ -27,9 +27,9 @@ git clone https://github.com/RicardoRyn/nvim "${XDG_CONFIG_HOME:-$HOME/.config}/
 NVIM_APPNAME=nvim-rr nvim
 ```
 
-> 国内用户可以尝试这些镜像：
+> 其他镜像：
 >
-> - [Gitee](https://gitee.com/RicardoRyn/nvim)
+> - [Gitee](https://gitee.com/RicardoRyn/nvim)（适用于中国用户）
 > - [Codeberg](https://codeberg.org/RicardoRyn/nvim)
 > - [Tangled](https://tangled.org/ricardoryn.tngl.sh/nvim)
 
@@ -40,22 +40,22 @@ NVIM_APPNAME=nvim-rr nvim
 2. 安装完成后，运行 `:checkhealth` 验证依赖和 LSP 配置。
 3. 按需自行定制。
 
-> [!IMPORTANT]
+> [!NOTE]
 > 如果首次启动时遇到大量报错，
 > 可能是 `vim.pack` 安装过程中网络问题导致部分插件安装失败。
 > 这种情况下只需重启 Neovim。
 > 本配置会自动清理 `stdpath("data")/site/pack/core/opt` 下
-> 安装失败留下的空插件目录，并重试安装这些插件。
+> 安装失败留下的空插件目录，并重新尝试安装这些插件。
 
 ## 特性
 
 ### 插件管理
 
 插件由 `vim.pack` 管理；插件列表位于 `lua/config/pack.lua`。
-各插件的配置放在 `plugins/` 目录中，每个插件对应一个配置文件，文件名严格遵循 `<插件名>.lua` 的格式，并将插件名中的所有非字母和数字字符替换为 `_`。
-例如，venv-selector.nvim 对应的配置文件名应为 venv_selector_nvim.lua。
+各插件的配置放在 `plugin/` 目录中，每个插件对应一个配置文件，文件名严格遵循 `<插件名>.lua` 的格式，并将插件名中的所有非字母和数字字符替换为 `_`。
+例如，`venv-selector.nvim` 对应的配置文件名应为 `venv_selector_nvim.lua`。
 
-已安装但不再被本配置声明的插件会被视为孤儿插件，并在下次启动 Neovim 时自动删除。
+已安装但未在 `active_specs` 中声明的插件会被视为孤儿插件，并在下次启动 Neovim 时自动删除。
 如果想停用某个插件但保留已安装的文件，请将其从 `active_specs` 移到 `disabled_specs`。
 其中的插件不会加载，也不会被当作孤儿插件清理。
 
@@ -72,7 +72,7 @@ NVIM_APPNAME=nvim-rr nvim
 
 `:StartupTime` 本身不做任何测量。它读取 `nvim --startuptime <log_file>` 写出的日志，
 并报告最后一条 `--- NVIM STARTED ---` 行上的耗时。
-所以须用 `--startuptime` 启动 Neovim，或通过 `NVIM_STARTUP_LOG` 指向该日志路径。
+**所以须用 `--startuptime` 启动 Neovim**，或通过 `NVIM_STARTUP_LOG` 指向该日志路径。
 
 每次手动敲 `nvim --startuptime <log_file>` 太繁琐，可以在 `.bashrc` 里
 包装 `nvim` 命令，让每次启动都自动传入日志并在退出时删除：
@@ -250,7 +250,6 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │       └── system.lua        # 系统检测（Windows/Mac/Linux）
 │
 ├── plugin/                   # 各插件配置 + 自定义脚本
-│   ├── mini_completion.lua   # 延迟的 mini.completion + mini.snippets 初始化
 │   ├── sessions.lua          # 会话管理器（自定义）
 │   └── ...（每个插件一个文件）
 │
@@ -493,17 +492,17 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 
 **文本对象与编辑**
 
-- `ciq` / `daB` - 修改引号内文本 / 删除整个缓冲区的内容（`mini.ai`）
-- `saiw"`、`sr'"`、`sd'` - 包围操作（mini.surround）
+- `ciq` / `daB` - 修改引号内文本 / 删除整个缓冲区的内容（见 `plugin/mini_ai.lua` 与 `plugin/nvim_treesitter_textobjects.lua`）
+- `saiw"`、`sr'"`、`sd'` - 包围操作（见 `plugin/mini_surround.lua`）
 - `E` / `B` - 跳到行尾/行首
-- `w` / `e` / `b` / `ge` - 子词感知的单词移动（nvim-spider）
+- `w` / `e` / `b` / `ge` - 子词感知的单词移动（见 `plugin/nvim_spider.lua`）
 - `<leader>v` - 普通模式复制整个文件的 `@path` 引用；可视模式复制带范围的引用，例如 `@path :L146:C7-L148:C9`。
 - `<b` / `>b` - 在标签栏中左移/右移当前缓冲区（可在按键前输入移动次数）
 - `zh` / `zl` / `zH` / `zL` - 进入横向滚动模式；持续按 `h`/`l`（或 `H`/`L`）滚动，按其他任意键退出
 
 **搜索与替换**
 
-- `<localleader>r`（默认 `\r`，普通模式）- 全项目搜索替换（grug-far.nvim）
+- `<localleader>r`（默认 `\r`，普通模式）- 全项目搜索替换（见 `plugin/grug_far_nvim.lua`）
 
 **文件类型**
 
@@ -576,7 +575,7 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 
 **文本对象**
 
-- `ciq` / `daB` - 修改引号内文本 / 删除整个缓冲区的内容（`mini.ai`）
+- `ciq` / `daB` - 修改引号内文本 / 删除整个缓冲区的内容
 - `saiw"`、`sr'"`、`sd'` - 包围操作
 
 **Jupyter Notebook 单元格操作**
