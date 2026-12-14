@@ -154,9 +154,6 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 - **jj-squash-hunk.nvim** — 用 `<leader>gs` 或 `:JJSquashHunk` 将光标下的
   改动块（hunk），或与可视选区重叠的所有改动块，合并到父变更 `@-`。
-- **rex-navigator.nvim** — `Ctrl-h/j/k/l` 先在 Neovim 分屏间导航，到达边缘后
-  切换到 Rex 面板。映射仅在 Rex 会话（`REX_BLOCK`）内激活，
-  且必须同时安装 Rex 端的配套模块。
 
 ### VSCode 集成
 

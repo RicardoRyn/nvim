@@ -168,9 +168,6 @@ warning notification (nothing is installed automatically).
 - **jj-squash-hunk.nvim** — squash the hunk under the cursor, or all hunks
   overlapping a visual selection, into the parent change `@-` with
   `<leader>gs` or `:JJSquashHunk`.
-- **rex-navigator.nvim** — `Ctrl-h/j/k/l` navigate Neovim splits first, then
-  switch to Rex panes at the edge. Mappings only activate inside a Rex session
-  (`REX_BLOCK`), and the Rex-side companion module must also be installed.
 
 ### VSCode Integration
 
