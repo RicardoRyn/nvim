@@ -80,7 +80,7 @@ vim.opt.splitkeep = "screen" -- 保持当前窗口的内容位置不动，屏幕
 vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlight yanked text",
   callback = function()
-    vim.highlight.on_yank({ timeout = 100 })
+    vim.hl.hl_op({ timeout = 100 })
   end,
 })
 
