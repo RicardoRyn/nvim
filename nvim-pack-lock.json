@@ -113,9 +113,9 @@
       "rev": "2119c630f3ec59e2bedafc5e34b211869e2c7594",
       "src": "https://github.com/baggiponte/rex-navigator.nvim"
     },
-    "screenkey.nvim": {
-      "rev": "740e238d1f143cb5f3a9d932f9c5142d3581b986",
-      "src": "https://github.com/NStefan002/screenkey.nvim"
+    "showkeys": {
+      "rev": "cb0a50296f11f1e585acffba8c253b9e8afc1f84",
+      "src": "https://github.com/nvzone/showkeys"
     },
     "sidekick.nvim": {
       "rev": "e22f2d19e06440123ef03060952eae1b9a3e66d5",

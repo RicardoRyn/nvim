@@ -4,14 +4,15 @@ end
 
 require("utils.lazy").register({
   setup = function()
-    require("screenkey").setup({
-      win_opts = {
-        row = vim.o.lines - vim.o.cmdheight - 1,
-        col = vim.o.columns - 60,
-      },
+    require("showkeys").setup({
+      maxkeys = 5,
+      -- bottom-left, bottom-right, bottom-center, top-left, top-right, top-center
+      position = "bottom-center",
     })
   end,
   keys = {
-    { "n", "<leader>us", "<cmd>Screenkey<cr>", { desc = "Toggle screenkey" } },
+    { "n", "<leader>us", "<cmd>ShowkeysToggle<cr>", { desc = "Toggle screenkey" } },
   },
 })
+
+return M

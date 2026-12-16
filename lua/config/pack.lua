@@ -21,7 +21,7 @@ local active_specs = {
   { src = "https://github.com/linux-cultist/venv-selector.nvim" },
   { src = "https://github.com/kevinhwang91/nvim-ufo" },
   { src = "https://github.com/kevinhwang91/promise-async" }, -- dependency for nvim-ufo
-  { src = "https://github.com/NStefan002/screenkey.nvim" },
+  { src = "https://github.com/nvzone/showkeys" },
   { src = "https://github.com/danymat/neogen" },
   { src = "https://github.com/lervag/vimtex" },
   { src = "https://github.com/MagicDuck/grug-far.nvim" },
@@ -41,6 +41,7 @@ local active_specs = {
 }
 
 local disabled_specs = {
+  -- { src = "https://github.com/NStefan002/screenkey.nvim" },
   -- { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
   -- { src = "https://github.com/mikesmithgh/kitty-scrollback.nvim" },
   -- { src = "https://github.com/christoomey/vim-tmux-navigator" },
