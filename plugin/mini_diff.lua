@@ -67,6 +67,9 @@ require("mini.misc").safely("now", function()
   end
 
   MiniDiff.setup({
+    view = {
+      style = vim.go.number and 'number' or 'sign',
+    },
     source = {
       {
         name = "jj",

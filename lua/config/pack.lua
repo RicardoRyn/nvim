@@ -40,6 +40,7 @@ local active_specs = {
 }
 
 local disabled_specs = {
+  -- { src = "https://tangled.org/ronshavit.com/jjannotate.nvim" },
   -- { src = "https://github.com/lewis6991/gitsigns.nvim" },
   -- { src = "https://github.com/NStefan002/screenkey.nvim" },
   -- { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
@@ -47,7 +48,6 @@ local disabled_specs = {
   -- { src = "https://github.com/christoomey/vim-tmux-navigator" },
   -- { src = "https://github.com/folke/todo-comments.nvim" },
   -- { src = "https://github.com/brenoprata10/nvim-highlight-colors" },
-  -- { src = "https://tangled.org/ronshavit.com/jjannotate.nvim" },
   -- { src = "https://github.com/saghen/blink.cmp" },
   -- { src = "https://github.com/saghen/blink.lib" },
   -- { src = "https://github.com/rafamadriz/friendly-snippets" },
