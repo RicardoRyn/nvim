@@ -4,22 +4,27 @@ local M = {}
 --- Normal mode:         @path/to/file.lua             (whole file)
 --- Linewise (V):        @path/to/file.lua :L142-L149  (single line: :L142)
 --- Charwise/Blockwise:  @path/to/file.lua :L146:C7-L148:C9
---- Path is relative to the current working directory; columns are 1-based.
-function M.copy()
-  local mode = vim.fn.mode()
+--- Paths are relative to the current working directory; columns are 1-based.
 
-  local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
+local function is_visual(mode)
+  return mode == "v" or mode == "V" or mode == "\22"
+end
+
+local function buffer_path(bufnr)
+  local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(bufnr), ":.")
   if path == "" then
     path = "[No Name]"
   end
+  return "@" .. path
+end
+
+local function current_reference()
+  local mode = vim.fn.mode()
+  local ref = buffer_path(0)
 
   -- Not in Visual mode: reference the whole file
-  if mode ~= "v" and mode ~= "V" and mode ~= "\22" then
-    local ref = "@" .. path
-    vim.fn.setreg("+", ref)
-    vim.fn.setreg('"', ref)
-    vim.notify(ref, vim.log.levels.INFO, { title = "Copied reference" })
-    return
+  if not is_visual(mode) then
+    return ref, false
   end
 
   local p1, p2 = vim.fn.getpos("v"), vim.fn.getpos(".")
@@ -40,13 +45,44 @@ function M.copy()
     loc = ("L%d:C%d-L%d:C%d"):format(l1, c1, l2, c2)
   end
 
-  local ref = ("@%s :%s"):format(path, loc)
+  return ("%s :%s"):format(ref, loc), true
+end
+
+local function copy(ref)
   vim.fn.setreg("+", ref)
   vim.fn.setreg('"', ref)
   vim.notify(ref, vim.log.levels.INFO, { title = "Copied reference" })
+end
 
-  local esc = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
-  vim.api.nvim_feedkeys(esc, "n", false)
+local function leave_visual(visual)
+  if visual then
+    local esc = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
+    vim.api.nvim_feedkeys(esc, "n", false)
+  end
+end
+
+--- Copy only the current file/selection reference.
+function M.copy_file()
+  local ref, visual = current_reference()
+  copy(ref)
+  leave_visual(visual)
+end
+
+--- Copy all listed buffer paths, one per line. Only the current buffer includes
+--- a line/column range when invoked from Visual mode.
+function M.copy_buffers()
+  local current = vim.api.nvim_get_current_buf()
+  local current_ref, visual = current_reference()
+  local refs = {}
+
+  for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+    if vim.fn.buflisted(bufnr) == 1 then
+      refs[#refs + 1] = bufnr == current and current_ref or buffer_path(bufnr)
+    end
+  end
+
+  copy(table.concat(refs, "\n"))
+  leave_visual(visual)
 end
 
 return M

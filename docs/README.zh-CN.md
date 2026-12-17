@@ -137,7 +137,7 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 | `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具（见 `lua/utils/snacks_nvim`）                        |
 | `icons.lua`      | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                                                      |
 | `jj_log`         | 供 Heirline 状态栏使用的异步 `jj log` 缓存（见 `lua/utils/jj_log.lua`）                                             |
-| `copy_reference` | 复制 `@path` 引用到剪贴板：普通模式下为整个文件，可视选区为 `@path :Lx:Cy-...`（见 `lua/utils/copy_reference.lua`） |
+| `copy_reference` | 复制 `@path` 引用到剪贴板：`<leader>vf` 复制当前文件/选区，`<leader>vb` 复制所有已列出的 buffer（见 `lua/utils/copy_reference.lua`） |
 | `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`）                 |
 | `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`）                          |
 | `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）                                       |
@@ -493,7 +493,8 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - `saiw"`、`sr'"`、`sd'` - 包围操作（见 `plugin/mini_surround.lua`）
 - `E` / `B` - 跳到行尾/行首
 - `w` / `e` / `b` / `ge` - 子词感知的单词移动（见 `plugin/nvim_spider.lua`）
-- `<leader>v` - 普通模式复制整个文件的 `@path` 引用；可视模式复制带范围的引用，例如 `@path :L146:C7-L148:C9`。
+- `<leader>vf` - 普通模式复制当前文件的 `@path` 引用；可视模式复制带范围的引用，例如 `@path :L146:C7-L148:C9`。
+- `<leader>vb` - 按行复制所有已列出 buffer 的路径；可视模式下，只有当前 buffer 的引用附带所选行列范围。
 - `<b` / `>b` - 在标签栏中左移/右移当前缓冲区（可在按键前输入移动次数）
 - `zh` / `zl` / `zH` / `zL` - 进入横向滚动模式；持续按 `h`/`l`（或 `H`/`L`）滚动，按其他任意键退出
 

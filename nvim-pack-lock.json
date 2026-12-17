@@ -9,7 +9,7 @@
       "src": "https://github.com/stevearc/conform.nvim"
     },
     "copilot.lua": {
-      "rev": "e32af8b7a41e3fc8f57e6735d3a75973b32bbab1",
+      "rev": "aef4a6a7a97df9bfc66bb3f2593d87aabdb3c79c",
       "src": "https://github.com/zbirenbaum/copilot.lua"
     },
     "flash.nvim": {
@@ -17,7 +17,7 @@
       "src": "https://github.com/folke/flash.nvim"
     },
     "gitsigns.nvim": {
-      "rev": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48",
+      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "grug-far.nvim": {
@@ -46,7 +46,7 @@
       "src": "https://github.com/brianhuster/live-preview.nvim"
     },
     "markview.nvim": {
-      "rev": "120f9a1811e61859e3c68d7b0eae474068b41b95",
+      "rev": "ea8840695d53e939005e9e8579e63cafd3699b67",
       "src": "https://github.com/OXY2DEV/markview.nvim"
     },
     "mason.nvim": {
@@ -54,7 +54,7 @@
       "src": "https://github.com/mason-org/mason.nvim"
     },
     "mini.nvim": {
-      "rev": "074335cd1d1877d67b4458c3b6a149bb606bfe75",
+      "rev": "40384662369322a4f7dfa9323f91e8b0b17b33f0",
       "src": "https://github.com/nvim-mini/mini.nvim"
     },
     "neogen": {
@@ -74,11 +74,11 @@
       "src": "https://github.com/mfussenegger/nvim-dap-python"
     },
     "nvim-dap-view": {
-      "rev": "0d5e27fc6ce2b1cb92f988b33cd83114c8187f44",
+      "rev": "e1f7310ed3acd63b672d3460acde104998f6fc88",
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
     "nvim-lspconfig": {
-      "rev": "6b6f65de414c5e5962ce4f68e2a73bb4affcf334",
+      "rev": "f196f193519c804a86a0bf84d31663c3e80f6625",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-spider": {
@@ -110,7 +110,7 @@
       "src": "https://github.com/kevinhwang91/promise-async"
     },
     "rex-navigator.nvim": {
-      "rev": "2119c630f3ec59e2bedafc5e34b211869e2c7594",
+      "rev": "f119e181a27030efda5a167e46fb58de4201ccbe",
       "src": "https://github.com/baggiponte/rex-navigator.nvim"
     },
     "showkeys": {
@@ -126,7 +126,7 @@
       "src": "https://github.com/folke/snacks.nvim"
     },
     "tiny-cmdline.nvim": {
-      "rev": "497b21f5482a6ec6c2acb4b7b8c5258b94b343e2",
+      "rev": "7f5696b0478c1643db4a401fa78ccefb153645cd",
       "src": "https://github.com/rachartier/tiny-cmdline.nvim.git"
     },
     "venv-selector.nvim": {
@@ -134,7 +134,7 @@
       "src": "https://github.com/linux-cultist/venv-selector.nvim"
     },
     "vimtex": {
-      "rev": "6a46014652b57e62b7b40417ccd1f3214496d0c8",
+      "rev": "fe5f36bf024b12388c70b1027a75568d3b763146",
       "src": "https://github.com/lervag/vimtex"
     }
   }

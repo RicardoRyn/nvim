@@ -15,7 +15,7 @@ local active_specs = {
   { src = "https://github.com/jbyuki/one-small-step-for-vimkind" },
   -- TOOLS
   { src = "https://github.com/zbirenbaum/copilot.lua" },
-  { src = "https://github.com/folke/sidekick.nvim" },
+  { src = "https://github.com/folke/sidekick.nvim" },  -- PERF: 不活跃
   { src = "https://github.com/folke/flash.nvim" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/linux-cultist/venv-selector.nvim" },

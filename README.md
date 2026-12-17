@@ -149,7 +149,7 @@ provide them instead:
 | `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools (see `lua/utils/snacks_nvim`)                                           |
 | `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                                                          |
 | `jj_log`         | Asynchronous `jj log` cache for the Heirline statusline (see `lua/utils/jj_log.lua`)                                                                    |
-| `copy_reference` | Copy an `@path` reference to the clipboard: whole file in Normal mode, `@path :Lx:Cy-...` for the visual selection (see `lua/utils/copy_reference.lua`) |
+| `copy_reference` | Copy `@path` references to the clipboard: `<leader>vf` for the current file/selection, `<leader>vb` for all listed buffers (see `lua/utils/copy_reference.lua`) |
 | `snippets`       | `mini.snippets` loader: language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                          |
 | `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)                                              |
 | `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                                                         |
@@ -510,8 +510,10 @@ Leader is `<Space>` and local leader is `\`.
 - `saiw"`, `sr'"`, `sd'` - Surround operations (see `plugin/mini_surround.lua`)
 - `E` / `B` - Go to end/beginning of line
 - `w` / `e` / `b` / `ge` - Subword-aware word motions (see `plugin/nvim_spider.lua`)
-- `<leader>v` - Copy the whole file's `@path` reference in Normal mode; copy a
+- `<leader>vf` - Copy the current file's `@path` reference in Normal mode; copy a
   ranged reference in Visual mode, e.g. `@path :L146:C7-L148:C9`.
+- `<leader>vb` - Copy all listed buffer paths, one per line. In Visual mode, only
+  the current buffer's reference includes the selected line/column range.
 - `<b` / `>b` - Move current buffer left/right in the tabline (accepts a count)
 - `zh` / `zl` / `zH` / `zL` - Enter horizontal scroll mode; keep pressing
   `h`/`l` (or `H`/`L`) to scroll, any other key exits
