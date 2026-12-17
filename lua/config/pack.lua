@@ -34,13 +34,13 @@ local active_specs = {
   { src = "https://github.com/brianhuster/live-preview.nvim" },
   { src = "https://github.com/rachartier/tiny-cmdline.nvim.git" },
   -- VCS
-  { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/nicolasgb/jj.nvim" },
   { src = "https://github.com/julienvincent/hunk.nvim", version = "jv/3-way-merge-tool" },
   { src = "https://github.com/MunifTanjim/nui.nvim" }, -- dependency for hunk.nvim
 }
 
 local disabled_specs = {
+  -- { src = "https://github.com/lewis6991/gitsigns.nvim" },
   -- { src = "https://github.com/NStefan002/screenkey.nvim" },
   -- { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
   -- { src = "https://github.com/mikesmithgh/kitty-scrollback.nvim" },

@@ -16,10 +16,6 @@
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
     },
-    "gitsigns.nvim": {
-      "rev": "af9d944f1975414b5642cc189fb80af65f04d547",
-      "src": "https://github.com/lewis6991/gitsigns.nvim"
-    },
     "grug-far.nvim": {
       "rev": "91b7e58b6ffc6ddad5acb7a7c1df21257724449e",
       "src": "https://github.com/MagicDuck/grug-far.nvim"
