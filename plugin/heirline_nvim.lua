@@ -2,7 +2,7 @@ if vim.g.vscode then
   return
 end
 
-require("mini.misc").safely("later", function()
+require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
   local colors = require("utils.heirline.colors")
   local align = { provider = "%=" }
   local separator = { provider = "▏", hl = { fg = colors.gray, bg = colors.background } }
