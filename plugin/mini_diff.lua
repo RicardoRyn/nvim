@@ -2,6 +2,7 @@ if vim.g.vscode then
   return
 end
 
+-- TODO: "now" is not the best
 require("mini.misc").safely("now", function()
   local MiniDiff = require("mini.diff")
 
@@ -49,14 +50,8 @@ require("mini.misc").safely("now", function()
         { "jj", "--ignore-working-copy", "file", "show", "-r", "@-", "--", file_arg },
         { cwd = vim.fs.dirname(path), text = true },
         vim.schedule_wrap(function(res)
-          local MiniDiff = require("mini.diff")
-          -- On failure set nil (no hunks) instead of "" (whole buffer = "add" hunk)
-          if res.code ~= 0 or type(res.stdout) ~= "string" then
-            MiniDiff.set_ref_text(buf_id, nil)
-            vim.notify(("jj diff source failed (%d): %s"):format(res.code, vim.trim(res.stderr or "")), vim.log.levels.WARN)
-            return
-          end
-          MiniDiff.set_ref_text(buf_id, (res.stdout:gsub("\r\n", "\n")))
+          local MiniDiff = require('mini.diff')
+          MiniDiff.set_ref_text(buf_id, res.stdout)
         end)
       )
     end
