@@ -103,7 +103,6 @@ require("mini.misc").safely("now", function()
     },
   })
 
-  vim.keymap.set({ "n", "x" }, "<leader>gr", function()
-    return require("mini.diff").operator("reset")
-  end, { expr = true, desc = "Reset hunk" })
+  vim.keymap.set("n", "<leader>gp", function() return MiniDiff.toggle_overlay() end, { expr = true, desc = "Preview hunk" })
+  vim.keymap.set({ "n", "x" }, "<leader>gr", function() return MiniDiff.operator("reset") end, { expr = true, desc = "Reset hunk" })
 end)
