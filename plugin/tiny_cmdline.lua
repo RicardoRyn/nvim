@@ -2,7 +2,7 @@ if vim.g.vscode then
   return
 end
 
-require("mini.misc").safely("event:CmdlineEnter", function()
+require("mini.misc").safely("now", function()
   require("tiny-cmdline").setup({
     position = {
       x = "50%",
