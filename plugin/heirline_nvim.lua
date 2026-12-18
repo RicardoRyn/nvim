@@ -2,7 +2,7 @@ if vim.g.vscode then
   return
 end
 
-require("mini.misc").safely("now", function()
+require("mini.misc").safely("later", function()
   local colors = require("utils.heirline.colors")
   local align = { provider = "%=" }
   local separator = { provider = "▏", hl = { fg = colors.gray, bg = colors.background } }
@@ -28,7 +28,6 @@ require("mini.misc").safely("now", function()
       align,
       Statusline.dap_messages,
       Statusline.python_venv,
-      Statusline.ai,
       Statusline.lsp.LSPActive,
       Statusline.diagnostics,
       Statusline.cursor_position.Ruler,

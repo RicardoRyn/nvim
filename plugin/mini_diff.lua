@@ -2,8 +2,7 @@ if vim.g.vscode then
   return
 end
 
--- TODO: "now" is not the best
-require("mini.misc").safely("now", function()
+require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
   local MiniDiff = require("mini.diff")
 
   local cache = {}

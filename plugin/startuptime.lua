@@ -1,4 +1,4 @@
---- 在.bashrc中用以下函数替换nvim命令：
+--- Replace `nvim` with following command in .bashrc:
 ---
 --- function nvim() {
 ---   local log="${TMPDIR:-/tmp}nvim-startup-$$.log"
@@ -10,7 +10,7 @@
 --- }
 ---
 ---
---- 对于windows的nushell：
+--- For nushell in Windows:
 ---
 --- export def --env nvim [...args: string] {
 ---     let log = ($env.TEMP? | default $env.TMP? | default "/tmp") + $"/nvim-startup-(random uuid).log"
@@ -69,7 +69,8 @@ vim.api.nvim_create_user_command("StartupTime", function()
   end
 end, { desc = "Startup Time" })
 
--- -- 如果想在启动时自动显示启动时间，可以取消下面的注释
+-- -- If you want to automatically show the startup time when Neovim starts,
+-- -- you can uncomment the following lines
 -- vim.api.nvim_create_autocmd("VimEnter", {
 --   once = true,
 --   callback = function()

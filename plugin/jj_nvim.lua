@@ -4,7 +4,7 @@ end
 
 require("utils.lazy").register({
   setup = function()
-    -- -- 使用diffbandit作为后端
+    -- -- use diffbandit as backend
     -- local diff = require("jj.diff")
     -- local bandit = require("diffbandit")
     --
