@@ -131,7 +131,7 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 | `sessions`       | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                                                |
 | `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；供 heirline 标签栏使用（见 `lua/utils/buffer_actions`）                           |
 | `csv_view`       | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                                                       |
-| `heirline`       | 状态栏组件与标签栏（bufferline / tabpages）构建块（`lua/utils/heirline`）                                           |
+| `heirline`       | 状态栏组件与标签栏（bufferline / tabpages）构建块（见 `lua/utils/heirline`）                                           |
 | `lazy`           | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                                               |
 | `mini_nvim`      | 部分 `mini.nvim` 插件的扩展：`mini.files` 辅助功能、PNG 预览与 clue 集成（见 `lua/utils/mini_nvim`）                |
 | `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具（见 `lua/utils/snacks_nvim`）                        |

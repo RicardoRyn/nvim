@@ -143,7 +143,7 @@ provide them instead:
 | `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                             |
 | `buffer_actions` | Cycle, move, close and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                       |
 | `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                          |
-| `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (`lua/utils/heirline`)                                                        |
+| `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                        |
 | `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                         |
 | `mini_nvim`      | Extensions for some `mini.nvim` plugins: `mini.files` helpers, PNG previews, and clue integration (see `lua/utils/mini_nvim`)                           |
 | `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools (see `lua/utils/snacks_nvim`)                                           |

@@ -41,12 +41,22 @@ require("mini.misc").safely("now", function()
 
     local buf_fs_event, timer = vim.loop.new_fs_event(), vim.loop.new_timer()
     local set_ref_text = function()
+      -- Pass only the file name (cwd is its directory): jj parses positional
+      -- args as filesets, where a Windows absolute path ("C:\Users\...") fails
+      -- to parse (drive letter / invalid backslash escapes).
+      local file_arg = '"' .. vim.fs.basename(path):gsub('\\', '\\\\'):gsub('"', '\\"') .. '"'
       vim.system(
-        { "jj", "--ignore-working-copy", "file", "show", "-r", "@-", '"' .. path .. '"' },
+        { "jj", "--ignore-working-copy", "file", "show", "-r", "@-", "--", file_arg },
         { cwd = vim.fs.dirname(path), text = true },
         vim.schedule_wrap(function(res)
           local MiniDiff = require("mini.diff")
-          MiniDiff.set_ref_text(buf_id, res.stdout)
+          -- On failure set nil (no hunks) instead of "" (whole buffer = "add" hunk)
+          if res.code ~= 0 or type(res.stdout) ~= "string" then
+            MiniDiff.set_ref_text(buf_id, nil)
+            vim.notify(("jj diff source failed (%d): %s"):format(res.code, vim.trim(res.stderr or "")), vim.log.levels.WARN)
+            return
+          end
+          MiniDiff.set_ref_text(buf_id, (res.stdout:gsub("\r\n", "\n")))
         end)
       )
     end
