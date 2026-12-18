@@ -1,5 +1,6 @@
 local names = {
   "jj-squash-hunk.nvim",
+  "translate.nvim",
 }
 
 local dev_path
