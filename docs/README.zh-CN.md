@@ -41,9 +41,8 @@ NVIM_APPNAME=nvim-rr nvim
 3. 按需自行定制。
 
 > [!NOTE]
-> 如果首次启动时遇到大量报错，
-> 可能是 `vim.pack` 安装过程中网络问题导致部分插件安装失败。
-> 这种情况下只需重启 Neovim。
+> 如果因网络问题导致 `vim.pack` 部分插件安装失败，
+> 只需重启 Neovim。
 > 本配置会自动清理 `stdpath("data")/site/pack/core/opt` 下
 > 安装失败留下的空插件目录，并重新尝试安装这些插件。
 
@@ -157,6 +156,10 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 ### VSCode 集成
 
+
+<details>
+<summary> 点击展开 </summary>
+
 本配置通过 [VSCode Neovim](https://github.com/vscode-neovim/vscode-neovim)
 支持在 VSCode 中进行模式化编辑。
 
@@ -207,10 +210,9 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键)。
 
-## 项目结构
+</details>
 
-<details>
-<summary> 点击展开 </summary>
+## 项目结构
 
 ```text
 ~/.config/nvim/
@@ -228,7 +230,7 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │   │   ├── options.lua       # Neovim 选项
 │   │   └── pack.lua          # vim.pack 插件声明
 │   │
-│   ├── dev/                  # 本地开发插件（jj-squash-hunk、rex-navigator）
+│   ├── dev/                  # 本地开发插件（jj-squash-hunk...）
 │   ├── neogen/               # Neogen 注释模板
 │   │   └── python/           # Python 文档字符串模板
 │   └── utils/                # 工具模块
@@ -247,17 +249,19 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │       └── system.lua        # 系统检测（Windows/Mac/Linux）
 │
 ├── plugin/                   # 各插件配置 + 自定义脚本
-│   ├── sessions.lua          # 会话管理器（自定义）
+│   ├── sessions.lua          # 会话管理器
 │   └── ...（每个插件一个文件）
 │
 ├── docs/                     # 截图资源 + VSCode 快捷键参考
-├── ftplugin/                 # 文件类型设置（简单）
-├── after/                    # 文件类型设置 & treesitter 查询覆盖
+├── ftplugin/                 # 文件类型设置
+│
+├── after/                    # 补充插件
+│   ├── ftplugin/             # 指定文件类型下加载的插件
+│   └── queries/              # treesitter 查询覆盖
+│
 ├── lsp/                      # LSP 服务器定义（nvim-lspconfig 默认值）
 └── snippets/                 # 自定义代码片段
 ```
-
-</details>
 
 ## 快捷键
 
@@ -271,14 +275,6 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 ```text
 <leader>
 ├── <Space> -- 查找文件
-├── a (AI)
-│   ├── a - Sidekick 开关
-│   ├── d - Sidekick 关闭会话
-│   ├── f - Sidekick 发送文件
-│   ├── p - Sidekick 提示词
-│   ├── s - Sidekick 选择工具
-│   ├── t - Sidekick 发送当前对象
-│   └── v - Sidekick 发送可视选区
 ├── b (缓冲区)
 │   ├── a - 关闭所有缓冲区
 │   ├── b - 挑选并关闭缓冲区
@@ -377,7 +373,7 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 │   ├── d - LSP 诊断（浮窗）
 │   ├── f - 格式化缓冲区或选区（conform.nvim）
 │   ├── i - LSP 实现
-│   ├── m - 拆分/合并开关（mini.splitjoin）
+│   ├── m - 在单行与多行之间切换（mini.splitjoin）
 │   ├── n - LSP 重命名
 │   ├── N - 生成文档字符串
 │   ├── r - LSP 引用
@@ -482,7 +478,7 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - `Ctrl+s`（命令行模式）- Flash 搜索开关
 - `;` / `,` - 向前/向后重复上次 Tree-sitter 跳转
 - `Shift+h` / `Shift+l` - 上一个/下一个缓冲区
-- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l`（需要 rex 终端，见 `lua/dev/rex_navigator_nvim.lua`）
+- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - 向左、下、上、右切换 Neovim 窗口。
 - `]h` / `gh` - 下一个 hunk
 - `[h` / `gH` - 上一个 hunk
 - `]H` / `[H` - 最后一个/第一个 hunk
@@ -509,11 +505,9 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - Markdown：Markview 渲染内联混合预览；`<leader>um` 打开
   浏览器预览（live-preview.nvim）
 
-**AI**
+**AI建议**
 
-- `Tab`（普通模式）- 跳转或应用下一条编辑建议（sidekick.nvim NES）
-- `Ctrl+.` - Sidekick CLI 窗口开关（普通/终端/插入/可视模式）
-- `Ctrl+y` / `Ctrl+w` - 接受 Copilot 建议/单词
+- `Ctrl+y` / `Ctrl+w` - 接受整条建议 / 仅接受下一个单词
 - `Esc` - 忽略 Copilot 建议
 
 **终端**
@@ -548,8 +542,6 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 └── u (UI)
     └── z - Zen 模式开关
 ```
-
-</details>
 
 **移动与导航**
 
@@ -594,6 +586,8 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - `Ctrl+/` - 内置终端开关
 - `Ctrl+Shift+=` - 面板最大化开关
 - `Ctrl+Backtick` - 集成终端未聚焦时打开外部终端
+
+</details>
 
 ## 贡献
 

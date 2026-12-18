@@ -42,9 +42,8 @@ After the first launch:
 3. Customize as needed.
 
 > [!NOTE]
-> If you see many errors on the first launch, some plugins may have failed to
-> install due to network issues during the `vim.pack` installation.
-> In that case, simply restart Neovim.
+> If network issues prevent `vim.pack` from installing some plugins,
+> simply restart Neovim.
 > This config automatically cleans up empty plugin directories left by failed
 > installs under `stdpath("data")/site/pack/core/opt` and tries again to
 > install those plugins.
@@ -171,6 +170,9 @@ warning notification (nothing is installed automatically).
 
 ### VSCode Integration
 
+<details>
+<summary> Click to expand </summary>
+
 This configuration supports modal editing in VSCode through
 [VSCode Neovim](https://github.com/vscode-neovim/vscode-neovim).
 
@@ -224,10 +226,9 @@ in VSCode:
 
 For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) below.
 
-## Project Structure
+</details>
 
-<details>
-<summary> Click this </summary>
+## Project Structure
 
 ```text
 ~/.config/nvim/
@@ -245,7 +246,7 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │   │   ├── options.lua       # Neovim options
 │   │   └── pack.lua          # vim.pack plugin specs
 │   │
-│   ├── dev/                  # Local dev plugins (jj-squash-hunk, rex-navigator)
+│   ├── dev/                  # Local development plugins (e.g., jj-squash-hunk)
 │   ├── neogen/               # Neogen annotation templates
 │   │   └── python/           # Python docstring templates
 │   └── utils/                # Utility modules
@@ -264,17 +265,19 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │       └── system.lua        # System detection (Windows/Mac/Linux)
 │
 ├── plugin/                   # Per-plugin configs + custom scripts
-│   ├── sessions.lua          # Session manager (custom)
+│   ├── sessions.lua          # Session manager
 │   └── ... (one file per plugin)
 │
 ├── docs/                     # Screenshot assets + VSCode keybindings reference
-├── ftplugin/                 # Filetype-specific settings (simple)
-├── after/                    # Filetype settings & treesitter query overrides
+├── ftplugin/                 # Filetype-specific settings
+│
+├── after/                    # Additional plugins and overrides
+│   ├── ftplugin/             # Plugins loaded for specific filetypes
+│   └── queries/              # Tree-sitter query overrides
+│
 ├── lsp/                      # LSP server definitions (nvim-lspconfig defaults)
 └── snippets/                 # Custom snippets
 ```
-
-</details>
 
 ## Keymaps
 
@@ -288,14 +291,6 @@ Leader is `<Space>` and local leader is `\`.
 ```text
 <leader>
 ├── <Space> -- Find files
-├── a (AI)
-│   ├── a - Sidekick toggle
-│   ├── d - Sidekick close session
-│   ├── f - Sidekick send file
-│   ├── p - Sidekick prompt
-│   ├── s - Sidekick select tool
-│   ├── t - Sidekick send current object
-│   └── v - Sidekick send visual selection
 ├── b (Buffer)
 │   ├── a - Buffer delete all
 │   ├── b - Buffer delete pick
@@ -394,7 +389,7 @@ Leader is `<Space>` and local leader is `\`.
 │   ├── d - LSP diagnostics (float)
 │   ├── f - Format buffer or selection (conform.nvim)
 │   ├── i - LSP implementation
-│   ├── m - Toggle split/join (mini.splitjoin)
+│   ├── m - Toggle between single-line and multiline layouts (mini.splitjoin)
 │   ├── n - LSP rename
 │   ├── N - Generate docstring
 │   ├── r - LSP references
@@ -499,7 +494,7 @@ Leader is `<Space>` and local leader is `\`.
 - `Ctrl+s` (command-line mode) - Toggle Flash search
 - `;` / `,` - Repeat the last Tree-sitter move forward/backward
 - `Shift+h` / `Shift+l` - Previous/next buffer
-- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` (requires the Rex terminal, see `lua/dev/rex_navigator_nvim.lua`)
+- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - Move to the Neovim window on the left, below, above, or on the right, respectively.
 - `]h` / `gh` - Next hunk
 - `[h` / `gH` - Previous hunk
 - `]H` / `[H` - Last/first hunk
@@ -529,11 +524,9 @@ Leader is `<Space>` and local leader is `\`.
 - Markdown: Markview renders an inline hybrid preview; `<leader>um` opens a
   browser preview (live-preview.nvim)
 
-**AI**
+**AI Suggestions**
 
-- `Tab` (normal mode) - Jump to or apply the next edit suggestion (sidekick.nvim NES)
-- `Ctrl+.` - Toggle the Sidekick CLI window (normal/terminal/insert/visual)
-- `Ctrl+y` / `Ctrl+w` - Accept Copilot suggestion/word
+- `Ctrl+y` / `Ctrl+w` - Accept the entire suggestion / only the next word
 - `Esc` - Dismiss Copilot suggestion
 
 **Terminal**
@@ -568,8 +561,6 @@ Leader is `<Space>` and local leader is `\`.
 └── u (UI)
     └── z - Toggle zen mode
 ```
-
-</details>
 
 **Motion & Navigation**
 
@@ -614,6 +605,8 @@ Leader is `<Space>` and local leader is `\`.
 - `Ctrl+/` - Toggle built-in terminal
 - `Ctrl+Shift+=` - Toggle maximized panel
 - `Ctrl+Backtick` - Open the external terminal when the integrated terminal isn't focused
+
+</details>
 
 ## Contribution
 
