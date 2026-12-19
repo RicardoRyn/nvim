@@ -40,16 +40,17 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
     local watchfile = vim.fs.joinpath(repo, ".jj/working_copy")
 
     local buf_fs_event, timer = vim.loop.new_fs_event(), vim.loop.new_timer()
+
     local set_ref_text = function()
       -- Pass only the file name (cwd is its directory): jj parses positional
       -- args as filesets, where a Windows absolute path ("C:\Users\...") fails
       -- to parse (drive letter / invalid backslash escapes).
-      local file_arg = '"' .. vim.fs.basename(path):gsub('\\', '\\\\'):gsub('"', '\\"') .. '"'
+      local file_arg = '"' .. vim.fs.basename(path):gsub("\\", "\\\\"):gsub('"', '\\"') .. '"'
       vim.system(
         { "jj", "--ignore-working-copy", "file", "show", "-r", "@-", "--", file_arg },
         { cwd = vim.fs.dirname(path), text = true },
         vim.schedule_wrap(function(res)
-          local MiniDiff = require('mini.diff')
+          local MiniDiff = require("mini.diff")
           MiniDiff.set_ref_text(buf_id, res.stdout)
         end)
       )
@@ -62,9 +63,11 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
       timer:stop()
       timer:start(50, 0, set_ref_text)
     end
+
     buf_fs_event:start(watchfile, { recursive = true }, watch_index)
 
     invalidate_cache(buf_id)
+
     cache[buf_id] = { fs_event = buf_fs_event, timer = timer }
 
     set_ref_text()
@@ -72,7 +75,7 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
 
   MiniDiff.setup({
     view = {
-      style = vim.go.number and 'number' or 'sign',
+      style = vim.go.number and "number" or "sign",
     },
     source = {
       {
@@ -92,6 +95,9 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
         detach = function(buf_id)
           invalidate_cache(buf_id)
         end,
+        apply_hunks = function(buf_id, hunks)
+          require("jj_squash_hunk").apply_hunks(buf_id, hunks)
+        end,
       },
       -- if jj is not available, fallback to git
       MiniDiff.gen_source.git(),
@@ -107,6 +113,7 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
     },
   })
 
-  vim.keymap.set("n", "<leader>gp", function() return MiniDiff.toggle_overlay() end, { expr = true, desc = "Preview hunk" })
+  vim.keymap.set({ "n", "x" }, "<leader>ga", function() return MiniDiff.operator("apply") end, { expr = true, desc = "Apply hunk" })
   vim.keymap.set({ "n", "x" }, "<leader>gr", function() return MiniDiff.operator("reset") end, { expr = true, desc = "Reset hunk" })
+  vim.keymap.set("n", "<leader>gp", function() return MiniDiff.toggle_overlay() end, { expr = true, desc = "Preview hunk" })
 end)
