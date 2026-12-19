@@ -25,7 +25,7 @@ require("snacks").setup({
   },
   image = {
     enabled = true,
-    math = { enabled = false}
+    math = { enabled = false },
   },
   indent = indent,
   input = { enabled = false },
@@ -94,6 +94,7 @@ vim.keymap.set("n", '<leader>s.', function() Snacks.scratch.select() end, { desc
 vim.keymap.set("n", '<leader>s/', function() Snacks.picker.search_history() end, { desc = "Search history" })
 vim.keymap.set("n", "<leader>.", function() Snacks.scratch() end, { desc = "Scratch" })
 vim.keymap.set({ "n", "v" }, "<leader>s:", function() Snacks.picker.command_history() end, { desc = "Search command history" })
+vim.keymap.set("n", "<leader>y", function() local dir = vim.fn.expand("%:p:h") require("utils.snacks_nvim.yazi").yazi(vim.fn.isdirectory(dir) == 1 and dir or nil) end, { desc = "Yazi" })
 vim.keymap.set("n", "<leader>z", function() Snacks.picker.zoxide() end, { desc = "Zoxide" })
 vim.keymap.set("n", "<leader>tz", function() Snacks.picker.zoxide({ confirm = "tcd" }) end, { desc = "Tab zoxide" })
 
