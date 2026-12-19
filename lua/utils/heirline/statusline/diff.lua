@@ -15,7 +15,8 @@ return {
   end,
   { provider = " (" },
   count("add", "+", "git_add"),
-  count("delete", "-", "git_del"),
   count("change", "~", "git_change"),
+  count("delete", "-", "git_del"),
+  count("n_ranges", ":", "background"),
   { provider = ")" },
 }
