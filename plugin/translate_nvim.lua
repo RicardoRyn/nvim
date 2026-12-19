@@ -1,3 +1,7 @@
+if vim.g.vscode then
+  return
+end
+
 require("utils.lazy").register({
   setup = function()
     local url = require("utils.system").is_win and "http://100.106.91.25:9931/v1/chat/completions"

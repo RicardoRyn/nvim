@@ -38,24 +38,13 @@ local active_specs = {
   { src = "https://github.com/MunifTanjim/nui.nvim" }, -- dependency for hunk.nvim
 }
 
+local dev_specs = {
+  "jj-squash-hunk.nvim",
+  "translate.nvim",
+}
+
 local disabled_specs = {
-  -- { src = "https://github.com/folke/sidekick.nvim" },
   -- { src = "https://tangled.org/ronshavit.com/jjannotate.nvim" },
-  -- { src = "https://github.com/lewis6991/gitsigns.nvim" },
-  -- { src = "https://github.com/NStefan002/screenkey.nvim" },
-  -- { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
-  -- { src = "https://github.com/mikesmithgh/kitty-scrollback.nvim" },
-  -- { src = "https://github.com/christoomey/vim-tmux-navigator" },
-  -- { src = "https://github.com/folke/todo-comments.nvim" },
-  -- { src = "https://github.com/brenoprata10/nvim-highlight-colors" },
-  -- { src = "https://github.com/saghen/blink.cmp" },
-  -- { src = "https://github.com/saghen/blink.lib" },
-  -- { src = "https://github.com/rafamadriz/friendly-snippets" },
-  -- { src = "https://github.com/starbaser/codewindow.nvim" },
-  -- { src = "https://github.com/FylerOrg/fyler.nvim" },
-  -- { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
-  -- { src = "https://github.com/tjgao/quickbuf.nvim" },
-  -- { src = "https://github.com/CoreyKaylor/diffbandit.nvim" },
 }
 
 local function get_names_from_spec(spec)
@@ -81,45 +70,22 @@ local function remove_empty_plugin_dirs()
   end
 end
 
----Auto delete the orhpan plugins.
----@param active table
----@param disabled table
+remove_empty_plugin_dirs()
+vim.pack.add(active_specs)
+
+-- Clean up orphaned plugins that are no longer active and not protected by disabled_specs.
+-- Dev plugins are never removed and must be cleaned up manually.
 local function sync()
   local protected_names = {}
-
-  -- protect the plugin in specs
-  for _, spec in ipairs(active_specs) do
+  for _, spec in ipairs(disabled_specs) do
     protected_names[get_names_from_spec(spec)] = true
   end
-  for _, spec in ipairs(disabled_specs) do
-    local name = get_names_from_spec(spec)
-    protected_names[name] = true
-  end
 
-  -- scan the plugins in the disk
-  local installed_plugins = {}
-  local pack_dir = vim.fn.stdpath("data") .. "/site/pack"
-  local packages = vim.fn.expand(pack_dir .. "/*", false, true)
-  for _, pkg in ipairs(packages) do
-    for _, type_dir in ipairs({ "start", "opt" }) do
-      local path = pkg .. "/" .. type_dir
-      if vim.fn.isdirectory(path) == 1 then
-        local dirs = vim.fn.expand(path .. "/*", false, true)
-        for _, dir in ipairs(dirs) do
-          local name = dir:match("([^/]+)$")
-          if name ~= "README.md" and name ~= "doc" then
-            table.insert(installed_plugins, name)
-          end
-        end
-      end
-    end
-  end
-
-  -- delete the orphaned plugins
   local to_delete = {}
-  for _, installed in ipairs(installed_plugins) do
-    if not protected_names[installed] then
-      table.insert(to_delete, installed)
+  for _, plugin in ipairs(vim.pack.get(nil, { info = false })) do
+    local name = plugin.spec.name
+    if not plugin.active and not protected_names[name] then
+      table.insert(to_delete, name)
     end
   end
   if #to_delete > 0 then
@@ -128,10 +94,17 @@ local function sync()
     end)
   end
 end
-
-remove_empty_plugin_dirs()
-vim.pack.add(active_specs)
 sync()
+
+-- Load dev plugins in pack/dev/opt.
+local dev_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "site", "pack", "dev", "opt")
+for _, name in ipairs(dev_specs) do
+  vim.cmd.packadd({ name, bang = true })
+  local doc_dir = vim.fs.joinpath(dev_dir, name, "doc")
+  if vim.fn.isdirectory(doc_dir) == 1 then
+    pcall(vim.cmd.helptags, { doc_dir, magic = { file = false } })
+  end
+end
 
 if not vim.g.vscode then
   vim.keymap.set("n", "<leader>Ps", "<cmd>packupdate ++offline<cr>", { desc = "Pack status" })
