@@ -20,4 +20,6 @@ require("mini.misc").safely("event:InsertEnter", function()
     -- Handled by sidekick
     nes = { enabled = false },
   })
+
+  vim.keymap.set("n", "<leader>ac", require("copilot.suggestion").toggle_auto_trigger, { desc = "Copilot Toggle" })
 end)
