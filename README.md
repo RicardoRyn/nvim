@@ -137,21 +137,21 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 Some features are too simple to warrant a full plugin. These custom modules
 provide them instead:
 
-| Module           | Description                                                                                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                             |
-| `buffer_actions` | Cycle, move, close and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                       |
-| `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                          |
-| `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                        |
-| `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                         |
-| `mini_nvim`      | Extensions for some `mini.nvim` plugins: `mini.files` helpers, PNG previews, and clue integration (see `lua/utils/mini_nvim`)                           |
-| `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools (see `lua/utils/snacks_nvim`)                                           |
-| `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                                                          |
-| `jj_log`         | Asynchronous `jj log` cache for the Heirline statusline (see `lua/utils/jj_log.lua`)                                                                    |
+| Module           | Description                                                                                                                                                     |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                                     |
+| `buffer_actions` | Cycle, move, close and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                               |
+| `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                                  |
+| `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                            |
+| `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                                 |
+| `mini_nvim`      | Extensions for some `mini.nvim` plugins: `mini.files` helpers, PNG previews, and clue integration (see `lua/utils/mini_nvim`)                                   |
+| `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools (see `lua/utils/snacks_nvim`)                                                   |
+| `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                                                                  |
+| `jj_log`         | Asynchronous `jj log` cache for the Heirline statusline (see `lua/utils/jj_log.lua`)                                                                            |
 | `copy_reference` | Copy `@path` references to the clipboard: `<leader>vf` for the current file/selection, `<leader>vb` for all listed buffers (see `lua/utils/copy_reference.lua`) |
-| `snippets`       | `mini.snippets` loader: language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                          |
-| `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)                                              |
-| `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                                                         |
+| `snippets`       | `mini.snippets` loader: language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                                  |
+| `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)                                                      |
+| `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                                                                 |
 
 > `lua/utils/deprecations/` holds old configurations.
 > None of these files is ever loaded; they are kept only as backups and references.
@@ -612,4 +612,6 @@ Leader is `<Space>` and local leader is `\`.
 
 Feel free to open an [issue](https://github.com/RicardoRyn/nvim/issues) or submit a [PR](https://github.com/RicardoRyn/nvim/pulls) if you have suggestions.
 
-[MIT LICENSE](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
+## License
+
+[MITNC-1.0](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)

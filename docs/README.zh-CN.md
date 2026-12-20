@@ -593,4 +593,6 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 
 如有建议，欢迎提 [issue](https://github.com/RicardoRyn/nvim/issues) 或提交 [PR](https://github.com/RicardoRyn/nvim/pulls)。
 
-[MIT 许可证](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
+## 许可证
+
+[MITNC-1.0](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
