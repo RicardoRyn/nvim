@@ -18,14 +18,13 @@ local active_specs = {
   { src = "https://github.com/folke/flash.nvim" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/linux-cultist/venv-selector.nvim" },
-  { src = "https://github.com/kevinhwang91/nvim-ufo" },
-  { src = "https://github.com/kevinhwang91/promise-async" }, -- dependency for nvim-ufo
   { src = "https://github.com/nvzone/showkeys" },
   { src = "https://github.com/danymat/neogen" },
   { src = "https://github.com/lervag/vimtex" },
   { src = "https://github.com/MagicDuck/grug-far.nvim" },
   { src = "https://github.com/chrisgrieser/nvim-spider" },
   { src = "https://github.com/baggiponte/rex-navigator.nvim" },
+  { src = "https://github.com/MarcusSanchez/crease.nvim" },
   -- UI
   { src = "https://github.com/OXY2DEV/markview.nvim" },
   { src = "https://github.com/rebelot/heirline.nvim" },
@@ -44,6 +43,9 @@ local dev_specs = {
 }
 
 local disabled_specs = {
+  -- { src = "https://github.com/justinmk/guh.nvim" },
+  -- { src = "https://github.com/kevinhwang91/nvim-ufo" },
+  -- { src = "https://github.com/kevinhwang91/promise-async" }, -- dependency for nvim-ufo
   -- { src = "https://tangled.org/ronshavit.com/jjannotate.nvim" },
 }
 
