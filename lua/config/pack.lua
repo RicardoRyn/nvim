@@ -25,12 +25,13 @@ local active_specs = {
   { src = "https://github.com/chrisgrieser/nvim-spider" },
   { src = "https://github.com/baggiponte/rex-navigator.nvim" },
   { src = "https://github.com/MarcusSanchez/crease.nvim" },
+  { src = "https://github.com/cxwx/cxrefine.nvim" },
   -- UI
   { src = "https://github.com/OXY2DEV/markview.nvim" },
   { src = "https://github.com/rebelot/heirline.nvim" },
   { src = "https://github.com/hedyhli/outline.nvim" },
   { src = "https://github.com/brianhuster/live-preview.nvim" },
-  { src = "https://github.com/rachartier/tiny-cmdline.nvim.git" },
+  { src = "https://github.com/rachartier/tiny-cmdline.nvim" },
   -- VCS
   { src = "https://github.com/nicolasgb/jj.nvim" },
   { src = "https://github.com/julienvincent/hunk.nvim", version = "jv/3-way-merge-tool" },

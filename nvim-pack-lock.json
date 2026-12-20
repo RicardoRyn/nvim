@@ -16,6 +16,10 @@
       "rev": "d81ba02d0994416da083e1a561f78ffad368dc63",
       "src": "https://github.com/MarcusSanchez/crease.nvim"
     },
+    "cxrefine.nvim": {
+      "rev": "5f4457e92f1d2c67b0a9478383d5ca9695fa48bf",
+      "src": "https://github.com/cxwx/cxrefine.nvim"
+    },
     "flash.nvim": {
       "rev": "5f0f270fdc7c5b0c21d903ee85b9cb06f2ac636a",
       "src": "https://github.com/folke/flash.nvim"
@@ -115,7 +119,7 @@
     },
     "tiny-cmdline.nvim": {
       "rev": "8f5baa94dda890e8bcad6e303863a9b677e65707",
-      "src": "https://github.com/rachartier/tiny-cmdline.nvim.git"
+      "src": "https://github.com/rachartier/tiny-cmdline.nvim"
     },
     "venv-selector.nvim": {
       "rev": "cc4bb3975de8835291f9bb45889e96c6b2795fc4",

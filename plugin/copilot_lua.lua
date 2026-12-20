@@ -21,5 +21,5 @@ require("mini.misc").safely("event:InsertEnter", function()
     nes = { enabled = false },
   })
 
-  vim.keymap.set("n", "<leader>ac", require("copilot.suggestion").toggle_auto_trigger, { desc = "Copilot Toggle" })
+  vim.keymap.set("n", "<leader>aC", require("copilot.suggestion").toggle_auto_trigger, { desc = "Copilot Toggle" })
 end)

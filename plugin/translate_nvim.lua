@@ -38,6 +38,6 @@ require("utils.lazy").register({
   -- stylua: ignore
   keys = {
     { { "n", "x" }, "<leader>at", function() require("translate").translate() end, { desc = "Translate" }, },
-    { "n", "<leader>as", function() require("translate").save() end, { desc = "Save translation" } },
+    { "n", "<leader>aS", function() require("translate").save() end, { desc = "Save translation" } },
   },
 })

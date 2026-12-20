@@ -5,6 +5,7 @@ end
 local temp_file_patterns = {
   "editor.-%.jjdescription$", -- jj describe/commit
   "aicommit2%-%d+%-%x+%.txt$", -- aicommit2
+  "^guh://", -- huh
 }
 
 local special_mode = require("utils.special_mode")
