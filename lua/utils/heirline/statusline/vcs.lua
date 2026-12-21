@@ -1,5 +1,4 @@
 local colors = require("utils.heirline.colors")
-local jj_log = require("utils.jj_log")
 
 vim.g.heirline_jjlog_bg = colors.blue
 
@@ -49,25 +48,36 @@ local function get_git_branch()
   return branch
 end
 
+local function jj_bg_color()
+  local status = vim.b.jj_status
+  if status == nil then
+    return colors.gray
+  end
+  if status.conflict or status.divergent or status.immutable then
+    return colors.diag_error
+  end
+  if status.empty then
+    return colors.git_add
+  end
+  return colors.diag_warn
+end
+
 local JJ_module = {
   condition = function()
-    return jj_log.is_jj_repo()
+    return vim.b.jj_status ~= nil
   end,
   provider = function()
-    return " " .. jj_log.get_status_text() .. " "
+    local text = vim.b.jj_status_string
+    if text == nil or text == "" then
+      return ""
+    end
+    return " " .. text .. " "
   end,
-  update = {
-    "User",
-    pattern = "JJStatusUpdated",
-    callback = vim.schedule_wrap(function()
-      vim.cmd("redrawstatus")
-    end),
-  },
 }
 
 local git_module = {
   condition = function(self)
-    if jj_log.is_jj_repo() then
+    if vim.b.jj_status ~= nil then
       return false
     end
     self.git_branch = get_git_branch()
@@ -80,8 +90,7 @@ local git_module = {
 
 local M = {
   init = function(self)
-    local status_style = jj_log.get_status_style()
-    self.hl_color = { fg = "black", bg = status_style and status_style.fg or colors.gray }
+    self.hl_color = { fg = "black", bg = jj_bg_color() }
     vim.g.heirline_jjlog_bg = self.hl_color.bg
   end,
   hl = function(self)
