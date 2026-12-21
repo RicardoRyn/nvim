@@ -73,7 +73,7 @@ local function detach(bufnr, tab)
     return false
   end
   if vim.bo[bufnr].modified then
-    vim.notify("Cannot detach: buffer has unsaved changes", vim.log.levels.WARN)
+    utils.notify("Cannot detach: buffer has unsaved changes", vim.log.levels.WARN)
     return false
   end
 

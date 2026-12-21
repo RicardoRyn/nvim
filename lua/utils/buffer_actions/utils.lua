@@ -1,5 +1,11 @@
 local M = {}
 
+---@param msg string
+---@param level? integer
+function M.notify(msg, level)
+  vim.notify(msg, level or vim.log.levels.INFO, { title = "buffer_actions" })
+end
+
 ---@return string|nil
 function M.get_session_file()
   local session_dir = vim.fs.joinpath(vim.fn.stdpath("state"), "sessions")
