@@ -17,7 +17,7 @@ require("mini.misc").safely("event:InsertEnter", function()
         dismiss = "<Esc>",
       },
     },
-    nes = { enabled = true },
+    nes = { enabled = false },
   })
 
   Snacks.toggle.get("copilot_auto_trigger"):map("<leader>aC", { desc = "Toggle Copilot auto trigger" })

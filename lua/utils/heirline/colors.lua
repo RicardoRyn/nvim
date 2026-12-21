@@ -5,8 +5,8 @@ local M = {}
 local function get_colors()
   return {
     background = utils.get_highlight("Normal").bg,
-    bright_bg = utils.get_highlight("Folded").bg,
-    bright_fg = utils.get_highlight("Folded").fg,
+    statusline_fg = utils.get_highlight("StatusLine").fg,
+    statusline_bg = utils.get_highlight("StatusLine").bg,
     red = utils.get_highlight("DiagnosticError").fg,
     green = utils.get_highlight("String").fg,
     blue = utils.get_highlight("Function").fg,

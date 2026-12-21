@@ -1,7 +1,7 @@
 {
   "plugins": {
     "catppuccin": {
-      "rev": "df22a7035ee14966a4d3ed0af104d302d3c73a30",
+      "rev": "0fc09c2756ba025daca0ade5134665cadd78c5c9",
       "src": "https://github.com/catppuccin/nvim"
     },
     "conform.nvim": {
@@ -13,11 +13,11 @@
       "src": "https://github.com/zbirenbaum/copilot.lua"
     },
     "crease.nvim": {
-      "rev": "d81ba02d0994416da083e1a561f78ffad368dc63",
+      "rev": "3db5f66653c18d1c1d584093fa87ddeb952f3451",
       "src": "https://github.com/MarcusSanchez/crease.nvim"
     },
     "cxrefine.nvim": {
-      "rev": "5f4457e92f1d2c67b0a9478383d5ca9695fa48bf",
+      "rev": "31695992ecaa5ef1479540257b82e59433afe27a",
       "src": "https://github.com/cxwx/cxrefine.nvim"
     },
     "flash.nvim": {
@@ -82,7 +82,7 @@
       "src": "https://github.com/igorlfs/nvim-dap-view"
     },
     "nvim-lspconfig": {
-      "rev": "6658acf2ccc5234cc779207df69e0c82abb6b5f4",
+      "rev": "69e09c3172550c5c345ebdde6e57e9967733c0d9",
       "src": "https://github.com/neovim/nvim-lspconfig"
     },
     "nvim-spider": {
@@ -90,7 +90,7 @@
       "src": "https://github.com/chrisgrieser/nvim-spider"
     },
     "nvim-treesitter": {
-      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
+      "rev": "7691d6af4e970f33c80369e25bd151c62b21d04d",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter"
     },
     "nvim-treesitter-textobjects": {
@@ -102,7 +102,7 @@
       "src": "https://github.com/jbyuki/one-small-step-for-vimkind"
     },
     "outline.nvim": {
-      "rev": "6f95d46ff1d128fd4e6ec77f660caec6ad40a122",
+      "rev": "3d99c3b371f2f833d9a46a312b78408e1edeb0c1",
       "src": "https://github.com/hedyhli/outline.nvim"
     },
     "rex-navigator.nvim": {

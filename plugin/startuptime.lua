@@ -1,31 +1,31 @@
---- Replace `nvim` with following command in .bashrc:
----
---- function nvim() {
----   local log="${TMPDIR:-/tmp}nvim-startup-$$.log"
----   rm -f "$log"
----   NVIM_STARTUP_LOG="$log" command nvim --startuptime "$log" "$@"
----   local rc=$?
----   rm -f "$log"
----   return $rc
---- }
----
----
---- For nushell in Windows:
----
---- export def --env nvim [...args: string] {
----     let log = ($env.TEMP? | default $env.TMP? | default "/tmp") + $"/nvim-startup-(random uuid).log"
----     with-env { NVIM_STARTUP_LOG: $log } {
----         ^nvim --startuptime $log ...$args
----     }
----     let rc = $env.LAST_EXIT_CODE
----     try {
----         rm -f $log
----     } catch {
----     }
----     if $rc != 0 {
----         error make { msg: $"nvim exited with code ($rc)" }
----     }
---- }
+-- Replace `nvim` with following command in .bashrc:
+--
+-- function nvim() {
+--   local log="${TMPDIR:-/tmp}nvim-startup-$$.log"
+--   rm -f "$log"
+--   NVIM_STARTUP_LOG="$log" command nvim --startuptime "$log" "$@"
+--   local rc=$?
+--   rm -f "$log"
+--   return $rc
+-- }
+--
+--
+-- For nushell in Windows:
+--
+-- export def --env nvim [...args: string] {
+--     let log = ($env.TEMP? | default $env.TMP? | default "/tmp") + $"/nvim-startup-(random uuid).log"
+--     with-env { NVIM_STARTUP_LOG: $log } {
+--         ^nvim --startuptime $log ...$args
+--     }
+--     let rc = $env.LAST_EXIT_CODE
+--     try {
+--         rm -f $log
+--     } catch {
+--     }
+--     if $rc != 0 {
+--         error make { msg: $"nvim exited with code ($rc)" }
+--     }
+-- }
 
 local function log_path()
   local a = vim.v.argv

@@ -5,7 +5,6 @@ end
 require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
   local colors = require("utils.heirline.colors")
   local align = { provider = "%=" }
-  local separator = { provider = "▏", hl = { fg = colors.gray, bg = colors.background } }
   local Statusline = require("utils.heirline.statusline")
   local Tabline = require("utils.heirline.tabline")
 
@@ -38,7 +37,6 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
     tabline = {
       Tabline.tabline_offset,
       Tabline.tabpages,
-      separator,
       Tabline.bufferline,
     },
   })
