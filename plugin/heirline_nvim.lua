@@ -26,6 +26,7 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
       Statusline.cmdline.SearchCount,
       Statusline.cmdline.SelectionCount,
       align,
+      Statusline.ai,
       Statusline.dap_messages,
       Statusline.python_venv,
       Statusline.lsp.LSPActive,

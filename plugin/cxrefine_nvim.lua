@@ -8,6 +8,13 @@ require("utils.lazy").register({
       max_bytes = 30000, -- whole-buffer check cap; larger buffers ask for a selection
       explain_context = 300, -- reserved (explain currently sends original/replacement/reason)
     })
+
+    local function pick_fg(name, fallback)
+      local h = vim.api.nvim_get_hl(0, { name = name, link = false })
+      return (h and h.fg) or fallback
+    end
+    vim.api.nvim_set_hl(0, "CxRefineAdd", { fg = pick_fg("MiniDiffSignAdd", 0x9CCC65), bold = true })
+    vim.api.nvim_set_hl(0, "CxRefineDel", { fg = pick_fg("MiniDiffSignDelete", 0xE57373), strikethrough = true })
   end,
   keys = {
     { { "n", "x" }, "<leader>ar", "<Plug>(CxRefineCheck)", { desc = "cxRefine check" } },
