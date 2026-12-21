@@ -157,3 +157,25 @@ Snacks.toggle.words():map("<leader>uW", { desc = "Toggle word" })
 Snacks.toggle.option("wrap", { name = "wrap" }):map("<leader>uw", { desc = "Toggle warp" })
 Snacks.toggle.zoom():map("<leader>uz", { desc = "Toggle zoom" })
 Snacks.toggle.zen():map("<leader>uZ", { desc = "Toggle zen" })
+
+Snacks.toggle({
+  id = "csv_view",
+  name = "CSV view",
+  -- Do not notify Enable/Disabled when not a CSV buffer, let the guard in set handle it
+  notify = false,
+  get = function()
+    return require("utils.csv_view.state").is_enabled()
+  end,
+  set = function(state)
+    local csv_state = require("utils.csv_view.state")
+    if not csv_state.is_csv_like() then
+      Snacks.notify.warn("Not a **CSV** buffer", { title = "CSV view", once = true })
+      return
+    end
+    require("utils.csv_view")[state and "enable" or "disable"]()
+    Snacks.notify(
+      (state and "Enabled" or "Disabled") .. " **CSV view**",
+      { title = "CSV view", level = state and vim.log.levels.INFO or vim.log.levels.WARN }
+    )
+  end,
+}):map("<leader>uC", { desc = "Toggle CSV view" })

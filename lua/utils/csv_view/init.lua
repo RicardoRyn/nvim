@@ -1,6 +1,7 @@
 local M = {}
 
 local config_mod = require("utils.csv_view.config")
+local state_mod = require("utils.csv_view.state")
 local sniffer = require("utils.csv_view.sniffer")
 local parser = require("utils.csv_view.parser")
 local renderer = require("utils.csv_view.renderer")
@@ -12,6 +13,17 @@ local config = config_mod.defaults
 
 function M.get_state(bufnr)
   return buffer_states[bufnr or vim.api.nvim_get_current_buf()]
+end
+
+---轻量状态查询，不触发本模块加载，供 snacks toggle 等外部使用。
+---@return boolean
+function M.is_enabled(bufnr)
+  return state_mod.is_enabled(bufnr)
+end
+
+---@return boolean
+function M.is_csv_like(bufnr)
+  return state_mod.is_csv_like(bufnr)
 end
 
 -----------------------------------------------------------------------------
@@ -79,6 +91,7 @@ function M.enable(bufnr)
     quote_char = quote_char,
   }
   buffer_states[bufnr] = state
+  state_mod.set_enabled(bufnr, true)
 
   for _, winid in ipairs(vim.fn.win_findbuf(bufnr)) do
     setup_window(winid, true)
@@ -108,6 +121,7 @@ function M.disable(bufnr)
 
   state.enabled = false
   state.metrics = nil
+  state_mod.set_enabled(bufnr, false)
 end
 
 function M.toggle(bufnr)
@@ -206,6 +220,7 @@ vim.api.nvim_create_autocmd({ "BufDelete", "BufUnload" }, {
   group = augroup,
   callback = function(args)
     buffer_states[args.buf] = nil
+    state_mod.set_enabled(args.buf, false)
   end,
 })
 

@@ -2,13 +2,7 @@
 -- 都推迟到真正命中时才 require，避免每次启动都加载整套模块。
 local M = {}
 
-local function is_csv_like(bufnr)
-  if not vim.api.nvim_buf_is_valid(bufnr) then
-    return false
-  end
-  local ft = vim.filetype.match({ buf = bufnr })
-  return ft == "csv" or ft == "tsv"
-end
+local state = require("utils.csv_view.state")
 
 --- 注册启动期需要的全部触发点。
 --- 注意：snacks.bigfile 会把大文件的 ft 改成 bigfile，csv 的 ftplugin 因此不会执行，
@@ -25,7 +19,7 @@ function M.setup()
       if vim.bo[bufnr].buftype ~= "" then
         return
       end
-      if not is_csv_like(bufnr) then
+      if not state.is_csv_like(bufnr) then
         return
       end
       vim.schedule(function()
