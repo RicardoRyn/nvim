@@ -179,3 +179,36 @@ Snacks.toggle({
     )
   end,
 }):map("<leader>uC", { desc = "Toggle CSV view" })
+
+local function copilot_auto_trigger_enabled()
+  local per_buf = vim.b.copilot_suggestion_auto_trigger
+  if per_buf ~= nil then
+    return per_buf
+  end
+  local ok, val = pcall(function()
+    return require("copilot.config").suggestion.auto_trigger
+  end)
+  return ok and val == true
+end
+Snacks.toggle({
+  id = "copilot_auto_trigger",
+  name = "Copilot auto trigger",
+  notify = false,
+  get = copilot_auto_trigger_enabled,
+  set = function(state)
+    if not require("copilot").setup_done then
+      Snacks.notify.warn("Copilot has not been set up yet", { title = "Copilot", once = true })
+      return
+    end
+
+    -- there is only toggle function in upstream
+    if state ~= copilot_auto_trigger_enabled() then
+      require("copilot.suggestion").toggle_auto_trigger()
+    end
+
+    Snacks.notify(
+      (state and "Enabled" or "Disabled") .. " **Copilot auto trigger**",
+      { title = "Copilot", level = state and vim.log.levels.INFO or vim.log.levels.WARN }
+    )
+  end,
+})

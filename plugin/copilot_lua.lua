@@ -17,9 +17,8 @@ require("mini.misc").safely("event:InsertEnter", function()
         dismiss = "<Esc>",
       },
     },
-    -- Handled by sidekick
-    nes = { enabled = false },
+    nes = { enabled = true },
   })
 
-  vim.keymap.set("n", "<leader>aC", require("copilot.suggestion").toggle_auto_trigger, { desc = "Copilot Toggle" })
+  Snacks.toggle.get("copilot_auto_trigger"):map("<leader>aC", { desc = "Toggle Copilot auto trigger" })
 end)
