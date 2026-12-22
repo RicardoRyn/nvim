@@ -8,6 +8,7 @@ vim.keymap.set("v", "U", "<Nop>", { desc = "Disable U in visual mode" })
 vim.keymap.set("v", "u", "<Nop>", { desc = "Disable u in visual mode" })
 
 -- Shared
+vim.keymap.set({ "n", "x" }, "<leader>w", "<C-w>", { desc = "Window commands" })
 vim.keymap.set("v", "<", "<gv", { desc = "Outdent and reselect" })
 vim.keymap.set("v", ">", ">gv", { desc = "Indent and reselect" })
 vim.keymap.set({ "n", "v" }, "E", "$", { desc = "Go to end of line" })
