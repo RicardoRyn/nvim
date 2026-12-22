@@ -23,7 +23,7 @@ local active_specs = {
   { src = "https://github.com/lervag/vimtex" },
   { src = "https://github.com/MagicDuck/grug-far.nvim" },
   { src = "https://github.com/chrisgrieser/nvim-spider" },
-  { src = "https://github.com/baggiponte/rex-navigator.nvim" },
+  -- { src = "https://github.com/baggiponte/rex-navigator.nvim" },
   { src = "https://github.com/MarcusSanchez/crease.nvim" },
   { src = "https://github.com/cxwx/cxrefine.nvim" },
   -- UI
@@ -41,6 +41,7 @@ local active_specs = {
 local dev_specs = {
   "jj-squash-hunk.nvim",
   "translate.nvim",
+  "rex-navigator.nvim",
 }
 
 local disabled_specs = {

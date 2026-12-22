@@ -105,10 +105,6 @@
       "rev": "3d99c3b371f2f833d9a46a312b78408e1edeb0c1",
       "src": "https://github.com/hedyhli/outline.nvim"
     },
-    "rex-navigator.nvim": {
-      "rev": "f119e181a27030efda5a167e46fb58de4201ccbe",
-      "src": "https://github.com/baggiponte/rex-navigator.nvim"
-    },
     "showkeys": {
       "rev": "cb0a50296f11f1e585acffba8c253b9e8afc1f84",
       "src": "https://github.com/nvzone/showkeys"
