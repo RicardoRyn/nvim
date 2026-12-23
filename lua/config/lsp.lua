@@ -1,9 +1,31 @@
-vim.lsp.enable("lua_ls")
-vim.lsp.enable("pyright")
-vim.lsp.enable("bashls")
-vim.lsp.enable("marksman")
-vim.lsp.enable("rust_analyzer")
-vim.lsp.enable("texlab")
+-- Global LSP setup: which servers to enable, diagnostics, and keymaps.
+--
+-- Per-server overrides belong in after/lsp/<lsp_name>.lua, merged after the
+-- nvim-lspconfig defaults. For example:
+--
+-- ```lua
+-- local lsp_name = "lua_ls"
+-- local default = dofile(vim.fn.stdpath("data") .. "/site/pack/core/opt/nvim-lspconfig/lsp/" .. lsp_name .. ".lua")
+-- local custom = {
+--   settings = { Lua = { diagnostics = { globals = { "vim" } } } },
+-- }
+-- local final = vim.tbl_deep_extend("force", default, custom)
+-- return final
+-- ```
+--
+-- > Replace lua_ls with the server you want to configure and keep only the
+-- > fields you want to override. Missing fields inherit the defaults. Dict fields
+-- > (settings) are deep-merged; list fields (filetypes, cmd, root_markers) are
+-- > replaced, so build the full list when overriding one.
+
+vim.lsp.enable({
+  "lua_ls",
+  "pyright",
+  "bashls",
+  "marksman",
+  "rust_analyzer",
+  "texlab",
+})
 
 vim.diagnostic.config({
   virtual_text = false,

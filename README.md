@@ -14,7 +14,7 @@ English | [简体中文](docs/README.zh-CN.md)
 ## Try It
 
 Set a different `NVIM_APPNAME` to run in an isolated Neovim environment without
-affecting existing config, plugins or sessions:
+affecting existing config, plugins, or sessions:
 
 ```bash
 # use jj
@@ -124,9 +124,7 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 - `marksman`
 - `rust_analyzer`
 - `texlab`
-
-> Server configurations come from [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig),
-> while the servers themselves are installed and managed by
+> While the servers themselves are installed and managed by
 > [mason.nvim](https://github.com/mason-org/mason.nvim).
 >
 > Edit the installation list in `plugin/mason_nvim.lua` to remove servers you
@@ -140,7 +138,7 @@ provide them instead:
 | Module           | Description                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                                     |
-| `buffer_actions` | Cycle, move, close and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                               |
+| `buffer_actions` | Cycle, move, close, and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                               |
 | `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                                  |
 | `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                            |
 | `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                                 |
@@ -149,7 +147,7 @@ provide them instead:
 | `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                                                                  |
 | `jj_log`         | Asynchronous `jj log` cache for the Heirline statusline (see `lua/utils/jj_log.lua`)                                                                            |
 | `copy_reference` | Copy `@path` references to the clipboard: `<leader>vf` for the current file/selection, `<leader>vb` for all listed buffers (see `lua/utils/copy_reference.lua`) |
-| `snippets`       | `mini.snippets` loader: language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                                  |
+| `snippets`       | `mini.snippets` loader: Language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                                  |
 | `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)                                                      |
 | `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                                                                 |
 
@@ -201,8 +199,6 @@ This configuration supports modal editing in VSCode through
    }
    ```
 
-3. For a better experience, some keybindings also need to be configured in
-   VSCode's `keybindings.json`. See [keybindings.json](docs/Code/keybindings.json)
    in the repo for reference.
 
 #### Available Plugins in VSCode

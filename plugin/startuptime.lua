@@ -1,5 +1,6 @@
 -- Replace `nvim` with following command in .bashrc:
 --
+-- ```bash
 -- function nvim() {
 --   local log="${TMPDIR:-/tmp}nvim-startup-$$.log"
 --   rm -f "$log"
@@ -8,10 +9,11 @@
 --   rm -f "$log"
 --   return $rc
 -- }
---
+-- ```
 --
 -- For nushell in Windows:
 --
+-- ```nushell
 -- export def --env nvim [...args: string] {
 --     let log = ($env.TEMP? | default $env.TMP? | default "/tmp") + $"/nvim-startup-(random uuid).log"
 --     with-env { NVIM_STARTUP_LOG: $log } {
@@ -26,6 +28,7 @@
 --         error make { msg: $"nvim exited with code ($rc)" }
 --     }
 -- }
+-- ```
 
 local function log_path()
   local a = vim.v.argv
