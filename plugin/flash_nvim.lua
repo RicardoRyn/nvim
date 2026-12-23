@@ -194,7 +194,7 @@ require("utils.lazy").register({
   end,
   -- stylua: ignore
   keys = {
-    { { "n", "x", "o" }, "xx", function() require("flash").jump() end, { desc = "Flash" } },
+    { { "n", "x", "o" }, "xx", function() require("utils.flash_nvim").jump() end, { desc = "Flash" } },
     { { "n", "x", "o" }, "X", function() require("flash").treesitter() end, { desc = "Flash Treesitter" } },
     { "o", "r", function() require("flash").remote() end, { desc = "Remote Flash" } },
     { { "o", "x" }, "R", function() require("flash").treesitter_search() end, { desc = "Treesitter Search" } },
