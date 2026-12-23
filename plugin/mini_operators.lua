@@ -32,7 +32,7 @@ require("mini.misc").safely("later", function()
     -- Replace text with register
     replace = {
       -- Default `gr*` LSP mappings are removed
-      prefix = "gr",
+      prefix = "gR",
 
       -- Whether to reindent new text to match previous indent
       reindent_linewise = true,

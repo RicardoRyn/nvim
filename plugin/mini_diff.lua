@@ -103,8 +103,8 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
       MiniDiff.gen_source.git(),
     },
     mappings = {
-      apply = "",
-      reset = "",
+      apply = "ga",
+      reset = "gr",
       textobject = "ih",
       goto_first = "[H",
       goto_prev = "gH",
@@ -113,7 +113,7 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
     },
   })
 
-  vim.keymap.set({ "n", "x" }, "<leader>ga", function() return MiniDiff.operator("apply") end, { expr = true, desc = "Apply hunk" })
-  vim.keymap.set({ "n", "x" }, "<leader>gr", function() return MiniDiff.operator("reset") end, { expr = true, desc = "Reset hunk" })
-  vim.keymap.set("n", "<leader>gp", function() return MiniDiff.toggle_overlay() end, { expr = true, desc = "Preview hunk" })
+  vim.keymap.set("n", "gp", function() return MiniDiff.toggle_overlay() end, { expr = true, desc = "Preview hunk" })
+  -- vim.keymap.set({ "n", "x" }, "<leader>ga", function() return MiniDiff.operator("apply") end, { expr = true, desc = "Apply hunk" })
+  -- vim.keymap.set({ "n", "x" }, "<leader>gr", function() return MiniDiff.operator("reset") end, { expr = true, desc = "Reset hunk" })
 end)
