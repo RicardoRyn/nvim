@@ -1,1 +1,1 @@
-vim.opt_local.colorcolumn = "89"
+vim.opt_local.colorcolumn = "79"

@@ -41,10 +41,6 @@
       "rev": "e9dc5993fbc98bb784e2f8a4d116396fe0f8dc8a",
       "src": "https://github.com/nicolasgb/jj.nvim"
     },
-    "lazydev.nvim": {
-      "rev": "0583847fc59842925555f133113fe920dbce07c8",
-      "src": "https://github.com/folke/lazydev.nvim"
-    },
     "live-preview.nvim": {
       "rev": "dad92ae9599f9b19a7dffe7d597d3376c110b818",
       "src": "https://github.com/brianhuster/live-preview.nvim"
@@ -104,10 +100,6 @@
     "outline.nvim": {
       "rev": "3d99c3b371f2f833d9a46a312b78408e1edeb0c1",
       "src": "https://github.com/hedyhli/outline.nvim"
-    },
-    "showkeys": {
-      "rev": "cb0a50296f11f1e585acffba8c253b9e8afc1f84",
-      "src": "https://github.com/nvzone/showkeys"
     },
     "snacks.nvim": {
       "rev": "f0b53692ffae53647b2cfd2627e8d9254994fa04",

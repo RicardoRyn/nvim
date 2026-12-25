@@ -5,32 +5,30 @@ local active_specs = {
   { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
   { src = "https://github.com/mason-org/mason.nvim" },
   { src = "https://github.com/neovim/nvim-lspconfig" },
-  { src = "https://github.com/folke/snacks.nvim" },
   { src = "https://github.com/nvim-mini/mini.nvim" },
-  { src = "https://github.com/folke/lazydev.nvim" },
+  { src = "https://github.com/folke/snacks.nvim" },
   -- DAP
   { src = "https://github.com/mfussenegger/nvim-dap" },
   { src = "https://github.com/igorlfs/nvim-dap-view" },
   { src = "https://github.com/mfussenegger/nvim-dap-python" },
-  { src = "https://github.com/jbyuki/one-small-step-for-vimkind" },
+  { src = "https://github.com/jbyuki/one-small-step-for-vimkind" }, -- PERF: 不活跃
   -- TOOLS
-  { src = "https://github.com/zbirenbaum/copilot.lua" },
   { src = "https://github.com/folke/flash.nvim" },
   { src = "https://github.com/stevearc/conform.nvim" },
   { src = "https://github.com/linux-cultist/venv-selector.nvim" },
-  { src = "https://github.com/nvzone/showkeys" },
-  { src = "https://github.com/danymat/neogen" },
-  { src = "https://github.com/lervag/vimtex" },
-  { src = "https://github.com/MagicDuck/grug-far.nvim" },
-  { src = "https://github.com/chrisgrieser/nvim-spider" },
-  -- { src = "https://github.com/baggiponte/rex-navigator.nvim" },
   { src = "https://github.com/MarcusSanchez/crease.nvim" },
+  { src = "https://github.com/chrisgrieser/nvim-spider" },
+  { src = "https://github.com/danymat/neogen" },
+  { src = "https://github.com/zbirenbaum/copilot.lua" },
+  { src = "https://github.com/MagicDuck/grug-far.nvim" },
+  { src = "https://github.com/lervag/vimtex" },
   { src = "https://github.com/cxwx/cxrefine.nvim" },
+  -- { src = "https://github.com/baggiponte/rex-navigator.nvim" },
   -- UI
-  { src = "https://github.com/OXY2DEV/markview.nvim" },
   { src = "https://github.com/rebelot/heirline.nvim" },
-  { src = "https://github.com/hedyhli/outline.nvim" },
+  { src = "https://github.com/OXY2DEV/markview.nvim" },
   { src = "https://github.com/brianhuster/live-preview.nvim" },
+  { src = "https://github.com/hedyhli/outline.nvim" },
   { src = "https://github.com/rachartier/tiny-cmdline.nvim" },
   -- VCS
   { src = "https://github.com/nicolasgb/jj.nvim" },
@@ -41,10 +39,11 @@ local active_specs = {
 local dev_specs = {
   "jj-squash-hunk.nvim",
   "translate.nvim",
-  "rex-navigator.nvim",
+  "rex-navigator.nvim", -- NOTE: Change the init.lua of rex
 }
-
 local disabled_specs = {
+  -- { src = "https://github.com/nvzone/showkeys" },
+  -- { src = "https://github.com/folke/lazydev.nvim" },
   -- { src = "https://github.com/justinmk/guh.nvim" },
   -- { src = "https://github.com/kevinhwang91/nvim-ufo" },
   -- { src = "https://github.com/kevinhwang91/promise-async" }, -- dependency for nvim-ufo

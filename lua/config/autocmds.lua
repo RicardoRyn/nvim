@@ -4,6 +4,9 @@ local function augroup(name)
   return vim.api.nvim_create_augroup("Init" .. name, { clear = true })
 end
 
+-- CSV view only registers the trigger point, and the actual loading is deferred until the CSV is opened
+require("utils.csv_view.trigger").setup()
+
 -- Check if the current buffer is outside the cwd
 vim.api.nvim_create_autocmd("BufEnter", {
   group = augroup("CheckWorkspaceJump"),
@@ -113,6 +116,3 @@ vim.api.nvim_create_autocmd("FileType", {
 --     end
 --   end,
 -- })
-
--- CSV 视图只注册触发点，重活留到真正打开 CSV 时再加载
-require("utils.csv_view.trigger").setup()
