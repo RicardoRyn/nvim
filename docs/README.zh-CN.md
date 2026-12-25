@@ -595,4 +595,4 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 
 ## 许可证
 
-[MITNC-1.0](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
+[MITNC-1.1](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)

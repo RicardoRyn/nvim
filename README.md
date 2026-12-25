@@ -610,4 +610,4 @@ Feel free to open an [issue](https://github.com/RicardoRyn/nvim/issues) or submi
 
 ## License
 
-[MITNC-1.0](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
+[MITNC-1.1](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
