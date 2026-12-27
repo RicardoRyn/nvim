@@ -11,7 +11,7 @@ local active_specs = {
   { src = "https://github.com/mfussenegger/nvim-dap" },
   { src = "https://github.com/igorlfs/nvim-dap-view" },
   { src = "https://github.com/mfussenegger/nvim-dap-python" },
-  { src = "https://github.com/jbyuki/one-small-step-for-vimkind" }, -- PERF: 不活跃
+  { src = "https://github.com/jbyuki/one-small-step-for-vimkind" },
   -- TOOLS
   { src = "https://github.com/folke/flash.nvim" },
   { src = "https://github.com/stevearc/conform.nvim" },

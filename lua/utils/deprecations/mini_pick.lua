@@ -6,6 +6,23 @@ require("mini.misc").safely("later", function()
   local MiniMisc = require("mini.misc")
   local MiniPickExt = require("utils.mini_nvim.mini_pick")
 
+  local group = vim.api.nvim_create_augroup("SetupMiniPick", { clear = true })
+  vim.api.nvim_create_autocmd("User", {
+    group = group,
+    pattern = "MiniPickStart",
+    callback = MiniPickExt.preview.start,
+  })
+  vim.api.nvim_create_autocmd("User", {
+    group = group,
+    pattern = "MiniPickMatch",
+    callback = function() vim.schedule(MiniPickExt.preview.update) end,
+  })
+  vim.api.nvim_create_autocmd("User", {
+    group = group,
+    pattern = "MiniPickStop",
+    callback = MiniPickExt.preview.stop,
+  })
+
   require("mini.pick").setup({
     mappings = {
       scroll_side_preview_down = { char = "<S-Down>", func = function() MiniPickExt.preview.scroll("down") end },
