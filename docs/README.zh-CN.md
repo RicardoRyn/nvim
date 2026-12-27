@@ -105,7 +105,7 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 ### LSP
 
-`lsp/` 提供六种语言服务器的配置，由 `lua/config/lsp.lua` 中的 `vim.lsp.enable()` 启用：
+`lua/config/lsp.lua` 通过 `vim.lsp.enable()` 启用六个语言服务器：
 
 - `lua_ls`
 - `pyright`
@@ -114,32 +114,37 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 - `rust_analyzer`
 - `texlab`
 
-> 服务器配置来自 [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)，
-> 而服务器本身由 [mason.nvim](https://github.com/mason-org/mason.nvim)
-> 安装和管理。
+> 服务器的默认配置来自 [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig)，
+> 服务器本身由 [mason.nvim](https://github.com/mason-org/mason.nvim) 安装和管理。
 >
 > 编辑 `plugin/mason_nvim.lua` 中的安装列表，即可去掉不需要的服务器
 > 或添加其他服务器。
+
+需要调整某个服务器的默认项时，在 `after/lsp/<服务器名>.lua` 中写覆盖配置，
+该文件返回的配置会与 nvim-lspconfig 的默认值合并（示例见 `after/lsp/lua_ls.lua`）。
+字典型的字段（`settings`）会深度合并，列表字段（`filetypes`、`cmd`、
+`root_markers`）则整体替换。
 
 ### 自定义模块
 
 有些小功能不必单独装插件，由下面这些自定义模块实现：
 
-| 模块             | 说明                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `sessions`       | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                                                |
-| `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；供 heirline 标签栏使用（见 `lua/utils/buffer_actions`）                           |
-| `csv_view`       | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                                                       |
-| `heirline`       | 状态栏组件与标签栏（bufferline / tabpages）构建块（见 `lua/utils/heirline`）                                           |
-| `lazy`           | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                                               |
-| `mini_nvim`      | 部分 `mini.nvim` 插件的扩展：`mini.files` 辅助功能、PNG 预览与 clue 集成（见 `lua/utils/mini_nvim`）                |
-| `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具（见 `lua/utils/snacks_nvim`）                        |
-| `icons.lua`      | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                                                      |
-| `jj_log`         | 供 Heirline 状态栏使用的异步 `jj log` 缓存（见 `lua/utils/jj_log.lua`）                                             |
+| 模块             | 说明                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `sessions`       | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                                                                 |
+| `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；供 heirline 标签栏使用（见 `lua/utils/buffer_actions`）                                            |
+| `csv_view`       | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                                                                        |
+| `heirline`       | 状态栏组件与标签栏（bufferline / tabpages）构建块（见 `lua/utils/heirline`）                                                         |
+| `lazy`           | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                                                                |
+| `mini_nvim`      | 部分 `mini.nvim` 插件的扩展：`mini.files` 辅助功能、PNG 预览与 clue 集成（见 `lua/utils/mini_nvim`）                                 |
+| `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具、Yazi 集成（见 `lua/utils/snacks_nvim`）                              |
+| `icons.lua`      | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                                                                       |
+| `jj_status`      | 异步读取当前修订的 `jj` 状态，供状态栏（Heirline）使用（见 `lua/utils/jj_status.lua`）                                               |
+| `flash_nvim`     | 为 `flash.nvim` 增加拼音匹配：输入 `nihao` 或 `nh` 即可跳转到「你好」（见 `lua/utils/flash_nvim`）                                   |
 | `copy_reference` | 复制 `@path` 引用到剪贴板：`<leader>vf` 复制当前文件/选区，`<leader>vb` 复制所有已列出的 buffer（见 `lua/utils/copy_reference.lua`） |
-| `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`）                 |
-| `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`）                          |
-| `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）                                       |
+| `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`）                                  |
+| `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`）                                           |
+| `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）                                                        |
 
 > `lua/utils/deprecations/` 存放旧配置。
 > 这些文件永远不会被加载，仅作为备份和参考保留。
@@ -147,15 +152,19 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 #### 本地开发插件
 
-`lua/dev/` 直接加载本地插件仓库，不通过 `vim.pack` 安装：macOS/Linux 使用
-`~/repositories/nvim_dev/`，Windows 使用 `E:/git_repositories/nvim_dev/`。
-没有对应仓库时会弹出警告通知（不会自动安装）。
+自用的开发中插件不经过 `vim.pack` 管理，而是放在
+`stdpath("data")/site/pack/dev/opt/<插件名>` 下，由 `lua/config/pack.lua`
+中的 `dev_specs` 列表经 `packadd` 加载：
 
-- **jj-squash-hunk.nvim** — 用 `<leader>gs` 或 `:JJSquashHunk` 将光标下的
-  改动块（hunk），或与可视选区重叠的所有改动块，合并到父变更 `@-`。
+- **jj-squash-hunk.nvim** — 将光标下的改动块（hunk），或与可视选区重叠的
+  所有改动块，合并到父变更 `@-`。在 jj 仓库的缓冲区里直接按 `ga`
+  （`mini.diff` 的 apply，支持操作符和可视选区）或执行 `:JJSquashHunk` 触发。
+- **translate.nvim** — 调用本地模型翻译文本（`<leader>at` 翻译单词或选区，
+  `<leader>aS` 保存译文）。
+- **rex-navigator.nvim** — 让 `<Ctrl+h>` / `<Ctrl+j>` / `<Ctrl+k>` / `<Ctrl+l>`
+  的窗口导航能跨 Neovim 窗格和 Rex 窗格。
 
 ### VSCode 集成
-
 
 <details>
 <summary> 点击展开 </summary>
@@ -230,20 +239,20 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │   │   ├── options.lua       # Neovim 选项
 │   │   └── pack.lua          # vim.pack 插件声明
 │   │
-│   ├── dev/                  # 本地开发插件（jj-squash-hunk...）
 │   ├── neogen/               # Neogen 注释模板
 │   │   └── python/           # Python 文档字符串模板
 │   └── utils/                # 工具模块
 │       ├── buffer_actions/   # 缓冲区管理
 │       ├── csv_view/         # CSV 查看器（列对齐、固定表头、大文件）
 │       ├── deprecations/     # 归档配置（不加载）
+│       ├── flash_nvim/       # flash.nvim 拼音匹配
 │       ├── heirline/         # Heirline 状态栏/标签栏组件
 │       ├── lazy/             # 延迟插件初始化，直到按键或命令被使用
 │       ├── mini_nvim/        # mini.files 辅助功能、PNG 预览与 clue 集成
 │       ├── snacks_nvim/      # Snacks.nvim 配置
 │       ├── copy_reference.lua # 复制文件/选区引用到剪贴板
 │       ├── icons.lua         # 图标映射
-│       ├── jj_log.lua        # JJ log 辅助函数
+│       ├── jj_status.lua     # JJ 状态
 │       ├── snippets.lua      # mini.snippets 加载器（语言片段 + LSP 服务器）
 │       ├── special_mode.lua  # 特殊模式检测（如 jj desc、hunk.nvim 的 jj split）
 │       └── system.lua        # 系统检测（Windows/Mac/Linux）
@@ -255,11 +264,11 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 ├── docs/                     # 截图资源 + VSCode 快捷键参考
 ├── ftplugin/                 # 文件类型设置
 │
-├── after/                    # 补充插件
-│   ├── ftplugin/             # 指定文件类型下加载的插件
+├── after/                    # 对默认配置的补充与覆盖
+│   ├── ftplugin/             # 指定文件类型下额外加载的配置
+│   ├── lsp/                  # 语言服务器配置覆盖（与 nvim-lspconfig 默认值合并）
 │   └── queries/              # treesitter 查询覆盖
 │
-├── lsp/                      # LSP 服务器定义（nvim-lspconfig 默认值）
 └── snippets/                 # 自定义代码片段
 ```
 
@@ -275,6 +284,19 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 ```text
 <leader>
 ├── <Space> -- 查找文件
+├── a (AI)
+│   ├── a - cxRefine 应用建议
+│   ├── A - cxRefine 应用全部建议
+│   ├── c - cxRefine 取消检查
+│   ├── C - Copilot 自动补全开关
+│   ├── d - cxRefine 忽略建议
+│   ├── n - cxRefine 下一个建议
+│   ├── p - cxRefine 上一个建议
+│   ├── r - cxRefine 检查语法与润色（整篇或选区）
+│   ├── s - cxRefine 显示建议卡片
+│   ├── S - 保存译文
+│   ├── t - 翻译光标下单词或选区
+│   └── x - cxRefine 清除建议
 ├── b (缓冲区)
 │   ├── a - 关闭所有缓冲区
 │   ├── b - 挑选并关闭缓冲区
@@ -326,14 +348,6 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 │   ├── t - 查找所有 todo（当前文件）
 │   └── T - 查找核心 todo（当前文件）
 ├── g (Git)
-│   ├── b - 行 blame
-│   ├── p - 预览 hunk（内联）
-│   ├── P - 预览 hunk（浮窗）
-│   ├── r - 重置 hunk
-│   ├── R - 重置缓冲区
-│   ├── s - 将 hunk / 选区 squash 进 @-（本地开发插件）
-│   ├── t - 行 blame 开关
-│   ├── w - 单词级 diff 开关
 │   └── h (GitHub)
 │       ├── i - GitHub Issues（打开的）
 │       ├── I - GitHub Issues（全部）
@@ -433,6 +447,7 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 │   ├── a - 动画开关
 │   ├── b - 明暗背景切换
 │   ├── c - 选择配色方案
+│   ├── C - 切换 CSV 视图
 │   ├── d - 诊断开关
 │   ├── D - 聚焦变暗开关
 │   ├── h - 内联提示开关
@@ -451,6 +466,8 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 │   ├── z - 窗口最大化开关
 │   └── Z - Zen 模式开关
 ├── v - 复制文件或选区引用
+├── w - 窗口命令（<C-w> 前缀）
+├── y - Yazi 文件管理
 ├── z - Zoxide
 ├── . - 临时缓冲区
 └── / (Grep)
@@ -478,10 +495,10 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - `Ctrl+s`（命令行模式）- Flash 搜索开关
 - `;` / `,` - 向前/向后重复上次 Tree-sitter 跳转
 - `Shift+h` / `Shift+l` - 上一个/下一个缓冲区
-- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - 向左、下、上、右切换 Neovim 窗口。
-- `]h` / `gh` - 下一个 hunk
-- `[h` / `gH` - 上一个 hunk
-- `]H` / `[H` - 最后一个/第一个 hunk
+- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - 向左、下、上、右切换 Neovim 窗口（兼容 Rex pane）。
+- `gh` / `gH` - 下一个 / 上一个 hunk
+- `]H` / `[H` - 最后一个 / 第一个 hunk
+- `gp` - 预览光标下的 hunk
 
 **文本对象与编辑**
 
@@ -489,6 +506,8 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 - `saiw"`、`sr'"`、`sd'` - 包围操作（见 `plugin/mini_surround.lua`）
 - `E` / `B` - 跳到行尾/行首
 - `w` / `e` / `b` / `ge` - 子词感知的单词移动（见 `plugin/nvim_spider.lua`）
+- `ga` / `gr` - 应用 / 重置 hunk（在 jj 仓库里，`ga` 会把 hunk 或可视选区 squash 进 `@-`，见 `plugin/mini_diff.lua`）
+- `]e` / `[e` - cxRefine 下一个 / 上一个建议
 - `<leader>vf` - 普通模式复制当前文件的 `@path` 引用；可视模式复制带范围的引用，例如 `@path :L146:C7-L148:C9`。
 - `<leader>vb` - 按行复制所有已列出 buffer 的路径；可视模式下，只有当前 buffer 的引用附带所选行列范围。
 - `<b` / `>b` - 在标签栏中左移/右移当前缓冲区（可在按键前输入移动次数）
@@ -501,9 +520,10 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 **文件类型**
 
 - CSV：表格视图自动开启。大文件使用采样列宽。
-  用 `:CsvViewToggle` 切换视图，`Tab` / `Shift+Tab` 在字段间移动。
+  用 `:CsvViewToggle`（或 `<leader>uC`）切换视图，`Tab` / `Shift+Tab` 在字段间移动。
 - Markdown：Markview 渲染内联混合预览；`<leader>um` 打开
   浏览器预览（live-preview.nvim）
+- 列宽提示：`ftplugin/` 按文件类型设置 `colorcolumn`（如 Python 79、Lua 120、Rust 100、TeX 80）
 
 **AI建议**
 
@@ -595,4 +615,4 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 
 ## 许可证
 
-[MITNC-1.1](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
+[MITNC-1.1](../LICENSE)

@@ -23,7 +23,7 @@ NVIM_APPNAME=nvim-rr nvim
 
 # or
 # use git
-jj git clone https://github.com/RicardoRyn/nvim "${XDG_CONFIG_HOME:-$HOME/.config}/nvim-rr"
+git clone https://github.com/RicardoRyn/nvim "${XDG_CONFIG_HOME:-$HOME/.config}/nvim-rr"
 NVIM_APPNAME=nvim-rr nvim
 ```
 
@@ -115,8 +115,7 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 
 ### LSP
 
-`lsp/` provides configurations for six language servers, enabled through
-`vim.lsp.enable()` in `lua/config/lsp.lua`:
+`lua/config/lsp.lua` enables six language servers through `vim.lsp.enable()`:
 
 - `lua_ls`
 - `pyright`
@@ -124,11 +123,19 @@ cargo binstall tree-sitter-cli # with cargo-binstall
 - `marksman`
 - `rust_analyzer`
 - `texlab`
-> While the servers themselves are installed and managed by
-> [mason.nvim](https://github.com/mason-org/mason.nvim).
+
+> The default per-server configuration comes from
+> [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig), while the servers
+> themselves are installed and managed by [mason.nvim](https://github.com/mason-org/mason.nvim).
 >
 > Edit the installation list in `plugin/mason_nvim.lua` to remove servers you
 > don't need or add others.
+
+To change a server's defaults, put an override in `after/lsp/<server-name>.lua`.
+The config that file returns is merged into the nvim-lspconfig defaults (see
+`after/lsp/lua_ls.lua` for an example). Dict fields (`settings`) are
+deep-merged, list fields (`filetypes`, `cmd`, `root_markers`) are replaced as a
+whole.
 
 ### Custom Modules
 
@@ -138,14 +145,15 @@ provide them instead:
 | Module           | Description                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                                     |
-| `buffer_actions` | Cycle, move, close, and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                               |
+| `buffer_actions` | Cycle, move, close, and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                              |
 | `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                                  |
 | `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                            |
 | `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                                 |
 | `mini_nvim`      | Extensions for some `mini.nvim` plugins: `mini.files` helpers, PNG previews, and clue integration (see `lua/utils/mini_nvim`)                                   |
-| `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools (see `lua/utils/snacks_nvim`)                                                   |
+| `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools, Yazi integration (see `lua/utils/snacks_nvim`)                                 |
 | `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                                                                  |
-| `jj_log`         | Asynchronous `jj log` cache for the Heirline statusline (see `lua/utils/jj_log.lua`)                                                                            |
+| `jj_status`      | Asynchronous read of the current revision's `jj` status for the statusline (Heirline) (see `lua/utils/jj_status.lua`)                                           |
+| `flash_nvim`     | Pinyin matching for `flash.nvim`: type `nihao` or `nh` to jump to 你好 (see `lua/utils/flash_nvim`)                                                             |
 | `copy_reference` | Copy `@path` references to the clipboard: `<leader>vf` for the current file/selection, `<leader>vb` for all listed buffers (see `lua/utils/copy_reference.lua`) |
 | `snippets`       | `mini.snippets` loader: Language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                                  |
 | `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)                                                      |
@@ -157,14 +165,18 @@ provide them instead:
 
 #### Local Development Plugins
 
-`lua/dev/` loads local plugin repositories directly, without installing them
-through `vim.pack`: `~/repositories/nvim_dev/` on macOS/Linux,
-`E:/git_repositories/nvim_dev/` on Windows. A missing repository triggers a
-warning notification (nothing is installed automatically).
+Plugins of my own that are still in development are not managed by `vim.pack`.
+They live under `stdpath("data")/site/pack/dev/opt/<plugin-name>` and are loaded
+with `packadd` from the `dev_specs` list in `lua/config/pack.lua`:
 
 - **jj-squash-hunk.nvim** — squash the hunk under the cursor, or all hunks
-  overlapping a visual selection, into the parent change `@-` with
-  `<leader>gs` or `:JJSquashHunk`.
+  overlapping a visual selection, into the parent change `@-`. In a jj repository
+  buffer, press `ga` (the `mini.diff` apply, works as an operator and on visual
+  selections) or run `:JJSquashHunk`.
+- **translate.nvim** — translate text with a local model (`<leader>at`
+  translates the word or selection, `<leader>aS` saves the translation).
+- **rex-navigator.nvim** — lets `<Ctrl+h>` / `<Ctrl+j>` / `<Ctrl+k>` /
+  `<Ctrl+l>` navigation span Neovim panes and Rex panes.
 
 ### VSCode Integration
 
@@ -199,7 +211,8 @@ This configuration supports modal editing in VSCode through
    }
    ```
 
-   in the repo for reference.
+3. For a better experience, add the recommended keybindings to VSCode's
+   `keybindings.json`. See [keybindings.json](Code/keybindings.json) in this repo.
 
 #### Available Plugins in VSCode
 
@@ -242,20 +255,20 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │   │   ├── options.lua       # Neovim options
 │   │   └── pack.lua          # vim.pack plugin specs
 │   │
-│   ├── dev/                  # Local development plugins (e.g., jj-squash-hunk)
 │   ├── neogen/               # Neogen annotation templates
 │   │   └── python/           # Python docstring templates
 │   └── utils/                # Utility modules
 │       ├── buffer_actions/   # Buffer management
 │       ├── csv_view/         # CSV viewer (aligned columns, sticky header, large files)
 │       ├── deprecations/     # Archived configurations (not loaded)
+│       ├── flash_nvim/       # Pinyin matching for flash.nvim
 │       ├── heirline/         # Heirline statusline/tabline components
 │       ├── lazy/             # Defer plugin setup until a key or command is used
 │       ├── mini_nvim/        # mini.files helpers, PNG preview, and clue integration
 │       ├── snacks_nvim/      # Snacks.nvim configuration
 │       ├── copy_reference.lua # Copy file/selection reference to clipboard
 │       ├── icons.lua         # Icon mappings
-│       ├── jj_log.lua        # JJ log helpers
+│       ├── jj_status.lua     # JJ status
 │       ├── snippets.lua      # mini.snippets loader (language snippets + LSP server)
 │       ├── special_mode.lua  # Special mode detection (e.g. jj desc, jj split by hunk.nvim)
 │       └── system.lua        # System detection (Windows/Mac/Linux)
@@ -267,11 +280,11 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 ├── docs/                     # Screenshot assets + VSCode keybindings reference
 ├── ftplugin/                 # Filetype-specific settings
 │
-├── after/                    # Additional plugins and overrides
-│   ├── ftplugin/             # Plugins loaded for specific filetypes
+├── after/                    # Additions and overrides for the defaults
+│   ├── ftplugin/             # Extra config loaded for specific filetypes
+│   ├── lsp/                  # Language server overrides (merged with nvim-lspconfig defaults)
 │   └── queries/              # Tree-sitter query overrides
 │
-├── lsp/                      # LSP server definitions (nvim-lspconfig defaults)
 └── snippets/                 # Custom snippets
 ```
 
@@ -287,6 +300,19 @@ Leader is `<Space>` and local leader is `\`.
 ```text
 <leader>
 ├── <Space> -- Find files
+├── a (AI)
+│   ├── a - cxRefine apply suggestion
+│   ├── A - cxRefine apply all suggestions
+│   ├── c - cxRefine cancel check
+│   ├── C - Toggle Copilot auto trigger
+│   ├── d - cxRefine dismiss suggestion
+│   ├── n - cxRefine next suggestion
+│   ├── p - cxRefine previous suggestion
+│   ├── r - cxRefine check grammar and fluency (buffer or selection)
+│   ├── s - cxRefine show suggestion card
+│   ├── S - Save translation
+│   ├── t - Translate word under cursor or selection
+│   └── x - cxRefine clear suggestions
 ├── b (Buffer)
 │   ├── a - Buffer delete all
 │   ├── b - Buffer delete pick
@@ -338,14 +364,6 @@ Leader is `<Space>` and local leader is `\`.
 │   ├── t - Find all todos (current file)
 │   └── T - Find core todos (current file)
 ├── g (Git)
-│   ├── b - Blame line
-│   ├── p - Preview hunk (inline)
-│   ├── P - Preview hunk (float)
-│   ├── r - Reset hunk
-│   ├── R - Reset buffer
-│   ├── s - Squash hunk / selection into @- (local dev plugin)
-│   ├── t - Toggle blame line
-│   ├── w - Toggle word diff
 │   └── h (GitHub)
 │       ├── i - GitHub Issues (open)
 │       ├── I - GitHub Issues (all)
@@ -445,6 +463,7 @@ Leader is `<Space>` and local leader is `\`.
 │   ├── a - Toggle animate
 │   ├── b - Toggle background
 │   ├── c - Select colorschemes
+│   ├── C - Toggle CSV view
 │   ├── d - Toggle diagnostics
 │   ├── D - Toggle dim
 │   ├── h - Toggle inlay hints
@@ -463,6 +482,8 @@ Leader is `<Space>` and local leader is `\`.
 │   ├── z - Toggle zoom
 │   └── Z - Toggle zen
 ├── v - Copy file/selection reference
+├── w - Window commands (<C-w> prefix)
+├── y - Yazi file manager
 ├── z - Zoxide
 ├── . - Scratch
 └── / (Grep)
@@ -490,10 +511,10 @@ Leader is `<Space>` and local leader is `\`.
 - `Ctrl+s` (command-line mode) - Toggle Flash search
 - `;` / `,` - Repeat the last Tree-sitter move forward/backward
 - `Shift+h` / `Shift+l` - Previous/next buffer
-- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - Move to the Neovim window on the left, below, above, or on the right, respectively.
-- `]h` / `gh` - Next hunk
-- `[h` / `gH` - Previous hunk
-- `]H` / `[H` - Last/first hunk
+- `Ctrl+h` / `Ctrl+j` / `Ctrl+k` / `Ctrl+l` - Move to the Neovim window on the left, below, above, or on the right, respectively (also works across Rex panes).
+- `gh` / `gH` - Next / previous hunk
+- `]H` / `[H` - Last / first hunk
+- `gp` - Preview the hunk under the cursor
 
 **Text Objects & Editing**
 
@@ -501,6 +522,8 @@ Leader is `<Space>` and local leader is `\`.
 - `saiw"`, `sr'"`, `sd'` - Surround operations (see `plugin/mini_surround.lua`)
 - `E` / `B` - Go to end/beginning of line
 - `w` / `e` / `b` / `ge` - Subword-aware word motions (see `plugin/nvim_spider.lua`)
+- `ga` / `gr` - Apply / reset hunk (in a jj repo, `ga` squashes the hunk or visual selection into `@-`, see `plugin/mini_diff.lua`)
+- `]e` / `[e` - cxRefine next / previous suggestion
 - `<leader>vf` - Copy the current file's `@path` reference in Normal mode; copy a
   ranged reference in Visual mode, e.g. `@path :L146:C7-L148:C9`.
 - `<leader>vb` - Copy all listed buffer paths, one per line. In Visual mode, only
@@ -516,9 +539,10 @@ Leader is `<Space>` and local leader is `\`.
 **Filetypes**
 
 - CSV: table view starts automatically. Large files use sampled column widths.
-  Use `:CsvViewToggle` to toggle the view and `Tab` / `Shift+Tab` to move between fields.
+  Use `:CsvViewToggle` (or `<leader>uC`) to toggle the view and `Tab` / `Shift+Tab` to move between fields.
 - Markdown: Markview renders an inline hybrid preview; `<leader>um` opens a
   browser preview (live-preview.nvim)
+- Column guide: `ftplugin/` sets `colorcolumn` per filetype (e.g. Python 79, Lua 120, Rust 100, TeX 80)
 
 **AI Suggestions**
 
@@ -610,4 +634,4 @@ Feel free to open an [issue](https://github.com/RicardoRyn/nvim/issues) or submi
 
 ## License
 
-[MITNC-1.1](https://github.com/RicardoRyn/nvim/blob/main/LICENSE)
+[MITNC-1.1](LICENSE)
