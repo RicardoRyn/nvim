@@ -29,9 +29,9 @@ local g_modified = {}
 local miniclue_config_deepcopy
 
 -- Copied from MiniFiles in order to write a local "mark_goto"
-local notify = function(msg, level_name) vim.notify('(FilesClued) ' .. msg, vim.log.levels[level_name]) end
+local notify = function(msg, level_name) vim.notify(msg, vim.log.levels[level_name or 'INFO'], { title = 'mini.files' }) end
 local fs_is_imaginary_path = function(path) return path:sub(-1) == '\000' end
-local fs_is_present_path = function(path) return vim.loop.fs_stat(path) ~= nil and not fs_is_imaginary_path(path) end
+local fs_is_present_path = function(path) return vim.uv.fs_stat(path) ~= nil and not fs_is_imaginary_path(path) end
 local fs_get_type = function(path)
   if path == nil or not (not fs_is_imaginary_path(path) and fs_is_present_path(path)) then return nil end
   return vim.fn.isdirectory(path) == 1 and 'directory' or 'file'
