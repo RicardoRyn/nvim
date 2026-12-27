@@ -6,9 +6,8 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
   local colors = require("utils.heirline.colors")
   local align = { provider = "%=" }
   local Statusline = require("utils.heirline.statusline")
-  local Tabline = require("utils.heirline.tabline")
 
-  require("heirline").setup({
+  local config = {
     opts = {
       colors = colors,
     },
@@ -34,37 +33,20 @@ require("mini.misc").safely("event:BufEnter,BufWinEnter", function()
       Statusline.cursor_position.ScrollBar,
       Statusline.vcs,
     },
-    tabline = {
-      Tabline.tabline_offset,
-      Tabline.tabpages,
-      Tabline.bufferline,
-    },
-  })
+  }
 
-  local ba = require("utils.buffer_actions")
-
-  local function map(lhs, rhs, desc)
-    vim.keymap.set("n", lhs, rhs, { desc = desc })
+  if require("utils.special_mode").is_active() then
+    vim.o.showtabline = 0
+  else
+    local Tabline = require("utils.heirline.tabline")
+    vim.o.showtabline = 2
+    config.tabline = { Tabline.tabline_offset, Tabline.tabpages, Tabline.bufferline }
+    vim.api.nvim_create_autocmd("User", {
+      group = vim.api.nvim_create_augroup("HeirlineBufferline", { clear = true }),
+      pattern = "BufferOrderChanged",
+      command = "redrawtabline",
+    })
   end
 
-  -- Tabline/Bufferline actions
-  map("<leader>td", "<Cmd>tabclose<CR>", "Tab delete")
-  map("<leader>ts", "<Cmd>tab split<CR>", "Tab split")
-  map("<leader>tn", "<Cmd>tabnew<CR>", "Tab new")
-
-  map("<S-h>", function() ba.cycle(-1) end, "Buffer prev")
-  map("<S-l>", function() ba.cycle(1) end, "Buffer next")
-
-  map("<leader>bd", ba.close_current, "Buffer delete")
-  map("<leader>ba", ba.close_all, "Buffer delete all")
-  map("<leader>bo", ba.close_others, "Buffer delete others")
-  map("<leader>bb", ba.pick_close, "Buffer delete pick")
-  map("<leader>bl", function() ba.close_in_direction("left") end, "Buffer delete left")
-  map("<leader>br", function() ba.close_in_direction("right") end, "Buffer delete right")
-  map("<leader>bp", ba.toggle_pin, "Buffer pin toggle")
-  map("<leader>b<", function() ba.move(-1) end, "Buffer move left")
-  map("<leader>b>", function() ba.move(1) end, "Buffer move right")
-
-  map("<b", function() ba.move(-1, vim.v.count1) end, "Move current buffer to left")
-  map(">b", function() ba.move(1, vim.v.count1) end, "Move current buffer to right")
+  require("heirline").setup(config)
 end)

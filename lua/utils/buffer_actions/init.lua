@@ -1,27 +1,17 @@
-local M = {}
-
-local special_mode = require("utils.special_mode")
-if special_mode.is_active() then
-  M.get_buffer_order = function() return {} end
-  M.cycle = function() end
-  M.move = function() end
-
-  M.close = function() end
-  M.close_current = function() end
-  M.close_all = function() end
-  M.close_others = function() end
-  M.pick_close = function() end
-  M.close_in_direction = function() end
-
-  M.toggle_pin = function() end
-  M.is_pinned = function() return false end
-  M.is_shared = function() return false end
-  return M
-end
-
 local order = require("utils.buffer_actions.order")
+local state = require("utils.buffer_actions.state")
 local close = require("utils.buffer_actions.close")
 local pin = require("utils.buffer_actions.pin")
+
+local M = {}
+
+function M.is_picking()
+  return state.is_picking
+end
+
+function M.get_pick_label(bufnr)
+  return state.pick_labels[bufnr]
+end
 
 M.get_buffer_order = order.get_buffer_order
 M.cycle = order.cycle
@@ -38,73 +28,49 @@ M.close_in_direction = close.close_in_direction
 M.toggle_pin = pin.toggle_pin
 M.is_pinned = pin.is_pinned
 
-local augroup = vim.api.nvim_create_augroup("SetupBufferActions", { clear = true })
+local function track_buffer(args)
+  local tab = vim.api.nvim_get_current_tabpage()
+  local bufnr = args.buf
+  vim.schedule(function()
+    if vim.api.nvim_buf_is_valid(bufnr) and vim.bo[bufnr].buftype == "" then
+      order.add_buffer_to_tab(tab, bufnr)
+    end
+  end)
+end
 
--- Need both BufAdd and BufEnter: 
--- BufAdd misses already-loaded buffers (e.g., in other tabs); 
--- BufEnter misses when already loaded and current (e.g., opening many buffers at once).
-vim.api.nvim_create_autocmd("BufAdd", {
-  group = augroup,
-  callback = function(args)
-    local tab = vim.api.nvim_get_current_tabpage()
-    vim.schedule(function()
-      if vim.api.nvim_buf_is_valid(args.buf)
-          and vim.fn.buflisted(args.buf) == 1
-          and vim.bo[args.buf].buftype == "" then
-        order.add_buffer_to_tab(tab, args.buf)
-      end
-    end)
-  end,
-})
-vim.api.nvim_create_autocmd("BufEnter", {
-  group = augroup,
-  callback = function(args)
-    local tab = vim.api.nvim_get_current_tabpage()
-    vim.schedule(function()
-      if vim.api.nvim_buf_is_valid(args.buf)
-          and vim.fn.buflisted(args.buf) == 1
-          and vim.bo[args.buf].buftype == "" then
-        order.add_buffer_to_tab(tab, args.buf)
-      end
-    end)
-  end,
-})
+function M.setup()
+  local group = vim.api.nvim_create_augroup("SetupBufferActions", { clear = true })
 
-vim.api.nvim_create_autocmd("BufDelete", {
-  group = augroup,
-  callback = function(args)
+  -- Ignore temporary buffers and tabs while SessionLoadPost restores the lists.
+  local function on(events, callback)
+    vim.api.nvim_create_autocmd(events, {
+      group = group,
+      callback = function(args)
+        if not vim.g.SessionLoad then
+          callback(args)
+        end
+      end,
+    })
+  end
+
+  -- BufAdd covers bulk opens; BufEnter also catches buffers shared across tabs.
+  on({ "BufAdd", "BufEnter" }, track_buffer)
+  on("BufDelete", function(args)
     order.remove_buffer(args.buf)
-  end,
-})
+  end)
+  on("TabEnter", order.on_tab_enter)
+  on("TabNewEntered", order.on_tab_new_entered)
+  on("TabClosedPre", order.on_tab_closed)
 
-vim.api.nvim_create_autocmd("TabEnter", {
-  group = augroup,
-  callback = function()
-    order.on_tab_enter()
-  end,
-})
+  vim.api.nvim_create_autocmd("SessionWritePre", { group = group, callback = order.save_buffer_order })
+  vim.api.nvim_create_autocmd("SessionLoadPost", { group = group, callback = order.restore })
 
-vim.api.nvim_create_autocmd("TabNewEntered", {
-  group = augroup,
-  callback = function()
-    order.on_tab_new_entered()
-  end,
-})
-
-vim.api.nvim_create_autocmd("TabClosedPre", {
-  group = augroup,
-  callback = function()
-    order.on_tab_closed()
-  end,
-})
-
-vim.api.nvim_create_autocmd("SessionLoadPost", {
-  group = augroup,
-  callback = function()
-    order.restore()
-  end,
-})
-
-order.init()
+  -- With `nvim -p` all tabs initially show the first file until startup finishes.
+  if vim.v.vim_did_enter == 1 then
+    order.init()
+  else
+    vim.api.nvim_create_autocmd("VimEnter", { group = group, once = true, callback = order.init })
+  end
+end
 
 return M

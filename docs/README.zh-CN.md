@@ -132,7 +132,8 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 | 模块             | 说明                                                                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `sessions`       | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                                                                 |
-| `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；供 heirline 标签栏使用（见 `lua/utils/buffer_actions`）                                            |
+| `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；状态存于 `vim.t.buffer_actions_order` 与 `vim.b.buffer_actions_pinned`（见 `lua/utils/buffer_actions`） |
+| `tab_actions`    | 重命名 Tab，并跨会话保存名称（见 `lua/utils/tab_actions.lua`）                                                                      |
 | `csv_view`       | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                                                                        |
 | `heirline`       | 状态栏组件与标签栏（bufferline / tabpages）构建块（见 `lua/utils/heirline`）                                                         |
 | `lazy`           | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                                                                |
@@ -143,7 +144,7 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 | `flash_nvim`     | 为 `flash.nvim` 增加拼音匹配：输入 `nihao` 或 `nh` 即可跳转到「你好」（见 `lua/utils/flash_nvim`）                                   |
 | `copy_reference` | 复制 `@path` 引用到剪贴板：`<leader>vf` 复制当前文件/选区，`<leader>vb` 复制所有已列出的 buffer（见 `lua/utils/copy_reference.lua`） |
 | `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`）                                  |
-| `special_mode`   | 检测特殊启动上下文，例如 jj 或 hunk.nvim 的 diff 编辑器（见 `lua/utils/special_mode.lua`）                                           |
+| `special_mode`   | jj、hunk.nvim 的 diff/merge 启动：跳过 tabline、buffer/tab 快捷键与会话（见 `lua/utils/special_mode.lua`）                          |
 | `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）                                                        |
 
 > `lua/utils/deprecations/` 存放旧配置。

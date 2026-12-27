@@ -60,6 +60,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 
 vim.api.nvim_create_autocmd("VimLeavePre", {
   group = augroup,
+  nested = true, -- Let :mksession trigger SessionWritePre.
   callback = function()
     if special_mode.is_active() then
       return

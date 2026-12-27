@@ -145,7 +145,8 @@ provide them instead:
 | Module           | Description                                                                                                                                                     |
 | ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                                     |
-| `buffer_actions` | Cycle, move, close, and pin buffers; used by the heirline tabline (see `lua/utils/buffer_actions`)                                                              |
+| `buffer_actions` | Cycle, move, close, and pin buffers; state lives in `vim.t.buffer_actions_order` and `vim.b.buffer_actions_pinned` (see `lua/utils/buffer_actions`)            |
+| `tab_actions`    | Rename tabs and persist their names across sessions (see `lua/utils/tab_actions.lua`)                                                                         |
 | `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                                  |
 | `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                            |
 | `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                                 |
@@ -156,7 +157,7 @@ provide them instead:
 | `flash_nvim`     | Pinyin matching for `flash.nvim`: type `nihao` or `nh` to jump to 你好 (see `lua/utils/flash_nvim`)                                                             |
 | `copy_reference` | Copy `@path` references to the clipboard: `<leader>vf` for the current file/selection, `<leader>vb` for all listed buffers (see `lua/utils/copy_reference.lua`) |
 | `snippets`       | `mini.snippets` loader: Language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                                  |
-| `special_mode`   | Detect special launch contexts, e.g. the diff editor of jj or hunk.nvim (see `lua/utils/special_mode.lua`)                                                      |
+| `special_mode`   | Diff/merge launches (jj, hunk.nvim): skip tabline, buffer/tab mappings and sessions (see `lua/utils/special_mode.lua`)                                           |
 | `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                                                                 |
 
 > `lua/utils/deprecations/` holds old configurations.

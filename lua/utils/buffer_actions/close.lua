@@ -11,9 +11,7 @@ local function assign_pick_letters()
   state_mod.pick_labels = {}
   local used = {}
 
-  local cur_tab = vim.api.nvim_get_current_tabpage()
-  local list = state_mod.tab_buffers[cur_tab] or {}
-  for _, bufnr in ipairs(list) do
+  for _, bufnr in ipairs(order.get_buffer_order()) do
     local name = utils.buf_to_name(bufnr)
     local filename = name ~= "" and vim.fn.fnamemodify(name, ":t") or ""
     local first_char = filename:sub(1, 1):lower()
@@ -77,24 +75,13 @@ local function detach(bufnr, tab)
     return false
   end
 
-  local tab_list = state_mod.tab_buffers[tab] or {}
-  local found_in_tab = false
-  for i, b in ipairs(tab_list) do
-    if b == bufnr then
-      table.remove(tab_list, i)
-      found_in_tab = true
-      break
-    end
-  end
-
-  if not found_in_tab then
+  if not order.remove_buffer_from_tab(tab, bufnr) then
     return false
   end
 
   replace_windows_in_tab(bufnr, tab)
 
   vim.api.nvim_exec_autocmds("User", { pattern = "BufferOrderChanged", modeline = false })
-  order.save_buffer_order()
   return true
 end
 
@@ -104,8 +91,7 @@ end
 function M.close_in_direction(direction)
   local current_buf = vim.api.nvim_get_current_buf()
 
-  local cur_tab = vim.api.nvim_get_current_tabpage()
-  local buffer_order = state_mod.tab_buffers[cur_tab] or {}
+  local buffer_order = order.get_buffer_order()
 
   local index
   for i, buf in ipairs(buffer_order) do
