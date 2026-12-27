@@ -69,7 +69,7 @@ require("utils.lazy").register({
   end,
   -- stylua: ignore
   keys = {
-    { "n", "<leader>ja", function() require("jj.annotate").file() end, { desc = "JJ annotate file" } },
+    -- { "n", "<leader>ja", function() require("jj.annotate").file() end, { desc = "JJ annotate file" } },
     { "n", "<leader>jA", function() require("jj.cmd").abandon() end, {desc = "JJ abandon"} },
     { "n", "<leader>jbc", function() require("jj.cmd").bookmark_create() end, { desc = "JJ bookmark create" } },
     { "n", "<leader>jbd", function() require("jj.cmd").bookmark_delete() end, { desc = "JJ bookmark delete" } },

@@ -32,6 +32,7 @@ local active_specs = {
   { src = "https://github.com/rachartier/tiny-cmdline.nvim" },
   -- VCS
   { src = "https://github.com/nicolasgb/jj.nvim" },
+  { src = "https://tangled.org/ronshavit.com/jjannotate.nvim" },
   { src = "https://github.com/julienvincent/hunk.nvim", version = "jv/3-way-merge-tool" },
   { src = "https://github.com/MunifTanjim/nui.nvim" }, -- dependency for hunk.nvim
 }
@@ -47,7 +48,6 @@ local disabled_specs = {
   -- { src = "https://github.com/justinmk/guh.nvim" },
   -- { src = "https://github.com/kevinhwang91/nvim-ufo" },
   -- { src = "https://github.com/kevinhwang91/promise-async" }, -- dependency for nvim-ufo
-  -- { src = "https://tangled.org/ronshavit.com/jjannotate.nvim" },
 }
 
 local function get_names_from_spec(spec)
