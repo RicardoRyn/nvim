@@ -7,7 +7,7 @@ English | [简体中文](docs/README.zh-CN.md)
 >
 > This config uses the built-in `vim.pack` plugin manager and the `vim._core.ui2` message UI.
 > Requires Neovim 0.13 or later.
-> Please use the stable release of Neovim; nightly versions are not covered.
+> Please use the stable release of Neovim; nightly versions are not supported.
 
 ![nvim](docs/assets/nvim.png)
 
