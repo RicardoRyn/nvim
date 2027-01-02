@@ -45,10 +45,6 @@
       "rev": "77803a031f479c073464f1ec7d846f397aefd523a3cddb4c0be0bdb2c4f5d2b3",
       "src": "https://tangled.org/ronshavit.com/jjannotate.nvim"
     },
-    "live-preview.nvim": {
-      "rev": "dad92ae9599f9b19a7dffe7d597d3376c110b818",
-      "src": "https://github.com/brianhuster/live-preview.nvim"
-    },
     "markview.nvim": {
       "rev": "7777b2ad34ec3d26198f903e2a7ee7b1ab8157ac",
       "src": "https://github.com/OXY2DEV/markview.nvim"

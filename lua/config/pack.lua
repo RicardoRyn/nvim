@@ -27,7 +27,6 @@ local active_specs = {
   -- UI
   { src = "https://github.com/rebelot/heirline.nvim" },
   { src = "https://github.com/OXY2DEV/markview.nvim" },
-  { src = "https://github.com/brianhuster/live-preview.nvim" },
   { src = "https://github.com/hedyhli/outline.nvim" },
   { src = "https://github.com/rachartier/tiny-cmdline.nvim" },
   -- VCS
@@ -43,6 +42,7 @@ local dev_specs = {
   "rex-navigator.nvim", -- NOTE: Change the init.lua of rex
 }
 local disabled_specs = {
+  -- { src = "https://github.com/brianhuster/live-preview.nvim" },
   -- { src = "https://github.com/nvzone/showkeys" },
   -- { src = "https://github.com/folke/lazydev.nvim" },
   -- { src = "https://github.com/justinmk/guh.nvim" },
