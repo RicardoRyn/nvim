@@ -129,23 +129,24 @@ cargo binstall tree-sitter-cli # 使用 cargo-binstall
 
 有些小功能不必单独装插件，由下面这些自定义模块实现：
 
-| 模块             | 说明                                                                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `sessions`       | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                                                                 |
-| `buffer_actions` | 循环切换、移动、关闭和固定缓冲区；状态存于 `vim.t.buffer_actions_order` 与 `vim.b.buffer_actions_pinned`（见 `lua/utils/buffer_actions`） |
-| `tab_actions`    | 重命名 Tab，并跨会话保存名称（见 `lua/utils/tab_actions.lua`）                                                                      |
-| `csv_view`       | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                                                                        |
-| `heirline`       | 状态栏组件与标签栏（bufferline / tabpages）构建块（见 `lua/utils/heirline`）                                                         |
-| `lazy`           | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                                                                |
-| `mini_nvim`      | 部分 `mini.nvim` 插件的扩展：`mini.files` 辅助功能、PNG 预览与 clue 集成（见 `lua/utils/mini_nvim`）                                 |
-| `snacks_nvim`    | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具、Yazi 集成（见 `lua/utils/snacks_nvim`）                              |
-| `icons.lua`      | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                                                                       |
-| `jj_status`      | 异步读取当前修订的 `jj` 状态，供状态栏（Heirline）使用（见 `lua/utils/jj_status.lua`）                                               |
-| `flash_nvim`     | 为 `flash.nvim` 增加拼音匹配：输入 `nihao` 或 `nh` 即可跳转到「你好」（见 `lua/utils/flash_nvim`）                                   |
-| `copy_reference` | 复制 `@path` 引用到剪贴板：`<leader>vf` 复制当前文件/选区，`<leader>vb` 复制所有已列出的 buffer（见 `lua/utils/copy_reference.lua`） |
-| `snippets`       | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`）                                  |
-| `special_mode`   | jj、hunk.nvim 的 diff/merge 启动：跳过 tabline、buffer/tab 快捷键与会话（见 `lua/utils/special_mode.lua`）                          |
-| `system`         | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）                                                        |
+| 模块               | 说明                                                                                                                                      |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessions`         | 按工作目录保存和恢复会话（见 `plugin/sessions.lua`）                                                                                      |
+| `buffer_actions`   | 循环切换、移动、关闭和固定缓冲区；状态存于 `vim.t.buffer_actions_order` 与 `vim.b.buffer_actions_pinned`（见 `lua/utils/buffer_actions`） |
+| `tab_actions`      | 重命名 Tab，并跨会话保存名称（见 `lua/utils/tab_actions.lua`）                                                                            |
+| `csv_view`         | CSV 渲染、固定表头、大文件采样列宽（见 `lua/utils/csv_view`）                                                                             |
+| `heirline`         | 状态栏组件与标签栏（bufferline / tabpages）构建块（见 `lua/utils/heirline`）                                                              |
+| `lazy`             | 只在首次按下映射键或执行命令时才运行插件初始化（见 `lua/utils/lazy`）                                                                     |
+| `markdown_preview` | 在 Rex 窗格中预览当前 Markdown 文件：`<leader>um` 打开，再按一次关闭（见 `lua/utils/markdown_preview`）                                   |
+| `mini_nvim`        | 部分 `mini.nvim` 插件的扩展：`mini.files` 辅助功能、PNG 预览与 clue 集成（见 `lua/utils/mini_nvim`）                                      |
+| `snacks_nvim`      | `snacks.nvim` 的配置与扩展：选择器、缩进、todo、图片、调试工具、Yazi 集成（见 `lua/utils/snacks_nvim`）                                   |
+| `icons.lua`        | 图标字形映射（diff、诊断、DAP 等）（见 `lua/utils/icons.lua`）                                                                            |
+| `jj_status`        | 异步读取当前修订的 `jj` 状态，供状态栏（Heirline）使用（见 `lua/utils/jj_status.lua`）                                                    |
+| `flash_nvim`       | 为 `flash.nvim` 增加拼音匹配：输入 `nihao` 或 `nh` 即可跳转到「你好」（见 `lua/utils/flash_nvim`）                                        |
+| `copy_reference`   | 复制 `@path` 引用到剪贴板：`<leader>vf` 复制当前文件/选区，`<leader>vb` 复制所有已列出的 buffer（见 `lua/utils/copy_reference.lua`）      |
+| `snippets`         | `mini.snippets` 加载器：来自 `snippets/` 的语言片段 + LSP 片段服务器（见 `lua/utils/snippets.lua`）                                       |
+| `special_mode`     | jj、hunk.nvim 的 diff/merge 启动：跳过 tabline、buffer/tab 快捷键与会话（见 `lua/utils/special_mode.lua`）                                |
+| `system`           | 系统检测（Windows / macOS / Linux 及具体发行版）（见 `lua/utils/system.lua`）                                                             |
 
 > `lua/utils/deprecations/` 存放旧配置。
 > 这些文件永远不会被加载，仅作为备份和参考保留。
@@ -249,6 +250,7 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │       ├── flash_nvim/       # flash.nvim 拼音匹配
 │       ├── heirline/         # Heirline 状态栏/标签栏组件
 │       ├── lazy/             # 延迟插件初始化，直到按键或命令被使用
+│       ├── markdown_preview/ # Markdown 预览（Rex 窗格）
 │       ├── mini_nvim/        # mini.files 辅助功能、PNG 预览与 clue 集成
 │       ├── snacks_nvim/      # Snacks.nvim 配置
 │       ├── copy_reference.lua # 复制文件/选区引用到剪贴板
@@ -256,7 +258,8 @@ VSCode 专属的主要快捷键见下方的 [VSCode 快捷键](#vscode-快捷键
 │       ├── jj_status.lua     # JJ 状态
 │       ├── snippets.lua      # mini.snippets 加载器（语言片段 + LSP 服务器）
 │       ├── special_mode.lua  # 特殊模式检测（如 jj desc、hunk.nvim 的 jj split）
-│       └── system.lua        # 系统检测（Windows/Mac/Linux）
+│       ├── system.lua        # 系统检测（Windows/Mac/Linux）
+│       └── tab_actions.lua   # 标签页重命名，名称随会话保存
 │
 ├── plugin/                   # 各插件配置 + 自定义脚本
 │   ├── sessions.lua          # 会话管理器
@@ -455,7 +458,7 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 │   ├── i - 缩进指示开关
 │   ├── l - 相对行号开关
 │   ├── L - 行号开关
-│   ├── m - Markdown 预览（浏览器）
+│   ├── m - Markdown 预览（Rex 窗格）
 │   ├── n - 关闭所有通知
 │   ├── r - UI 重绘
 │   ├── R - UI 重绘（并清除多光标残留）
@@ -522,8 +525,8 @@ Leader 键是 `<Space>`，local leader 键是 `\`。
 
 - CSV：表格视图自动开启。大文件使用采样列宽。
   用 `:CsvViewToggle`（或 `<leader>uC`）切换视图，`Tab` / `Shift+Tab` 在字段间移动。
-- Markdown：Markview 渲染内联混合预览；`<leader>um` 打开
-  浏览器预览（live-preview.nvim）
+- Markdown：Markview 渲染内联混合预览；`<leader>um` 在 Rex 窗格中打开
+  当前文件的渲染预览，再按一次关闭（需要 Rex 和 Markdown Preview 的 Rex 插件）
 - 列宽提示：`ftplugin/` 按文件类型设置 `colorcolumn`（如 Python 79、Lua 120、Rust 100、TeX 80）
 
 **AI建议**

@@ -142,23 +142,24 @@ whole.
 Some features are too simple to warrant a full plugin. These custom modules
 provide them instead:
 
-| Module           | Description                                                                                                                                                     |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sessions`       | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                                     |
-| `buffer_actions` | Cycle, move, close, and pin buffers; state lives in `vim.t.buffer_actions_order` and `vim.b.buffer_actions_pinned` (see `lua/utils/buffer_actions`)            |
-| `tab_actions`    | Rename tabs and persist their names across sessions (see `lua/utils/tab_actions.lua`)                                                                         |
-| `csv_view`       | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                                  |
-| `heirline`       | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                            |
-| `lazy`           | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                                 |
-| `mini_nvim`      | Extensions for some `mini.nvim` plugins: `mini.files` helpers, PNG previews, and clue integration (see `lua/utils/mini_nvim`)                                   |
-| `snacks_nvim`    | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools, Yazi integration (see `lua/utils/snacks_nvim`)                                 |
-| `icons.lua`      | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                                                                  |
-| `jj_status`      | Asynchronous read of the current revision's `jj` status for the statusline (Heirline) (see `lua/utils/jj_status.lua`)                                           |
-| `flash_nvim`     | Pinyin matching for `flash.nvim`: type `nihao` or `nh` to jump to 你好 (see `lua/utils/flash_nvim`)                                                             |
-| `copy_reference` | Copy `@path` references to the clipboard: `<leader>vf` for the current file/selection, `<leader>vb` for all listed buffers (see `lua/utils/copy_reference.lua`) |
-| `snippets`       | `mini.snippets` loader: Language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                                  |
-| `special_mode`   | Diff/merge launches (jj, hunk.nvim): skip tabline, buffer/tab mappings and sessions (see `lua/utils/special_mode.lua`)                                           |
-| `system`         | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                                                                 |
+| Module             | Description                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `sessions`         | Save and restore sessions per working directory (see `plugin/sessions.lua`)                                                                                     |
+| `buffer_actions`   | Cycle, move, close, and pin buffers; state lives in `vim.t.buffer_actions_order` and `vim.b.buffer_actions_pinned` (see `lua/utils/buffer_actions`)             |
+| `tab_actions`      | Rename tabs and persist their names across sessions (see `lua/utils/tab_actions.lua`)                                                                           |
+| `csv_view`         | CSV rendering, sticky header, sampled column widths for large files (see `lua/utils/csv_view`)                                                                  |
+| `heirline`         | Statusline components and tabline (bufferline / tabpages) building blocks (see `lua/utils/heirline`)                                                            |
+| `lazy`             | Run plugin setup on the first mapped key or command only (see `lua/utils/lazy`)                                                                                 |
+| `markdown_preview` | Preview the current Markdown file in a Rex pane: `<leader>um` opens it, a second press closes it (see `lua/utils/markdown_preview`)                             |
+| `mini_nvim`        | Extensions for some `mini.nvim` plugins: `mini.files` helpers, PNG previews, and clue integration (see `lua/utils/mini_nvim`)                                   |
+| `snacks_nvim`      | `snacks.nvim` setup and extensions: pickers, indent, todos, images, debug tools, Yazi integration (see `lua/utils/snacks_nvim`)                                 |
+| `icons.lua`        | Icon glyph mappings (diff, diagnostics, DAP, etc.) (see `lua/utils/icons.lua`)                                                                                  |
+| `jj_status`        | Asynchronous read of the current revision's `jj` status for the statusline (Heirline) (see `lua/utils/jj_status.lua`)                                           |
+| `flash_nvim`       | Pinyin matching for `flash.nvim`: type `nihao` or `nh` to jump to 你好 (see `lua/utils/flash_nvim`)                                                             |
+| `copy_reference`   | Copy `@path` references to the clipboard: `<leader>vf` for the current file/selection, `<leader>vb` for all listed buffers (see `lua/utils/copy_reference.lua`) |
+| `snippets`         | `mini.snippets` loader: Language snippets from `snippets/` + LSP snippet server (see `lua/utils/snippets.lua`)                                                  |
+| `special_mode`     | Diff/merge launches (jj, hunk.nvim): skip tabline, buffer/tab mappings and sessions (see `lua/utils/special_mode.lua`)                                          |
+| `system`           | System detection (Windows / macOS / Linux and the specific distro) (see `lua/utils/system.lua`)                                                                 |
 
 > `lua/utils/deprecations/` holds old configurations.
 > None of these files is ever loaded; they are kept only as backups and references.
@@ -265,6 +266,7 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │       ├── flash_nvim/       # Pinyin matching for flash.nvim
 │       ├── heirline/         # Heirline statusline/tabline components
 │       ├── lazy/             # Defer plugin setup until a key or command is used
+│       ├── markdown_preview/ # Markdown preview (Rex pane)
 │       ├── mini_nvim/        # mini.files helpers, PNG preview, and clue integration
 │       ├── snacks_nvim/      # Snacks.nvim configuration
 │       ├── copy_reference.lua # Copy file/selection reference to clipboard
@@ -272,7 +274,8 @@ For the main VSCode-specific bindings, see [VSCode Keymaps](#vscode-keymaps) bel
 │       ├── jj_status.lua     # JJ status
 │       ├── snippets.lua      # mini.snippets loader (language snippets + LSP server)
 │       ├── special_mode.lua  # Special mode detection (e.g. jj desc, jj split by hunk.nvim)
-│       └── system.lua        # System detection (Windows/Mac/Linux)
+│       ├── system.lua        # System detection (Windows/Mac/Linux)
+│       └── tab_actions.lua   # Tab rename, names saved with the session
 │
 ├── plugin/                   # Per-plugin configs + custom scripts
 │   ├── sessions.lua          # Session manager
@@ -471,7 +474,7 @@ Leader is `<Space>` and local leader is `\`.
 │   ├── i - Toggle indent
 │   ├── l - Toggle relative number
 │   ├── L - Toggle number
-│   ├── m - Markdown preview (browser)
+│   ├── m - Markdown preview (Rex pane)
 │   ├── n - Dismiss notifications
 │   ├── r - UI redraw
 │   ├── R - UI redraw (also clears multicursor ghosts)
@@ -542,7 +545,8 @@ Leader is `<Space>` and local leader is `\`.
 - CSV: table view starts automatically. Large files use sampled column widths.
   Use `:CsvViewToggle` (or `<leader>uC`) to toggle the view and `Tab` / `Shift+Tab` to move between fields.
 - Markdown: Markview renders an inline hybrid preview; `<leader>um` opens a
-  browser preview (live-preview.nvim)
+  rendered preview of the current file in a Rex pane, and a second press closes
+  it (needs Rex and the Markdown Preview Rex plugin)
 - Column guide: `ftplugin/` sets `colorcolumn` per filetype (e.g. Python 79, Lua 120, Rust 100, TeX 80)
 
 **AI Suggestions**
